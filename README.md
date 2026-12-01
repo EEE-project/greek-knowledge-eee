@@ -201,6 +201,10 @@ from okfbuild import pipeline
 report = pipeline.run([Path("path/to/a/course")], Path("/tmp/okf-output"), sources)
 print(report.written, report.unchanged, report.failed)
 ```
+The reader takes the vocabulary files without a language label (`nouns.tsv`)
+and skips their twins (`nouns_en.tsv`). Where a course labels every file, it
+reads the `_ru` one (`nouns_ru.tsv`).
+
 `Path(...)` does not expand a leading `~` to your home directory on its
 own (that needs `Path(...).expanduser()`) -- a literal `~` in the string
 is just a nonexistent directory named `~`, so course_paths silently finds

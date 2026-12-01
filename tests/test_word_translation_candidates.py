@@ -87,13 +87,39 @@ def test_adjs_tsv_maps_to_same_pos_as_adjectives_tsv(tmp_path):
     assert candidates == [_LexicalCandidate(lemma="καλός", pos="adj", level=[], tags=[], source_course="course")]
 
 
-def test_ru_suffixed_filename_contributes_zero_candidates(tmp_path):
+def test_ru_twin_is_skipped_when_the_unlabeled_file_exists(tmp_path):
     course_dir = tmp_path / "course"
+    _write_word_translation_tsv(course_dir, "nouns.tsv", [{"Word": "το γράμμα", "Translation": "letter"}])
     _write_word_translation_tsv(course_dir, "nouns_ru.tsv", [{"Word": "το μήνυμα", "Translation": "сообщение"}])
 
     candidates = _read_vocabulary_candidates(course_dir)
 
+    assert [c.lemma for c in candidates] == ["γράμμα"]
+
+
+def test_ru_file_without_an_unlabeled_file_is_read_in_its_place(tmp_path):
+    course_dir = tmp_path / "course"
+    _write_word_translation_tsv(course_dir / "1", "nouns.tsv", [{"Word": "το γράμμα", "Translation": "letter"}])
+    _write_word_translation_tsv(course_dir / "2", "nouns_ru.tsv", [{"Word": "το μήνυμα", "Translation": "сообщение"}])
+    _write_word_translation_tsv(course_dir / "2", "nouns_en.tsv", [{"Word": "το μήνυμα", "Translation": "message"}])
+
+    candidates = _read_vocabulary_candidates(course_dir)
+
+    assert candidates == [
+        _LexicalCandidate(lemma="γράμμα", pos="noun", level=[], tags=[], source_course="course"),
+        _LexicalCandidate(lemma="μήνυμα", pos="noun", level=[], tags=[], source_course="course"),
+    ]
+
+
+def test_ru_file_of_an_unknown_name_is_skipped_without_a_warning(tmp_path, caplog):
+    course_dir = tmp_path / "course"
+    _write_word_translation_tsv(course_dir, "numbers_ru.tsv", [{"Word": "ένα", "Translation": "один"}])
+
+    with caplog.at_level("WARNING"):
+        candidates = _read_vocabulary_candidates(course_dir)
+
     assert candidates == []
+    assert caplog.text == ""
 
 
 def test_other_two_letter_language_suffix_filename_contributes_zero_candidates(tmp_path):
@@ -165,7 +191,19 @@ def test_vocabulary_tsv_unrecognized_type_value_skips_only_that_row(tmp_path):
     assert candidates == [_LexicalCandidate(lemma="ακούω", pos="verb", level=[], tags=[], source_course="course")]
 
 
-def test_vocabulary_ru_tsv_contributes_zero_candidates(tmp_path):
+def test_vocabulary_ru_twin_is_skipped_when_vocabulary_tsv_exists(tmp_path):
+    course_dir = tmp_path / "course"
+    _write_word_translation_tsv(course_dir, "vocabulary.tsv", [{"Word": "το γράμμα", "Translation": "letter", "Type": "noun"}])
+    _write_word_translation_tsv(
+        course_dir, "vocabulary_ru.tsv", [{"Word": "το μήνυμα", "Translation": "сообщение", "Type": "noun"}]
+    )
+
+    candidates = _read_vocabulary_candidates(course_dir)
+
+    assert [c.lemma for c in candidates] == ["γράμμα"]
+
+
+def test_vocabulary_ru_without_vocabulary_tsv_is_read_by_its_type_column(tmp_path):
     course_dir = tmp_path / "course"
     _write_word_translation_tsv(
         course_dir, "vocabulary_ru.tsv", [{"Word": "το μήνυμα", "Translation": "сообщение", "Type": "noun"}]
@@ -173,7 +211,7 @@ def test_vocabulary_ru_tsv_contributes_zero_candidates(tmp_path):
 
     candidates = _read_vocabulary_candidates(course_dir)
 
-    assert candidates == []
+    assert candidates == [_LexicalCandidate(lemma="μήνυμα", pos="noun", level=[], tags=[], source_course="course")]
 
 
 # --- 5.3 Article stripping (noun-typed rows) --------------------------------

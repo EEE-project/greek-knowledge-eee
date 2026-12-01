@@ -135,7 +135,10 @@ def _read_vocabulary_candidates(course_path: Path) -> list[_LexicalCandidate]:
        repo family, that's the only other `lemma`-column shape, and it
        has no `pos` column at all.
     2. A `_XX.tsv` language-suffix filename -> skipped quietly (a
-       translation twin of a sibling file, e.g. nouns_ru.tsv).
+       translation twin of a sibling file, e.g. nouns_ru.tsv). One
+       exception: a course that labels every file has no unlabeled one, so
+       `X_ru.tsv` with no `X.tsv` beside it is read as `X.tsv` (the cases
+       4 and 5 below).
     3. Exactly `translation_presence.tsv` -> skipped quietly. This is a
        per-lesson quiz answer key (see translation_presence_SCHEMA.md in
        the course repo), not vocabulary -- it has its own `lemma` column
@@ -171,15 +174,20 @@ def _read_vocabulary_candidates(course_path: Path) -> list[_LexicalCandidate]:
                     )
                 continue
 
-            if _LANGUAGE_SUFFIX_RE.search(tsv_path.name):
-                logger.info("Skipping translation-twin vocabulary file %r in %s", tsv_path.name, course_path)
-                continue
+            name = tsv_path.name
+            if _LANGUAGE_SUFFIX_RE.search(name):
+                unlabeled = name.removesuffix("_ru.tsv") + ".tsv"
+                stands_in = name.endswith("_ru.tsv") and (unlabeled == "vocabulary.tsv" or unlabeled in _FILENAME_TO_POS)
+                if not stands_in or tsv_path.with_name(unlabeled).exists():
+                    logger.info("Skipping translation-twin vocabulary file %r in %s", tsv_path.name, course_path)
+                    continue
+                name = unlabeled
 
-            if tsv_path.name == "translation_presence.tsv":
+            if name == "translation_presence.tsv":
                 logger.info("Skipping translation-presence quiz file %r in %s (not vocabulary)", tsv_path.name, course_path)
                 continue
 
-            if tsv_path.name == "vocabulary.tsv":
+            if name == "vocabulary.tsv":
                 for row in reader:
                     type_value = (row.get("Type") or "").strip()
                     normalized = type_value.split(" (")[0]
@@ -193,7 +201,7 @@ def _read_vocabulary_candidates(course_path: Path) -> list[_LexicalCandidate]:
                         candidates.append(candidate)
                 continue
 
-            pos = _FILENAME_TO_POS.get(tsv_path.name)
+            pos = _FILENAME_TO_POS.get(name)
             if pos is None:
                 logger.warning("Unrecognized vocabulary file %r in %s", tsv_path.name, course_path)
                 continue

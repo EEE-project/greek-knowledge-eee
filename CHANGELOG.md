@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01
+
+- **The course reader reads `X_ru.tsv` when there is no `X.tsv`.** `created_with_eee` now labels every Russian file of the Kavafis lessons (`nouns_ru.tsv`, `vocabulary_ru.tsv`, ...). The reader skipped every file with a language label, so from the renamed course it would have read 75 lemma and part-of-speech pairs instead of 125. This holds for `vocabulary_ru.tsv` and the other file names the reader knows; `X.tsv` still wins when both are there. The candidates of the Odyssey, Palaestra, Ελληνικά Β, Kapodistrias, Zorba and Kavafis folders are the same as before. Bumped to 0.11.4.
+  Full suite (`-m "not integration"`): 646 passed, 5 deselected; `ruff check` clean; `greek-knowledge check` clean.
+
 ## 2026-11-25
 
 - **The links to the archived pages in the translator notes of Pope and Zhukovsky open again.** Each note held the web.archive.org address as plain text, and the address ends with `)`. The lesson page leaves that last `)` out of the link, so both links answered 404. The address is now a Markdown link, `web.archive.org ↗`, in `texts/odyssey/translations_en.md`, `translations_ru.md` and `scripts/populate_odyssey_texts.py`. New test: no translator note holds a plain address with a bracket. Bumped to 0.11.3.
