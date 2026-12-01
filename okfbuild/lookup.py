@@ -2,8 +2,8 @@
 (examples/lookup_word.py, okfbuild/cli.py's `lookup` subcommand) --
 NOT a building block for the real pipeline, which goes through
 okfbuild/concepts/*.py's build() functions instead, for the citation/
-footnote bookkeeping this module doesn't do. Builds no ConceptFile,
-writes nothing.
+footnote bookkeeping this module doesn't do. Builds and writes no
+ConceptFile (a source may save its own answer in data/*-cache/).
 """
 
 from okfbuild.sources import SourceBundle

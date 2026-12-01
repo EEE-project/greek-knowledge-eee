@@ -27,7 +27,7 @@ from okfbuild.sources.morpheus_client import MorpheusClient
 from okfbuild.sources.wiktextract_index import CachedWiktextractIndex
 
 
-def default_source_bundle(repo_root: Path) -> SourceBundle:
+def default_source_bundle(repo_root: Path, lsj_tei_xml_dir: "Path | None" = None) -> SourceBundle:
     """Registers the EEE backends (idempotent -- see eee.register_backend's
     own docstring, safe to call from a process that's already registered
     them) and returns a SourceBundle wired from `repo_root`'s own data/
@@ -35,7 +35,8 @@ def default_source_bundle(repo_root: Path) -> SourceBundle:
     checkout (repo_root.parent / "greek-inflexion-eee" / ...) -- gracefully
     empty ({}) when that checkout isn't present, never a blocking
     dependency, matching how lsj/wiktextract already behave without their
-    real dumps."""
+    real dumps. `lsj_tei_xml_dir`: the local LSJ dump, which answers a
+    headword that data/lsj-cache/ lacks (None: the cache only)."""
     eee.register_backend("grc", AncientGreekBackend.for_period("epic"), backend="homeric")
     eee.register_backend("grc", AncientGreekBackend.for_period("attic"), backend="attic")
     eee.register_backend("el", ModernGreekBackend())
@@ -50,7 +51,7 @@ def default_source_bundle(repo_root: Path) -> SourceBundle:
         morpheus=MorpheusClient(cache_dir=repo_root / "data" / "morpheus-cache"),
         byzantine_forms=byzantine_forms,
         wiktextract=CachedWiktextractIndex(cache_dir=repo_root / "data" / "wiktextract-cache", jsonl_path=None, lang_code="el"),
-        lsj=CachedLSJIndex(cache_dir=repo_root / "data" / "lsj-cache", tei_xml_dir=None),
+        lsj=CachedLSJIndex(cache_dir=repo_root / "data" / "lsj-cache", tei_xml_dir=lsj_tei_xml_dir),
         wikipedia=wikipedia_client,
         iecor=load_iecor_cognates(repo_root / "data" / "iecor" / "ancient_greek_cognates.tsv"),
     )

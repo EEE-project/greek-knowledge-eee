@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-01
+## 2026-12-01 (2)
+
+- **`greek-knowledge lookup --lsj-dump` answers a word that the LSJ cache lacks.** The command read only `data/lsj-cache/`, so a new word showed no LSJ entry, also with the local dump in `data/lsj/`. With the option, such a word is read from the dump (about 270 MB, slow) and the answer is saved in the cache; "not found" is saved too. The command stops when one of the 27 dump files is missing, so that no word is saved as absent by mistake. Without the option nothing changes. Bumped to 0.12.0.
+  Full suite (`-m "not integration"`): 652 passed, 5 deselected; `ruff check` clean; `greek-knowledge check` clean.
+
+## 2026-12-01 (1)
 
 - **The course reader reads `X_ru.tsv` when there is no `X.tsv`.** `created_with_eee` now labels every Russian file of the Kavafis lessons (`nouns_ru.tsv`, `vocabulary_ru.tsv`, ...). The reader skipped every file with a language label, so from the renamed course it would have read 75 lemma and part-of-speech pairs instead of 125. This holds for `vocabulary_ru.tsv` and the other file names the reader knows; `X.tsv` still wins when both are there. The candidates of the Odyssey, Palaestra, Ελληνικά Β, Kapodistrias, Zorba and Kavafis folders are the same as before. Bumped to 0.11.4.
   Full suite (`-m "not integration"`): 646 passed, 5 deselected; `ruff check` clean; `greek-knowledge check` clean.

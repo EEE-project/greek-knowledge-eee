@@ -40,6 +40,7 @@ validation of any committed concept file, and a record that a rule was
 checked against sources:
 ```bash
 uv run greek-knowledge lookup ὕδωρ            # every lemma-keyed source's raw hit
+uv run greek-knowledge lookup ὕδωρ --lsj-dump  # a word the LSJ cache lacks: read it from the local dump (slow; saved in data/lsj-cache/)
 uv run greek-knowledge build ὕδωρ             # a full Lexical Entry body, unwritten
 uv run greek-knowledge query --type grammar --level beginner --dialect attic
 uv run greek-knowledge query --type texts --full   # every original text and translation, bodies only
@@ -51,7 +52,7 @@ uv run greek-knowledge check culture/cavafy.md  # or scope it to one file/direct
 uv run greek-knowledge verify grammar/x.md --by NAME --against WHAT   # record that a rule was checked (see "Verified rules")
 uv run greek-knowledge cllg tlg0012.tlg002 10.510   # opt-in: one line of the TLG Odyssey, from the local CLLG corpus (data/cllg/README.md)
 uv run greek-knowledge cllg tlg0012.tlg002 --find "ρηγμινα βαθειαν"   # every place of a phrase; case, accents and breathings ignored
-uv run python examples/lookup_word.py ὕδωρ    # same as `lookup`, as a script
+uv run python examples/lookup_word.py ὕδωρ    # same as `lookup` (no `--lsj-dump`), as a script
 uv run python examples/build_one_concept.py ὕδωρ
 uv run python examples/query_knowledge.py --period koine --author Sophocles
 uv run python examples/wire_sources.py        # wire the real sources and say how many lemmas two of them hold

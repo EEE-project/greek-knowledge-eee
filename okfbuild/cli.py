@@ -1,6 +1,7 @@
 """Command-line entry point (`greek-knowledge`, see pyproject.toml's
 [project.scripts]) for this KB's sources -- lookup, build, query and cllg
-are read-only exploration. regenerate is the one subcommand that generates
+are read-only exploration (a lookup can add source answers to the
+data/*-cache/ folders). regenerate is the one subcommand that generates
 this repo's tracked words/ content, and only with an explicit --write
 flag (see _cmd_regenerate's docstring for why that matters); check
 validates any committed concept file (words/, grammar/, culture/, texts/)
@@ -25,14 +26,26 @@ from okfbuild.query import LIST_FIELDS, add_filter_arguments, concept_types, fin
 from okfbuild.wiring import default_source_bundle, full_source_bundle
 
 _DEFAULT_PERIODS = ["homeric", "attic", "modern"]
+_LSJ_DUMP_FILES = 27  # grc.lsj.perseus-eng1.xml to -eng27.xml, see data/lsj/README.md
 
 
 def _repo_root() -> Path:
     return Path(__file__).parent.parent
 
 
+def _lsj_dump_dir() -> Path:
+    """data/lsj, for `lookup --lsj-dump`. Stops when a file is missing: a word that stands in it would be cached as absent."""
+    folder = _repo_root() / "data" / "lsj"
+    missing = sum(not (folder / f"grc.lsj.perseus-eng{n}.xml").is_file() for n in range(1, _LSJ_DUMP_FILES + 1))
+    if missing:
+        print(f"--lsj-dump needs the whole LSJ dump: {missing} of {_LSJ_DUMP_FILES} files are missing in {folder} (see data/lsj/README.md)", file=sys.stderr)
+        raise SystemExit(1)
+    return folder
+
+
 def _cmd_lookup(args: argparse.Namespace) -> None:
-    sources = default_source_bundle(_repo_root())
+    dump = _lsj_dump_dir() if args.lsj_dump else None
+    sources = default_source_bundle(_repo_root(), lsj_tei_xml_dir=dump)
     results = lookup_word(args.word, sources, pos=args.pos)
     if not results:
         print(f"No source has anything for {args.word!r}.")
@@ -209,6 +222,11 @@ def main() -> None:
     lookup_parser = subparsers.add_parser("lookup", help="look up one word across every lemma-keyed source")
     lookup_parser.add_argument("word")
     lookup_parser.add_argument("--pos", default="noun")
+    lookup_parser.add_argument(
+        "--lsj-dump", action="store_true",
+        help="answer a word that data/lsj-cache/ lacks from the local LSJ dump in data/lsj/ (about 270 MB: slow); "
+             "the answer, also 'not found', is saved in data/lsj-cache/",
+    )
     lookup_parser.set_defaults(func=_cmd_lookup)
 
     build_parser = subparsers.add_parser("build", help="build (without writing) one Lexical Entry and print its body")

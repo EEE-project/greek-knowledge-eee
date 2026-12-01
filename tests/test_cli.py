@@ -36,6 +36,42 @@ def test_cli_lookup_reports_when_nothing_found(monkeypatch, capsys):
     assert "No source has anything for 'ἄγνωστος'" in capsys.readouterr().out
 
 
+def _lsj_dump(repo_root, file_numbers):
+    dump = repo_root / "data" / "lsj"
+    dump.mkdir(parents=True)
+    for number in file_numbers:
+        (dump / f"grc.lsj.perseus-eng{number}.xml").touch()
+    return dump
+
+
+def test_cli_lookup_hands_the_lsj_dump_to_the_sources_only_on_request(monkeypatch, tmp_path):
+    dump = _lsj_dump(tmp_path, range(1, 28))
+    bundle = Mock(return_value="SOURCES")
+    monkeypatch.setattr(cli, "default_source_bundle", bundle)
+    monkeypatch.setattr(cli, "lookup_word", Mock(return_value={}))
+
+    _run_cli(monkeypatch, tmp_path, "lookup", "νόστος")
+    bundle.assert_called_with(tmp_path, lsj_tei_xml_dir=None)
+
+    _run_cli(monkeypatch, tmp_path, "lookup", "νόστος", "--lsj-dump")
+    bundle.assert_called_with(tmp_path, lsj_tei_xml_dir=dump)
+
+
+@pytest.mark.parametrize("present, missing", [([1], 26), (range(2, 28), 1), (range(1, 27), 1)])
+def test_cli_lookup_lsj_dump_refuses_an_incomplete_dump(monkeypatch, capsys, tmp_path, present, missing):
+    """A word that stands in a missing file would be cached as absent."""
+    _lsj_dump(tmp_path, present)
+    bundle = Mock()
+    monkeypatch.setattr(cli, "default_source_bundle", bundle)
+
+    with pytest.raises(SystemExit) as stop:
+        _run_cli(monkeypatch, tmp_path, "lookup", "νόστος", "--lsj-dump")
+
+    assert stop.value.code == 1
+    assert f"{missing} of 27 files are missing" in capsys.readouterr().err
+    bundle.assert_not_called()
+
+
 def test_cli_build_dispatches_and_prints_body(monkeypatch, capsys):
     concept = Mock(body="## Homeric\n\nsome body", extra_frontmatter={"periods": ["homeric"]})
     monkeypatch.setattr(cli, "default_source_bundle", Mock(return_value="SOURCES"))

@@ -1,7 +1,24 @@
 """Tests for okfbuild.wiring.default_source_bundle() and full_source_bundle()."""
 
+from pathlib import Path
+
+import pytest
+
 from okfbuild.sources.lsj_periods import LSJPeriodMap
 from okfbuild.wiring import default_source_bundle, full_source_bundle
+
+LSJ_FIXTURE_DIR = Path(__file__).parent / "fixtures" / "sources" / "lsj"
+
+
+@pytest.mark.parametrize("lsj_tei_xml_dir, found", [(None, False), (LSJ_FIXTURE_DIR, True)])
+def test_default_source_bundle_reads_the_lsj_dump_only_when_given(tmp_path, lsj_tei_xml_dir, found):
+    (tmp_path / "data" / "iecor").mkdir(parents=True)
+    (tmp_path / "data" / "iecor" / "ancient_greek_cognates.tsv").touch()
+
+    sources = default_source_bundle(tmp_path, lsj_tei_xml_dir=lsj_tei_xml_dir)
+
+    assert (sources.lsj.lookup("ἀγαθός") is not None) is found
+    assert len(list((tmp_path / "data" / "lsj-cache").iterdir())) == int(found)
 
 
 def test_default_source_bundle_wires_every_field(repo_root):
