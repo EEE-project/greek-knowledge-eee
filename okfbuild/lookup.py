@@ -13,8 +13,11 @@ def lookup_word(lemma: str, sources: SourceBundle, pos: str = "noun") -> dict[st
     """Queries every lemma-keyed source in `sources` for `lemma` and
     returns {source_name: result}, omitting any source that found
     nothing. Wikipedia is deliberately excluded -- it's keyed by
-    topic/person for Cultural Context entries, not by lexeme."""
+    topic/person for Cultural Context entries, not by lexeme. A blank
+    lemma finds nothing: the engines crash on it, and a source would cache it."""
     results: dict[str, object] = {}
+    if not lemma.strip():
+        return results
 
     homeric = sources.eee_engine.collect_slot_forms(lemma, pos, "grc", backend="homeric")
     if homeric:

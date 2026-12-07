@@ -26,6 +26,13 @@ from okfbuild.sources.lsj_periods import LSJPeriodMap
 from okfbuild.sources.morpheus_client import MorpheusClient
 from okfbuild.sources.wiktextract_index import CachedWiktextractIndex
 
+LSJ_DUMP_FILES = 27  # grc.lsj.perseus-eng1.xml to -eng27.xml, see data/lsj/README.md
+
+
+def lsj_dump_missing(folder: Path) -> int:
+    """How many of the 27 LSJ files are absent from `folder`. A partial dump would cache absences."""
+    return sum(not (folder / f"grc.lsj.perseus-eng{n}.xml").is_file() for n in range(1, LSJ_DUMP_FILES + 1))
+
 
 def default_source_bundle(repo_root: Path, lsj_tei_xml_dir: "Path | None" = None) -> SourceBundle:
     """Registers the EEE backends (idempotent -- see eee.register_backend's
@@ -75,7 +82,7 @@ def full_source_bundle(repo_root: Path) -> SourceBundle:
 
     lsj_tei_xml_dir = repo_root / "data" / "lsj"
     diorisis_catalog_path = repo_root / "data" / "diorisis" / "catalog.tsv"
-    lsj_dump_present = (lsj_tei_xml_dir / "grc.lsj.perseus-eng1.xml").is_file()
+    lsj_dump_present = lsj_dump_missing(lsj_tei_xml_dir) == 0
     lsj_period_map = (
         LSJPeriodMap.build(
             tei_xml_dir=lsj_tei_xml_dir,

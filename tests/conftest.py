@@ -17,6 +17,7 @@ from okfbuild.sources.lsj_periods import LSJPeriodMap, tlg_map_cache_is_fresh
 from okfbuild.sources.morpheus_client import MorpheusClient
 from okfbuild.sources.wiktextract_index import CachedWiktextractIndex
 from okfbuild.sources import wikipedia_client
+from okfbuild.wiring import lsj_dump_missing
 
 pytest_plugins = ["pytester"]
 
@@ -209,7 +210,7 @@ def real_source_bundle(repo_root: Path) -> SourceBundle:
     # dump is downloaded) -- checking for one of the 27 expected files, not
     # just directory existence, matches wiktextract's is_file() check above.
     lsj_tei_xml_dir = repo_root / "data" / "lsj"
-    lsj_dump_present = (lsj_tei_xml_dir / "grc.lsj.perseus-eng1.xml").is_file()
+    lsj_dump_present = lsj_dump_missing(lsj_tei_xml_dir) == 0
     diorisis_catalog_path = repo_root / "data" / "diorisis" / "catalog.tsv"
     lsj_cache_dir = repo_root / "data" / "lsj-cache"
     tlg_map_cache_path = repo_root / "data" / "lsj-tlg-map-cache.json"

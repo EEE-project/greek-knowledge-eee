@@ -23,10 +23,9 @@ from pathlib import Path
 from okfbuild.concepts import lexical_entry
 from okfbuild.lookup import lookup_word
 from okfbuild.query import LIST_FIELDS, add_filter_arguments, concept_types, find_concepts, list_mode_report
-from okfbuild.wiring import default_source_bundle, full_source_bundle
+from okfbuild.wiring import LSJ_DUMP_FILES, default_source_bundle, full_source_bundle, lsj_dump_missing
 
 _DEFAULT_PERIODS = ["homeric", "attic", "modern"]
-_LSJ_DUMP_FILES = 27  # grc.lsj.perseus-eng1.xml to -eng27.xml, see data/lsj/README.md
 
 
 def _repo_root() -> Path:
@@ -36,9 +35,9 @@ def _repo_root() -> Path:
 def _lsj_dump_dir() -> Path:
     """data/lsj, for `lookup --lsj-dump`. Stops when a file is missing: a word that stands in it would be cached as absent."""
     folder = _repo_root() / "data" / "lsj"
-    missing = sum(not (folder / f"grc.lsj.perseus-eng{n}.xml").is_file() for n in range(1, _LSJ_DUMP_FILES + 1))
+    missing = lsj_dump_missing(folder)
     if missing:
-        print(f"--lsj-dump needs the whole LSJ dump: {missing} of {_LSJ_DUMP_FILES} files are missing in {folder} (see data/lsj/README.md)", file=sys.stderr)
+        print(f"--lsj-dump needs the whole LSJ dump: {missing} of {LSJ_DUMP_FILES} files are missing in {folder} (see data/lsj/README.md)", file=sys.stderr)
         raise SystemExit(1)
     return folder
 

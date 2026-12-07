@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 (0.12.3)
+
+- Fixed: the LSJ dump is complete only with all 27 files. `full_source_bundle`'s period map and the test fixture checked file 1 only, so a partial dump could cache absent headwords. One count, `lsj_dump_missing`, now serves the CLI, the bundle and the fixture.
+- Fixed: `lookup_word` with a blank lemma (`greek-knowledge lookup ""`) returns nothing and asks no source. Before, it reached the Modern Greek engine and crashed with `IndexError`.
+- Checked: new tests for the 27-file count and the blank lemma (the blank lemma asks no source).
+
 ## 2026-12-07
 
 - Odyssey, Spanoudis fragments: every stanza now shows whole rhymed couplets; a verse borrowed from a neighbouring stanza stands in square brackets. The description names the form «στην παράδοση των κυπριακών τσιαττιστών» (version 0.12.2).

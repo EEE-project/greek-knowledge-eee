@@ -5,9 +5,17 @@ from pathlib import Path
 import pytest
 
 from okfbuild.sources.lsj_periods import LSJPeriodMap
-from okfbuild.wiring import default_source_bundle, full_source_bundle
+from okfbuild.wiring import default_source_bundle, full_source_bundle, lsj_dump_missing
 
 LSJ_FIXTURE_DIR = Path(__file__).parent / "fixtures" / "sources" / "lsj"
+
+
+@pytest.mark.parametrize("present, missing", [([1], 26), (range(1, 28), 0)])
+def test_lsj_dump_missing_counts_the_absent_files(tmp_path, present, missing):
+    for number in present:
+        (tmp_path / f"grc.lsj.perseus-eng{number}.xml").touch()
+
+    assert lsj_dump_missing(tmp_path) == missing
 
 
 @pytest.mark.parametrize("lsj_tei_xml_dir, found", [(None, False), (LSJ_FIXTURE_DIR, True)])

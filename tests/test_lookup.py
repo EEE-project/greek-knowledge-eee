@@ -32,6 +32,23 @@ def test_lookup_word_omits_sources_with_no_hit():
     assert lookup_word("ἄγνωστος", sources) == {}
 
 
+def test_lookup_word_blank_lemma_finds_nothing_and_asks_no_source():
+    engine = _eee_engine_stub()
+    sources = SourceBundle(
+        eee_engine=engine,
+        morpheus=Mock(),
+        byzantine_forms={},
+        wiktextract=Mock(),
+        lsj=Mock(),
+        wikipedia=Mock(),
+    )
+
+    for blank in ("", "   "):
+        assert lookup_word(blank, sources) == {}
+    engine.collect_slot_forms.assert_not_called()
+    sources.lsj.lookup.assert_not_called()
+
+
 def test_lookup_word_includes_every_source_with_a_hit():
     sources = SourceBundle(
         eee_engine=_eee_engine_stub(grc_forms_by_backend={"homeric": {"Nom.Sing": Mock()}}),
