@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07
+
+- **The Cypriot fragments of book 1 end at verse 30.** Verse 31 of Ραψωδία Α' renders I.22, one line after the passage, and its rhyme partner is not among the fragments. The section now holds 178 verses (183 verse lines), all in whole couplets.
+- **New `texts/odyssey/spanoudis_alignment.tsv`:** the Greek lines that each of the 178 verses renders. Made with language models; no person has checked it.
+
 ## 2026-12-01 (2)
 
 - **`greek-knowledge lookup --lsj-dump` answers a word that the LSJ cache lacks.** The command read only `data/lsj-cache/`, so a new word showed no LSJ entry, also with the local dump in `data/lsj/`. With the option, such a word is read from the dump (about 270 MB, slow) and the answer is saved in the cache; "not found" is saved too. The command stops when one of the 27 dump files is missing, so that no word is saved as absent by mistake. Without the option nothing changes. Bumped to 0.12.0.

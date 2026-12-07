@@ -298,10 +298,10 @@ def test_first_passages_hold_each_translators_own_text(file, translator, ref, li
 
 # --- Σπανούδης: fragments of a Cypriot-dialect translation that is in copyright ---
 
-_SPANOUDIS_FRAGMENTS = {"Α'": (1, 31), "Ι'": (19, 166)}  # verses of the edition's own numbering the section may hold
+_SPANOUDIS_FRAGMENTS = {"Α'": (1, 30), "Ι'": (19, 166)}  # verses of the edition's own numbering the section may hold
 # The verses of the edition that each lesson stanza holds, assigned by sense (checked line by line against the Greek).
 _SPANOUDIS_RANGES = {
-    "I.1–5": ("Α'", 1, 8), "I.6–10": ("Α'", 9, 16), "I.11–15": ("Α'", 17, 24), "I.16–21": ("Α'", 25, 31),
+    "I.1–5": ("Α'", 1, 8), "I.6–10": ("Α'", 9, 16), "I.11–15": ("Α'", 17, 24), "I.16–21": ("Α'", 25, 30),
     "IX.19–24": ("Ι'", 19, 24), "IX.25–28": ("Ι'", 25, 28), "IX.29–33": ("Ι'", 29, 30), "IX.34–38": ("Ι'", 31, 35),
     "IX.39–42": ("Ι'", 35, 39), "IX.43–46": ("Ι'", 40, 42), "IX.47–50": ("Ι'", 43, 46), "IX.51–55": ("Ι'", 47, 50),
     "IX.56–61": ("Ι'", 51, 56), "IX.62–66": ("Ι'", 57, 62), "IX.67–71": ("Ι'", 63, 66), "IX.72–75": ("Ι'", 67, 71),
@@ -429,7 +429,7 @@ def test_spanoudis_guard_rejects_drifted_copies(kind):
 
 
 def test_spanoudis_repeats_only_the_verses_that_render_two_stanzas():
-    """Only verses that render two stanzas are repeated: 179 verses on 184 verse lines."""
+    """Only verses that render two stanzas are repeated: 178 verses on 183 verse lines."""
     _, body = _spanoudis_el_file()
     counts = {}
     for ref, (rhapsody, first, last) in _SPANOUDIS_RANGES.items():
@@ -437,10 +437,34 @@ def test_spanoudis_repeats_only_the_verses_that_render_two_stanzas():
             counts[(rhapsody, number)] = counts.get((rhapsody, number), 0) + 1
     assert {verse for verse, count in counts.items() if count > 1} == _SPANOUDIS_REPEATED
     assert all(count <= 2 for count in counts.values())
-    assert len(counts) == 179 and sum(counts.values()) == 184
+    assert len(counts) == 178 and sum(counts.values()) == 183
     stanzas, _ = eee.parse_stanza_translations(body, ref_prefix="### Odyss. ")
     shown = [line for ref in stanzas["Σπανούδης"] for line in eee.strip_comment_lines(stanzas["Σπανούδης"][ref]).splitlines()]
-    assert len(shown) == 184 and len(set(shown)) == 179
+    assert len(shown) == 183 and len(set(shown)) == 178
+
+
+def test_spanoudis_fragments_hold_whole_couplets():
+    """A couplet is an odd verse and the next one: each rhapsody's fragment starts odd and ends even."""
+    for rhapsody in ("Α'", "Ι'"):
+        numbers = [n for r, first, last in _SPANOUDIS_RANGES.values() if r == rhapsody for n in (first, last)]
+        assert (min(numbers) % 2, max(numbers) % 2) == (1, 0), rhapsody
+
+
+def test_spanoudis_alignment_names_greek_lines_of_a_block_that_holds_the_verse():
+    """spanoudis_alignment.tsv has one row per verse, and its lines meet a stanza that shows the verse."""
+    path = Path(__file__).resolve().parent.parent / "texts" / "odyssey" / "spanoudis_alignment.tsv"
+    rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines() if not line.startswith("#")]
+    assert rows[0] == ["rhapsody", "verse", "book", "lines"]
+    blocks = {}
+    for ref, (rhapsody, first, last) in _SPANOUDIS_RANGES.items():
+        book, span = ref.split(".")
+        low, high = map(int, span.split("–"))
+        for number in range(first, last + 1):
+            blocks.setdefault((rhapsody, number), set()).update((book, n) for n in range(low, high + 1))
+    assert sorted((r, int(v)) for r, v, _, _ in rows[1:]) == sorted(blocks)
+    for rhapsody, number, book, lines in rows[1:]:
+        named = {(book, int(n)) for n in lines.split(",")}
+        assert named & blocks[(rhapsody, int(number))], (rhapsody, number, lines)
 
 
 def test_spanoudis_gloss_strips_away_and_is_kept_in_the_raw_text():
@@ -462,7 +486,7 @@ def test_spanoudis_description_and_provenance_state_what_was_reproduced():
     stanzas, descriptions = eee.parse_stanza_translations(body, ref_prefix="### Odyss. ")
 
     assert "κυπριακή διάλεκτος" in descriptions["Σπανούδης"]
-    assert "Α' στ. 1-31" in descriptions["Σπανούδης"] and "Ι' στ. 19-166" in descriptions["Σπανούδης"]
+    assert "Α' στ. 1-30" in descriptions["Σπανούδης"] and "Ι' στ. 19-166" in descriptions["Σπανούδης"]
     provenance = _spanoudis_section(body).splitlines()[2]
     assert provenance.startswith("<!-- Άκης Σπανούδης, Ομήρου Οδύσσεια")
     for phrase in ("In copyright", "the maintainer states that the translator permitted the use of fragments in the maintainer's demo",

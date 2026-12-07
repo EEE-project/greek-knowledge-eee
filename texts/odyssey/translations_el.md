@@ -28,7 +28,7 @@ sources:
   author: ed. A. T. Murray
 generated:
   by: process:greek-knowledge-eee-builder/0.2.0
-  at: '2026-11-04T09:45:01.526326+00:00'
+  at: '2026-12-07T10:50:36.185365+00:00'
 work: Odyssey
 passage: I.1-21, IX.19-180
 language: el
@@ -349,8 +349,8 @@ status: draft
 
 ## Σπανούδης
 
-<!-- Άκης Σπανούδης, Ομήρου Οδύσσεια στην κυπριακή διάλεκτο (the title on the imprint), in the Cypriot dialect (κυπριακή διάλεκτος / ντοπιολαλιά): a free rendering in rhymed couplets of fifteen-syllable verse (in the Cypriot folk poetry tradition, κυπριακά τσιαττιστά), 11,076 verses in all; the preface says it was made from a Modern Greek version, not from the ancient text. The imprint names the author as Μιχαλάκης (Άκης) Σπανούδης: Β' έκδοση, Λάρνακα: ΧΑΒΙΑΡΆΣ & ΦΙΛΊΠΠΟΥ ΔΕΠΕ, 2020, ISBN 978-9963-2489-1-9; γλωσσική επιμέλεια: Κώστας Κατσώνης. Print edition; no online copy was found. In copyright (the imprint forbids any reproduction without the creator's written permission): only fragments are reproduced here -- Ραψωδία Α' στ. 1-31 and Ι' στ. 19-166 of the edition's own numbering, 179 of 11,076 verses (1.6%) -- and the maintainer states that the translator permitted the use of fragments in the maintainer's demo; the rest of the translation is NOT reproduced. The text follows photographs of the printed pages that the maintainer supplied; the book is followed letter for letter, also where it looks like a slip (Ι' στ. 71 «εννοιες», 90 «με στους», 103 «Με σπέρνουν», 153 «Κίκονες» where the Greek has the Cyclopes). The one liberty is a space after the comma in a margin note that prints none (Α' στ. 1). The edition's verse numbers are dropped (each block's "Ραψωδία … στ. …" comment names its verses); its asterisks on glossed words are kept, and the margin notes that translate each starred Cypriot word into standard Greek are kept as "gloss" comment lines right after the verse. The verses were assigned to the stanzas by sense, verse by verse, in this repository: a block holds the consecutive verses that render the Greek lines of its stanza, so it can begin or end a verse before or after them; a rhymed couplet is split where its two verses render different stanzas, and a verse that renders Greek lines of two stanzas is repeated in both blocks (Ι' 35, 70, 71, 117 and 136: the 179 verses make 184 verse lines). The rendering is free and condenses or reorders: IX.29-33 has two verses only (Ι' 29-30, which render the Circe lines IX.31-32; the Calypso lines IX.29-30 and IX.33 have no counterpart), and Ι' 71 renders IX.75 but follows the verse that renders IX.76 (so Ι' 70-71 stand in both IX.72-75 and IX.76-78). -->
-<!-- **Σπανούδης, 2020** · κυπριακή διάλεκτος (ντοπιολαλιά) · έμμετρη, ελεύθερη απόδοση σε δεκαπεντασύλλαβους με ζευγαρωτή ομοιοκαταληξία (κυπριακά τσιαττιστά), κατά τον πρόλογο από μετάφραση στη δημοτική και όχι από το αρχαίο κείμενο · Β' έκδοση, Λάρνακα: ΧΑΒΙΑΡΆΣ & ΦΙΛΊΠΠΟΥ ΔΕΠΕ · γλωσσική επιμέλεια Κ. Κατσώνης · αποσπάσματα (Α' στ. 1-31, Ι' στ. 19-166) με την άδεια του μεταφραστή · οι στίχοι μοιράζονται στις στροφές κατά το νόημα, όχι ένας προς έναν -->
+<!-- Άκης Σπανούδης, Ομήρου Οδύσσεια στην κυπριακή διάλεκτο (the title on the imprint), in the Cypriot dialect (κυπριακή διάλεκτος / ντοπιολαλιά): a free rendering in rhymed couplets of fifteen-syllable verse (in the Cypriot folk poetry tradition, κυπριακά τσιαττιστά), 11,076 verses in all; the preface says it was made from a Modern Greek version, not from the ancient text. The imprint names the author as Μιχαλάκης (Άκης) Σπανούδης: Β' έκδοση, Λάρνακα: ΧΑΒΙΑΡΆΣ & ΦΙΛΊΠΠΟΥ ΔΕΠΕ, 2020, ISBN 978-9963-2489-1-9; γλωσσική επιμέλεια: Κώστας Κατσώνης. Print edition; no online copy was found. In copyright (the imprint forbids any reproduction without the creator's written permission): only fragments are reproduced here -- Ραψωδία Α' στ. 1-30 and Ι' στ. 19-166 of the edition's own numbering, 178 of 11,076 verses (1.6%) -- and the maintainer states that the translator permitted the use of fragments in the maintainer's demo; the rest of the translation is NOT reproduced. Α' στ. 31 renders I.22 (the Ethiopians), which is after these lines, and has no rhyme partner here, so it is not reproduced. The text follows photographs of the printed pages that the maintainer supplied; the book is followed letter for letter, also where it looks like a slip (Ι' στ. 71 «εννοιες», 90 «με στους», 103 «Με σπέρνουν», 153 «Κίκονες» where the Greek has the Cyclopes). The one liberty is a space after the comma in a margin note that prints none (Α' στ. 1). The edition's verse numbers are dropped (each block's "Ραψωδία … στ. …" comment names its verses); its asterisks on glossed words are kept, and the margin notes that translate each starred Cypriot word into standard Greek are kept as "gloss" comment lines right after the verse. The verses were assigned to the stanzas by sense, verse by verse, in this repository: a block holds the consecutive verses that render the Greek lines of its stanza, so it can begin or end a verse before or after them; a rhymed couplet is split where its two verses render different stanzas, and a verse that renders Greek lines of two stanzas is repeated in both blocks (Ι' 35, 70, 71, 117 and 136: the 178 verses make 183 verse lines). The rendering is free and condenses or reorders: IX.29-33 has two verses only (Ι' 29-30, which render the Circe lines IX.31-32; the Calypso lines IX.29-30 and IX.33 have no counterpart), and Ι' 71 renders IX.75 but follows the verse that renders IX.76 (so Ι' 70-71 stand in both IX.72-75 and IX.76-78). -->
+<!-- **Σπανούδης, 2020** · κυπριακή διάλεκτος (ντοπιολαλιά) · έμμετρη, ελεύθερη απόδοση σε δεκαπεντασύλλαβους με ζευγαρωτή ομοιοκαταληξία (κυπριακά τσιαττιστά), κατά τον πρόλογο από μετάφραση στη δημοτική και όχι από το αρχαίο κείμενο · Β' έκδοση, Λάρνακα: ΧΑΒΙΑΡΆΣ & ΦΙΛΊΠΠΟΥ ΔΕΠΕ · γλωσσική επιμέλεια Κ. Κατσώνης · αποσπάσματα (Α' στ. 1-30, Ι' στ. 19-166) με την άδεια του μεταφραστή · οι στίχοι μοιράζονται στις στροφές κατά το νόημα, όχι ένας προς έναν -->
 
 ### Odyss. I.1–5
 
@@ -393,7 +393,7 @@ status: draft
 
 ### Odyss. I.16–21
 
-<!-- Ραψωδία Α' στ. 25–31 -->
+<!-- Ραψωδία Α' στ. 25–30 -->
 τζι άμαν ερέξαν οι τζαιροί με τα πολλά τα πάθη
 τζι όπως τα φέραν οι θεοί τζι έσσω εξαναστράφην,
 έμελλέν του για να βρεθεί ομπρός π'άλλον αγώναν
@@ -402,7 +402,6 @@ status: draft
 <!-- gloss: άκκαμμαν — μεγάλος θυμός -->
 Εχόγλαν* που το μίσος του πριν φτάσει στην πατρίδαν,
 <!-- gloss: Εχόγλαν — έβραζε -->
-στους μακρινούς Αιθίοπες πάει που κατοικούσιν
 
 ### Odyss. IX.19–24
 
