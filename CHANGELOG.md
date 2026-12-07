@@ -2,6 +2,7 @@
 
 ## 2026-12-07
 
+- Odyssey, Spanoudis fragments: every stanza now shows whole rhymed couplets; a verse borrowed from a neighbouring stanza stands in square brackets. The description names the form «στην παράδοση των κυπριακών τσιαττιστών» (version 0.12.2).
 - **The Cypriot fragments of book 1 end at verse 30.** Verse 31 of Ραψωδία Α' renders I.22, one line after the passage, and its rhyme partner is not among the fragments. The section now holds 178 verses (183 verse lines), all in whole couplets.
 - **New `texts/odyssey/spanoudis_alignment.tsv`:** the Greek lines that each of the 178 verses renders. Made with language models; no person has checked it.
 

@@ -299,18 +299,17 @@ def test_first_passages_hold_each_translators_own_text(file, translator, ref, li
 # --- Σπανούδης: fragments of a Cypriot-dialect translation that is in copyright ---
 
 _SPANOUDIS_FRAGMENTS = {"Α'": (1, 30), "Ι'": (19, 166)}  # verses of the edition's own numbering the section may hold
-# The verses of the edition that each lesson stanza holds, assigned by sense (checked line by line against the Greek).
+# The verses of the edition that each lesson stanza shows: those that render it (assigned by sense) plus the borrowed partners of a split couplet.
 _SPANOUDIS_RANGES = {
     "I.1–5": ("Α'", 1, 8), "I.6–10": ("Α'", 9, 16), "I.11–15": ("Α'", 17, 24), "I.16–21": ("Α'", 25, 30),
-    "IX.19–24": ("Ι'", 19, 24), "IX.25–28": ("Ι'", 25, 28), "IX.29–33": ("Ι'", 29, 30), "IX.34–38": ("Ι'", 31, 35),
-    "IX.39–42": ("Ι'", 35, 39), "IX.43–46": ("Ι'", 40, 42), "IX.47–50": ("Ι'", 43, 46), "IX.51–55": ("Ι'", 47, 50),
-    "IX.56–61": ("Ι'", 51, 56), "IX.62–66": ("Ι'", 57, 62), "IX.67–71": ("Ι'", 63, 66), "IX.72–75": ("Ι'", 67, 71),
-    "IX.76–78": ("Ι'", 70, 73), "IX.79–81": ("Ι'", 74, 76), "IX.82–86": ("Ι'", 77, 81), "IX.87–90": ("Ι'", 82, 85),
-    "IX.91–93": ("Ι'", 86, 88), "IX.94–97": ("Ι'", 89, 92), "IX.98–104": ("Ι'", 93, 99), "IX.105–111": ("Ι'", 100, 106),
-    "IX.112–115": ("Ι'", 107, 110), "IX.116–121": ("Ι'", 111, 117), "IX.122–124": ("Ι'", 117, 118),
-    "IX.125–129": ("Ι'", 119, 121), "IX.130–133": ("Ι'", 122, 125), "IX.134–139": ("Ι'", 126, 131),
-    "IX.140–141": ("Ι'", 132, 132), "IX.142–145": ("Ι'", 133, 136), "IX.146–151": ("Ι'", 136, 140),
-    "IX.152–155": ("Ι'", 141, 144), "IX.156–160": ("Ι'", 145, 148), "IX.161–165": ("Ι'", 149, 152),
+    "IX.19–24": ("Ι'", 19, 24), "IX.25–28": ("Ι'", 25, 28), "IX.29–33": ("Ι'", 29, 30), "IX.34–38": ("Ι'", 31, 36),
+    "IX.39–42": ("Ι'", 35, 40), "IX.43–46": ("Ι'", 39, 42), "IX.47–50": ("Ι'", 43, 46), "IX.51–55": ("Ι'", 47, 50),
+    "IX.56–61": ("Ι'", 51, 56), "IX.62–66": ("Ι'", 57, 62), "IX.67–71": ("Ι'", 63, 66), "IX.72–75": ("Ι'", 67, 72),
+    "IX.76–78": ("Ι'", 69, 74), "IX.79–81": ("Ι'", 73, 76), "IX.82–86": ("Ι'", 77, 82), "IX.87–90": ("Ι'", 81, 86),
+    "IX.91–93": ("Ι'", 85, 88), "IX.94–97": ("Ι'", 89, 92), "IX.98–104": ("Ι'", 93, 100), "IX.105–111": ("Ι'", 99, 106),
+    "IX.112–115": ("Ι'", 107, 110), "IX.116–121": ("Ι'", 111, 118), "IX.122–124": ("Ι'", 117, 118), "IX.125–129": ("Ι'", 119, 122),
+    "IX.130–133": ("Ι'", 121, 126), "IX.134–139": ("Ι'", 125, 132), "IX.140–141": ("Ι'", 131, 132), "IX.142–145": ("Ι'", 133, 136),
+    "IX.146–151": ("Ι'", 135, 140), "IX.152–155": ("Ι'", 141, 144), "IX.156–160": ("Ι'", 145, 148), "IX.161–165": ("Ι'", 149, 152),
     "IX.166–169": ("Ι'", 153, 156), "IX.170–176": ("Ι'", 157, 162), "IX.177–180": ("Ι'", 163, 166),
 }
 _SPANOUDIS_REPEATED = {("Ι'", 35), ("Ι'", 70), ("Ι'", 71), ("Ι'", 117), ("Ι'", 136)}  # verses that stand in two blocks
@@ -428,26 +427,30 @@ def test_spanoudis_guard_rejects_drifted_copies(kind):
     assert _spanoudis_problems(section.replace(old, new)) != []
 
 
-def test_spanoudis_repeats_only_the_verses_that_render_two_stanzas():
-    """Only verses that render two stanzas are repeated: 178 verses on 183 verse lines."""
+def _spanoudis_shown():
+    """{stanza ref: the verse lines it shows}, from the generated file."""
     _, body = _spanoudis_el_file()
-    counts = {}
-    for ref, (rhapsody, first, last) in _SPANOUDIS_RANGES.items():
-        for number in range(first, last + 1):
-            counts[(rhapsody, number)] = counts.get((rhapsody, number), 0) + 1
-    assert {verse for verse, count in counts.items() if count > 1} == _SPANOUDIS_REPEATED
-    assert all(count <= 2 for count in counts.values())
-    assert len(counts) == 178 and sum(counts.values()) == 183
     stanzas, _ = eee.parse_stanza_translations(body, ref_prefix="### Odyss. ")
-    shown = [line for ref in stanzas["Σπανούδης"] for line in eee.strip_comment_lines(stanzas["Σπανούδης"][ref]).splitlines()]
-    assert len(shown) == 183 and len(set(shown)) == 178
+    return {ref: eee.strip_comment_lines(raw).splitlines() for ref, raw in stanzas["Σπανούδης"].items()}
 
 
-def test_spanoudis_fragments_hold_whole_couplets():
-    """A couplet is an odd verse and the next one: each rhapsody's fragment starts odd and ends even."""
-    for rhapsody in ("Α'", "Ι'"):
-        numbers = [n for r, first, last in _SPANOUDIS_RANGES.values() if r == rhapsody for n in (first, last)]
-        assert (min(numbers) % 2, max(numbers) % 2) == (1, 0), rhapsody
+def test_spanoudis_every_stanza_shows_whole_couplets():
+    """A couplet is an odd verse and the next one: each block starts odd and ends even."""
+    for ref, (_, first, last) in _SPANOUDIS_RANGES.items():
+        assert (first % 2, last % 2) == (1, 0), ref
+
+
+def test_spanoudis_brackets_mark_only_a_partner_borrowed_from_another_stanza():
+    """21 bracketed lines, each at a block's edge and shown without brackets by the stanza it renders: 178 verses on 204 lines."""
+    shown = _spanoudis_shown()
+    own = {line for lines in shown.values() for line in lines if not line.startswith("[")}
+    borrowed = []
+    for ref, lines in shown.items():
+        for position, line in enumerate(lines):
+            if line.startswith("["):
+                assert line.endswith("]") and position in (0, len(lines) - 1) and line[1:-1] in own, (ref, line)
+                borrowed.append(line)
+    assert len(borrowed) == 21 and len(own) == 178 and sum(map(len, shown.values())) == 204
 
 
 def test_spanoudis_alignment_names_greek_lines_of_a_block_that_holds_the_verse():
@@ -455,12 +458,13 @@ def test_spanoudis_alignment_names_greek_lines_of_a_block_that_holds_the_verse()
     path = Path(__file__).resolve().parent.parent / "texts" / "odyssey" / "spanoudis_alignment.tsv"
     rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines() if not line.startswith("#")]
     assert rows[0] == ["rhapsody", "verse", "book", "lines"]
-    blocks = {}
+    blocks, shown = {}, _spanoudis_shown()
     for ref, (rhapsody, first, last) in _SPANOUDIS_RANGES.items():
         book, span = ref.split(".")
         low, high = map(int, span.split("–"))
-        for number in range(first, last + 1):
-            blocks.setdefault((rhapsody, number), set()).update((book, n) for n in range(low, high + 1))
+        for number, line in zip(range(first, last + 1), shown[ref]):
+            if not line.startswith("["):  # a borrowed verse does not render this stanza
+                blocks.setdefault((rhapsody, number), set()).update((book, n) for n in range(low, high + 1))
     assert sorted((r, int(v)) for r, v, _, _ in rows[1:]) == sorted(blocks)
     for rhapsody, number, book, lines in rows[1:]:
         named = {(book, int(n)) for n in lines.split(",")}
@@ -491,7 +495,7 @@ def test_spanoudis_description_and_provenance_state_what_was_reproduced():
     assert provenance.startswith("<!-- Άκης Σπανούδης, Ομήρου Οδύσσεια")
     for phrase in ("In copyright", "the maintainer states that the translator permitted the use of fragments in the maintainer's demo",
                    "the rest of the translation is NOT reproduced", "by sense, verse by verse",
-                   "a rhymed couplet is split where its two verses render different stanzas",
+                   "each block still shows the whole couplet, with the borrowed verse in square brackets",
                    "a verse that renders Greek lines of two stanzas is repeated in both blocks",
                    "the Calypso lines IX.29-30 and IX.33 have no counterpart", "153 «Κίκονες» where the Greek has the Cyclopes"):
         assert phrase in provenance
