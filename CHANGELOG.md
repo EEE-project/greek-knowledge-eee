@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08
+
+- Cached answers added: LSJ for 23 headwords (15 of them "no entry") and Morpheus for 22 words. These lookups now need no LSJ dump and no network.
+
 ## 2026-12-07 (0.12.3)
 
 - Fixed: the LSJ dump is complete only with all 27 files. `full_source_bundle`'s period map and the test fixture checked file 1 only, so a partial dump could cache absent headwords. One count, `lsj_dump_missing`, now serves the CLI, the bundle and the fixture.

@@ -3,7 +3,7 @@
 A Greek language & culture knowledge base in Google's Open Knowledge
 Format (OKF v0.2), built on the Ελληνικά Εκπαιδευτικά Εργαλεία (EEE) —
 Greek Language Educational Tools — morphology engine. A standalone
-personal/research project, not (yet) part of the EEE-project org. Built
+personal/research project. Built
 by a batch pipeline that reads EEE course lesson materials (starting
 with the Odyssey and Kavafis Ithaki courses) and queries the EEE
 morphology engine plus several external linguistic sources, producing
