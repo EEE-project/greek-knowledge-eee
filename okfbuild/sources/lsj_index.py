@@ -16,6 +16,7 @@ than defusedxml's own default (their benign DTD-internal parameter
 entities would otherwise be rejected too).
 """
 
+import csv
 import logging
 import re
 from dataclasses import asdict, dataclass, replace
@@ -529,9 +530,27 @@ def _extract_segments(el, in_greek: bool = False) -> "list[LSJSegment]":
     return _resolve_dialect_scope(_flatten_for_dialect_scope(el, in_greek))
 
 
+def _headword_entries(root):
+    """Each LSJ entry in one parsed file, as (headword, entry element), in document order."""
+    for entry_el in root.iter():
+        if _local_name(entry_el.tag) not in _ENTRY_TAGS:
+            continue
+        raw_headword = entry_el.get("key") or entry_el.get("n")
+        if raw_headword:
+            yield _beta_code_to_greek(raw_headword), entry_el
+
+
+def _collect_gloss(glosses: "dict[str, str]", headword: str, entry_el) -> None:
+    if headword not in glosses:
+        gloss = _first_gloss(entry_el)
+        if gloss:
+            glosses[headword] = gloss
+
+
 def _load_entries(
     tei_xml_dir: Path,
     tlg_abbreviation_collector: "dict[str, set[str]] | None" = None,
+    gloss_collector: "dict[str, str] | None" = None,
 ) -> "dict[str, list[LSJSegment]]":
     """Parse the 27 Perseus LSJ TEI-XML files (~270MB, see
     claude-research.md §2.2 for the exact source) into a headword-keyed
@@ -611,7 +630,9 @@ def _load_entries(
     completely unaffected and pay nothing extra for it. Nothing in this
     plan's scope currently constructs such a caller (that's SourceBundle
     wiring, a later section's job) -- this only makes the capability
-    exist and directly tested."""
+    exist and directly tested.
+
+    If `gloss_collector` is given, it gets each headword's English gloss from the same parse."""
     entries: "dict[str, list[LSJSegment]]" = {}
     for xml_file in sorted(Path(tei_xml_dir).glob("*.xml")):
         root = ET.parse(xml_file, parser=_LSJXMLParser()).getroot()
@@ -625,13 +646,9 @@ def _load_entries(
 
             for tlg_author, abbreviation in collect_bibl_author_pairs_from_root(root, str(xml_file)):
                 tlg_abbreviation_collector.setdefault(tlg_author, set()).add(abbreviation)
-        for entry_el in root.iter():
-            if _local_name(entry_el.tag) not in _ENTRY_TAGS:
-                continue
-            raw_headword = entry_el.get("key") or entry_el.get("n")
-            if not raw_headword:
-                continue
-            headword = _beta_code_to_greek(raw_headword)
+        for headword, entry_el in _headword_entries(root):
+            if gloss_collector is not None:
+                _collect_gloss(gloss_collector, headword, entry_el)
             segments = _extract_segments(entry_el)
             if not segments:
                 continue
@@ -640,6 +657,38 @@ def _load_entries(
             else:
                 entries[headword] = segments
     return entries
+
+
+def _gloss_elements(el):
+    """The <tr> elements under `el` in document order; a <cit> quotes an author, not the lemma's gloss, so it is skipped."""
+    for child in el:
+        tag = _local_name(child.tag)
+        if tag == "tr":
+            yield child
+        elif tag != "cit":
+            yield from _gloss_elements(child)
+
+
+_ENGLISH_GLOSS = re.compile(r"[a-z][A-Za-z ,'-]*[A-Za-z]|[A-Z][A-Za-z ,'-]{2,}[A-Za-z]")
+
+
+def _first_gloss(entry_el) -> "str | None":
+    """The first <tr> outside a citation that reads as English; LSJ also puts Latin and abbreviations in <tr>."""
+    for tr in _gloss_elements(entry_el):
+        text = " ".join("".join(tr.itertext()).split()).rstrip(",;:.!? ")
+        if _ENGLISH_GLOSS.fullmatch(text):
+            return text
+    return None
+
+
+def _load_glosses(tei_xml_dir: Path) -> "dict[str, str]":
+    """Headword -> English gloss for each LSJ entry; of two entries with one headword, the first with a gloss wins."""
+    glosses: dict[str, str] = {}
+    for xml_file in sorted(Path(tei_xml_dir).glob("*.xml")):
+        root = ET.parse(xml_file, parser=_LSJXMLParser()).getroot()
+        for headword, entry_el in _headword_entries(root):
+            _collect_gloss(glosses, headword, entry_el)
+    return glosses
 
 
 _CACHE_FORMAT_VERSION = 2
@@ -740,6 +789,7 @@ class CachedLSJIndex:
         cache_dir: Path,
         tei_xml_dir: "Path | None" = None,
         preloaded_index: "dict[str, list[LSJSegment]] | None" = None,
+        glosses: "dict[str, str] | None" = None,
     ):
         """`preloaded_index`: for a caller that already scanned
         `tei_xml_dir` for another purpose (see _load_entries()'s own
@@ -747,11 +797,14 @@ class CachedLSJIndex:
         to reuse that result instead of doing its own, otherwise-
         independent lazy scan on first miss. None (the default) leaves
         the normal lazy behavior completely unchanged -- every existing
-        caller is unaffected."""
+        caller is unaffected.
+
+        `glosses`: a dict the lazy scan fills with each headword's English gloss, for CachedLSJGloss."""
         self._cache = KeyedJsonCache(cache_dir)
         self.cache_dir = self._cache.cache_dir
         self._tei_xml_dir = tei_xml_dir
         self._full_index: "dict[str, list[LSJSegment]] | None" = preloaded_index
+        self._glosses = glosses
 
     def lookup(self, headword: str) -> "list[LSJSegment] | None":
         hit, cached = self._cache.read(headword)
@@ -769,8 +822,51 @@ class CachedLSJIndex:
                     "not caching, since this isn't a confirmed absence", headword,
                 )
                 return None
-            self._full_index = _load_entries(self._tei_xml_dir)
+            self._full_index = _load_entries(self._tei_xml_dir, gloss_collector=self._glosses)
 
         segments = self._full_index.get(headword)
         self._cache.write(headword, _encode_cached_entry(segments))
         return segments
+
+
+def load_gloss_overrides(path: Path) -> "dict[str, str | None]":
+    """Reviewed glosses from a TSV with `lemma` and `gloss` columns; a blank gloss maps to None, which keeps the placeholder."""
+    with Path(path).open(encoding="utf-8", newline="") as handle:
+        return {row["lemma"]: (row["gloss"] or None) for row in csv.DictReader(handle, delimiter="\t")}
+
+
+class CachedLSJGloss:
+    """The English gloss of a headword, cached one file per headword; a reviewed override wins over the dump and the cache."""
+
+    def __init__(
+        self,
+        cache_dir: Path,
+        tei_xml_dir: "Path | None" = None,
+        overrides: "dict[str, str | None] | None" = None,
+        glosses: "dict[str, str] | None" = None,
+    ):
+        self._cache = KeyedJsonCache(cache_dir)
+        self._tei_xml_dir = tei_xml_dir
+        self._overrides = overrides or {}
+        self._glosses: dict[str, str] = {} if glosses is None else glosses
+        self._scanned = False
+
+    def lookup(self, headword: str) -> "str | None":
+        if headword in self._overrides:
+            return self._overrides[headword]
+        hit, cached = self._cache.read(headword)
+        if hit:
+            return cached
+        if not self._glosses and not self._scanned:
+            if self._tei_xml_dir is None or not self._tei_xml_dir.is_dir():
+                logger.warning(
+                    "LSJ gloss cache miss for %r and no local TEI-XML dump available to resolve it -- "
+                    "not caching, since this isn't a confirmed absence",
+                    headword,
+                )
+                return None
+            self._glosses.update(_load_glosses(self._tei_xml_dir))
+            self._scanned = True
+        gloss = self._glosses.get(headword)
+        self._cache.write(headword, gloss)
+        return gloss

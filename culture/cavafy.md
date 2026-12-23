@@ -1,7 +1,8 @@
 ---
 type: Cultural Context
 title: cavafy
-description: 'Cultural context: cavafy'
+description: 'Constantine P. Cavafy and his poem Ithaka: his life in Alexandria, the
+  mythical figures in the poem, its mixed poetic language, and its recorded readings.'
 tags:
 - poetry
 - cavafy
@@ -58,7 +59,9 @@ sources:
   author: Deep Pressed (YouTube channel)
 generated:
   by: process:greek-knowledge-eee-builder/0.2.0
-  at: '2026-09-22T08:35:13.835501+00:00'
+  at: '2026-12-23T19:23:07.423494+00:00'
+author: Constantine P. Cavafy (Kavafis, Καβάφης)
+work: Ithaka
 related_words:
 - νόστος
 related_lessons:
@@ -67,7 +70,16 @@ related_lessons:
 - modern_greek/b1greeklanguageandculture/kavafis_ithaki/3
 - modern_greek/b1greeklanguageandculture/kavafis_ithaki/4
 dialect: []
+periods_spanned:
+  from: modern
+  to: modern
 verified: []
+work_data:
+  title: Ithaka
+  greek_title: Ιθάκη
+  date: November 1911
+  source: https://en.wikipedia.org/wiki/Ithaca_(poem)
+  retrieved: '2026-12-23'
 status: draft
 ---
 ## Who was Cavafy

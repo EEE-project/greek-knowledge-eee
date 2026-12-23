@@ -58,6 +58,32 @@ def test_query_example_prints_a_tally_scoped_by_verified(repo_root):
     assert len(lines) > 1 and all(re.fullmatch(r"\S.* \(\d+\)", line) for line in lines[1:])
 
 
+def test_query_example_output_prints_the_fields_it_names(repo_root):
+    lines = _run_query_example(repo_root, "--type", "grammar", "--level", "beginner", "--output", "title,status")
+
+    expected = find_concepts(repo_root, type="Grammatical Rule", level="beginner")
+    assert expected
+    assert [line.split("  —  ")[0] for line in lines] == [str(path.relative_to(repo_root)) for path, _ in expected]
+    assert all(len(line.split("  —  ")) == 3 for line in lines)
+
+
+def test_query_example_print_shows_the_text_of_each_match_without_its_metadata(repo_root):
+    lines = _run_query_example(repo_root, "--type", "grammar", "--period", "modern", "--verified", "--print")
+
+    assert lines[0] == "" and lines[1].startswith("== grammar/") and lines[1].endswith(" ==")
+    assert not any(line.startswith(("description:", "generated:")) for line in lines)
+
+
+def test_query_example_refuses_a_field_that_no_matched_note_has(repo_root):
+    result = subprocess.run(
+        [sys.executable, str(repo_root / "examples" / "query_knowledge.py"), "--type", "grammar", "--output", "titel"],
+        capture_output=True, text=True,
+    )
+
+    assert result.returncode == 2
+    assert "'titel'" in result.stderr
+
+
 @pytest.fixture(scope="module")
 def example_runs(repo_root):
     """Each case once, 4 at a time: the runs are independent and spend most of their 3-4 s importing."""

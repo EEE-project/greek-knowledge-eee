@@ -14,6 +14,7 @@ generated:
   by: process:greek-knowledge-eee-builder/0.2.0
   at: '2026-09-21T08:29:55.364814+00:00'
 work: Kavafis, Ithaka
+author: Constantine P. Cavafy (Kavafis, Καβάφης)
 passage: 1-36
 language: ru
 translators:

@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: third-singular-present-indicative
-description: 'Grammatical rule: third-singular-present-indicative'
+description: 'The third-person singular present ending -ei, how contract verbs fuse their vowel with it, and the irregular form of the verb to be.'
 tags:
 - morphology
 - verb

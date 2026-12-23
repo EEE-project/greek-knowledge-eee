@@ -12,7 +12,7 @@ from okfbuild.sources.byzantine_lexicon import load_byzantine_forms
 from okfbuild.sources.eee_engine import FormSourceType, SlotForms
 from okfbuild.sources.iecor_client import load_iecor_cognates
 from okfbuild.sources.llm_gap_filler import GapFillerConfig, LLMModelConfig
-from okfbuild.sources.lsj_index import CachedLSJIndex, _load_entries
+from okfbuild.sources.lsj_index import CachedLSJGloss, CachedLSJIndex, _load_entries, load_gloss_overrides
 from okfbuild.sources.lsj_periods import LSJPeriodMap, tlg_map_cache_is_fresh
 from okfbuild.sources.morpheus_client import MorpheusClient
 from okfbuild.sources.wiktextract_index import CachedWiktextractIndex
@@ -248,6 +248,11 @@ def real_source_bundle(repo_root: Path) -> SourceBundle:
         tei_xml_dir=lsj_tei_xml_dir if lsj_dump_present else None,
         preloaded_index=preloaded_lsj_entries,
     )
+    lsj_gloss = CachedLSJGloss(
+        cache_dir=repo_root / "data" / "lsj-gloss-cache",
+        tei_xml_dir=lsj_tei_xml_dir if lsj_dump_present else None,
+        overrides=load_gloss_overrides(repo_root / "data" / "lsj-gloss-overrides.tsv"),
+    )
     # Same conditional-availability shape as `lsj` immediately above, not
     # cost-gated the way real_source_bundle_with_gap_filler's separate
     # opt-in fixture is (that one exists specifically to keep real, billed
@@ -280,6 +285,7 @@ def real_source_bundle(repo_root: Path) -> SourceBundle:
         byzantine_forms=byzantine_forms,
         wiktextract=wiktextract,
         lsj=lsj,
+        lsj_gloss=lsj_gloss,
         wikipedia=wikipedia_client,
         lsj_period_map=lsj_period_map,
         iecor=iecor,

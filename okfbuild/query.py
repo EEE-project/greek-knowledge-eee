@@ -1,5 +1,5 @@
-"""Read-only, cross-concept-type querying of this KB's own committed
-files by frontmatter — type, level, period, dialect, author, work,
+"""Read-only, cross-concept-type querying of this KB's own
+files by frontmatter — type, level, period, dialect, author, source, work,
 language — and, on request, by whether the file's current text carries a
 verification record. Reads
 already-written words/grammar/culture/texts content via okf.read(); never
@@ -8,12 +8,14 @@ read-only entry point for *external* sources instead.
 """
 
 import argparse
+import functools
+import json
 import re
 from collections import Counter
 from collections.abc import Collection
 from pathlib import Path
 
-from okfbuild import okf
+from okfbuild import ancient_authors, okf
 from okfbuild.okf import ConceptFile
 from okfbuild.periods import PERIOD_ORDER
 
@@ -28,7 +30,7 @@ TYPES_BY_DIR = {
 }
 _DIR_BY_TYPE = {concept_type: dirname for dirname, types in TYPES_BY_DIR.items() for concept_type in types}
 
-LIST_FIELDS = ("type", "level", "period", "dialect", "author", "work", "language")
+LIST_FIELDS = ("type", "level", "period", "dialect", "author", "source", "work", "language")
 
 Selection = str | Collection[str] | None
 
@@ -103,6 +105,15 @@ def _period_matches(concept: ConceptFile, periods: set[str]) -> bool:
     return not periods.isdisjoint(_periods_for(concept))
 
 
+def _names(value: object) -> list[str]:
+    """The name or names in a note's author: or work: field: one string, or a list of strings."""
+    if isinstance(value, str):
+        return [value] if value else []
+    if isinstance(value, list):
+        return [name for name in value if isinstance(name, str) and name]
+    return []
+
+
 def _field_values(concept: ConceptFile, field: str) -> list[str]:
     if field == "type":
         return [concept.type] if concept.type else []
@@ -112,17 +123,41 @@ def _field_values(concept: ConceptFile, field: str) -> list[str]:
         dialect_list = concept.extra_frontmatter.get("dialect")
         return list(dialect_list) if isinstance(dialect_list, list) else []
     if field == "author":
+        named = [ancient_authors.canonical_name(name) for name in _names(concept.extra_frontmatter.get("author"))]
+        return list(dict.fromkeys(named + sorted(ancient_authors.cited_writers(concept.body))))
+    if field == "source":
         return [source.author for source in concept.sources if source.author]
     if field == "period":
         return _periods_for(concept)
-    if field in ("work", "language"):
+    if field == "work":
+        return _names(concept.extra_frontmatter.get("work"))
+    if field == "language":
         value = concept.extra_frontmatter.get(field)
         return [value] if isinstance(value, str) and value else []
     raise ValueError(f"unknown field: {field!r}")
 
 
 def _contains_any(values: list[str], needles: list[str]) -> bool:
-    return any(needle.lower() in value.lower() for needle in needles for value in values)
+    return any(ancient_authors.fold(needle) in ancient_authors.fold(value) for needle in needles for value in values)
+
+
+def _names_match(values: list[str], term: str) -> bool:
+    """Whether `term` names one of `values`: a whole name, a whole word of a name, or a 3+ letter start of a word."""
+    wanted = ancient_authors.fold(term)
+    forms = ancient_authors.name_forms()
+    if wanted in forms:
+        return any(forms.get(ancient_authors.fold(value), frozenset({value})) & forms[wanted] for value in values)
+    if wanted in _name_words():
+        return any(wanted in re.findall(r"\w+", ancient_authors.fold(value)) for value in values)
+    if len(wanted) <= 2:  # two letters are an abbreviation: no prefix, so `em` does not find Empiricus
+        return False
+    return any(re.search(r"(?<!\w)" + re.escape(wanted), ancient_authors.fold(value)) for value in values)
+
+
+@functools.cache
+def _name_words() -> frozenset[str]:
+    """The words of the names the table holds: `philo` is one of them, so it matches whole words and not `Philostratus`."""
+    return frozenset(word for form in ancient_authors.name_forms() for word in re.findall(r"\w+", form))
 
 
 def _level_matches(concept: ConceptFile, levels: list[str]) -> bool:
@@ -130,7 +165,23 @@ def _level_matches(concept: ConceptFile, levels: list[str]) -> bool:
 
 
 def _author_matches(concept: ConceptFile, authors: list[str]) -> bool:
-    return _contains_any(_field_values(concept, "author"), authors)
+    values = _field_values(concept, "author")
+    for term in authors:
+        if _names_match(values, term):  # a whole name, comma and all: `Stobaeus, Joannes`
+            return True
+        writer, separator, reference = term.partition(", ")
+        if separator and _cites_reference(concept.body, writer, reference):
+            return True
+    return False
+
+
+def _cites_reference(body: str, writer: str, reference: str) -> bool:
+    """`homer, Il. 23.620`: the body cites that passage where a citation credits this writer (ancient_authors.credited_for)."""
+    return _names_match(sorted(ancient_authors.credited_for(body, reference)), writer)
+
+
+def _source_matches(concept: ConceptFile, sources: list[str]) -> bool:
+    return _contains_any(_field_values(concept, "source"), sources)
 
 
 def _dialect_matches(concept: ConceptFile, dialects: list[str]) -> bool:
@@ -161,6 +212,7 @@ def list_values(
     type: Selection = None,
     level: Selection = None,
     author: Selection = None,
+    source: Selection = None,
     period: Selection = None,
     dialect: Selection = None,
     work: Selection = None,
@@ -172,11 +224,11 @@ def list_values(
     to scope the tally (e.g. type="Grammatical Rule" to see only
     level values used on grammar rules, verified=True to count only
     concepts with a current verification record). `field` is one of "type",
-    "level", "period", "dialect", "author", "work", "language"; any
+    "level", "period", "dialect", "author", "source", "work", "language"; any
     filter matching `field` itself is ignored, since `field`'s own value
     is what's being enumerated, not filtered on. Sorted by count
     descending, then value."""
-    scope = dict(type=type, level=level, author=author, period=period, dialect=dialect, work=work, language=language)
+    scope = dict(type=type, level=level, author=author, source=source, period=period, dialect=dialect, work=work, language=language)
     scope.pop(field, None)
     matches = find_concepts(repo_root, verified=verified, **scope)
     return _tally(matches, field)
@@ -221,14 +273,15 @@ _FILTER_HELP = {
     "level": "a level tag on the concept (free text: beginner, A2, B1...)",
     "period": "a period the concept spans (homeric, attic, koine, byzantine, modern), or a range such as homeric..attic",
     "dialect": "a dialect tag on the concept",
-    "author": "case-insensitive substring of any source's author",
+    "author": "a writer: the author: field of a note, or an ancient writer it cites by passage (e.g. homer, euclid, 'homer, Il. 23.620', or a name exactly as `--author list` prints it); a term of three letters or more matches each name that has a word starting with those letters; the passage must be whole; case and accents ignored",
+    "source": "a cited source's author, such as an editor or a producer (e.g. murray, perseus); case and accents ignored",
     "work": "case-insensitive substring of a text's work title (e.g. ithaka)",
     "language": "a text's exact language code (el, en, ru, grc...)",
 }
 
 
 def add_filter_arguments(parser: argparse.ArgumentParser) -> None:
-    """Add the seven filter flags and the --verified switch shared by
+    """Add the eight filter flags and the --verified switch shared by
     `greek-knowledge query` and examples/query_knowledge.py. Each filter
     fills a list (see split_values) that find_concepts()/list_mode_report()
     take as they are."""
@@ -259,12 +312,66 @@ def add_filter_arguments(parser: argparse.ArgumentParser) -> None:
     )
 
 
+def add_display_arguments(parser: argparse.ArgumentParser) -> None:
+    """Add the flags that choose what each match prints, shared by `greek-knowledge query` and examples/query_knowledge.py."""
+    show = parser.add_mutually_exclusive_group()
+    show.add_argument(
+        "--print", "--full", dest="print_text", action="store_true",
+        help="print the text of each match (its body, without the metadata), under a header with its path; --full is the same flag",
+    )
+    show.add_argument(
+        "--output", action="extend", type=split_values, metavar="FIELD",
+        help="print these metadata fields of each match instead of its description: any field of the note, such as title, level, periods or status; repeat the flag or separate the names with a comma",
+    )
+
+
+def print_matches(
+    matches: list[tuple[Path, ConceptFile]],
+    repo_root: Path,
+    *,
+    output: list[str] | None = None,
+    text: bool = False,
+) -> None:
+    """Print each match's description, its `output` fields, or its body; ValueError if a field in `output` is in no match."""
+    if not matches:
+        print("No concepts match those filters.")
+        return
+    if text:
+        for path, concept in matches:
+            print(f"\n== {path.relative_to(repo_root)} ==")
+            print(concept.body)
+        return
+
+    fields = output or ["description"]
+    if not output:  # the default is the description, which each ConceptFile already holds
+        metadata = {path: {"description": concept.description} for path, concept in matches}
+    else:
+        metadata = {path: okf.read_frontmatter(path) for path, _ in matches}
+    known = set().union(*metadata.values())
+    unknown = [field for field in fields if field not in known]
+    if unknown:
+        raise ValueError(f"no matched note has the field {unknown[0]!r}; the matched notes have: {', '.join(sorted(known))}")
+    for path, _ in matches:
+        values = [_shown(metadata[path].get(field)) for field in fields]
+        print(f"{path.relative_to(repo_root)}  —  {'  —  '.join(values)}")
+
+
+def _shown(value: object) -> str:
+    """One metadata value as text: a list or a mapping as JSON, a missing value as nothing."""
+    if value is None:
+        return ""
+    if isinstance(value, (list, dict)):
+        return json.dumps(value, ensure_ascii=False)
+    return str(value)
+
+
 def find_concepts(
     repo_root: Path,
     *,
     type: Selection = None,
     level: Selection = None,
     author: Selection = None,
+    source: Selection = None,
     period: Selection = None,
     dialect: Selection = None,
     work: Selection = None,
@@ -278,6 +385,8 @@ def find_concepts(
     `type` is a concept type; `period` values may be `from..to` ranges of
     PERIOD_ORDER; `work` is a case-insensitive substring of a text's work
     title and `language` its exact language code -- only texts carry either.
+    `author` matches the writer named in a note's author: field or an ancient writer the note cites by passage (`Euc. 1.5`;
+    `writer, Il. 23.620` for one passage), and `source` the author of a cited source.
     `verified=True` keeps only concepts whose current text has a
     verification record (okf.current_verification): a rule edited after its
     review is dropped. Results are sorted by path."""
@@ -289,6 +398,7 @@ def find_concepts(
         concept_dirs = tuple(dirname for dirname in _CONCEPT_DIRS if dirname in wanted_dirs)
     levels = _values(level)
     authors = _values(author)
+    source_names = _values(source)
     periods = _selected_periods(period)
     dialects = _values(dialect)
     works = _values(work)
@@ -308,6 +418,8 @@ def find_concepts(
             if levels and not _level_matches(concept, levels):
                 continue
             if authors and not _author_matches(concept, authors):
+                continue
+            if source_names and not _source_matches(concept, source_names):
                 continue
             if periods is not None and not _period_matches(concept, periods):
                 continue

@@ -33,7 +33,7 @@ grammar/ and culture/.
 ## Reading it
 
 ```bash
-uv run greek-knowledge query --type texts --work ithaka --language ru --full   # --language el/en for the others, comma-separated for several; drop it for all three
+uv run greek-knowledge query --type texts --work ithaka --language ru --print   # --language el/en for the others, comma-separated for several; drop it for all three
 cat texts/kavafis_ithaki/text.md                # the Greek original
 cat texts/kavafis_ithaki/translations_en.md     # English interlinear gloss + link to a published translation
 cat texts/kavafis_ithaki/translations_ru.md     # interlinear_ru + links to published translations

@@ -22,6 +22,7 @@ generated:
   by: process:greek-knowledge-eee-builder/0.2.0
   at: '2026-09-16T14:01:59.821583+00:00'
 work: Kavafis, Ithaka
+author: Constantine P. Cavafy (Kavafis, Καβάφης)
 passage: 1-36
 language: en
 translators:

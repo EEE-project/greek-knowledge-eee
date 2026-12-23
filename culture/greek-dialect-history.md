@@ -1,7 +1,7 @@
 ---
 type: Cultural Context
 title: greek-dialect-history
-description: 'Cultural context: greek-dialect-history'
+description: 'How Greek split into dialects, why Attic became the prestige dialect, and how the common Greek koine led to Byzantine and Modern Greek.'
 tags:
 - history
 - linguistics

@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: perfect-pluperfect-periphrasis
-description: 'Grammatical rule: perfect-pluperfect-periphrasis'
+description: 'How Modern Greek replaces the synthetic perfect and pluperfect with periphrases built on have or be and a participle or a fixed verb form.'
 tags:
 - morphology
 - verb

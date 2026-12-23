@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: second-declension-masc-neut
-description: 'Grammatical rule: second-declension-masc-neut'
+description: 'The second declension of masculine and neuter nouns: their endings, their accents, their vocatives, and a few feminine nouns with the same endings.'
 tags:
 - morphology
 - noun

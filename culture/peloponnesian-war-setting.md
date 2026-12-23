@@ -1,7 +1,7 @@
 ---
 type: Cultural Context
 title: peloponnesian-war-setting
-description: 'Cultural context: peloponnesian-war-setting'
+description: 'The historical setting of Athenaze''s story: Athens under Pericles from autumn 433 to spring 431 BC, on the edge of the Peloponnesian War.'
 tags:
 - history
 - peloponnesian-war

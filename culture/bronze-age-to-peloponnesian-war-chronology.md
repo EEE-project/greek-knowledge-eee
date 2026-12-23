@@ -1,7 +1,7 @@
 ---
 type: Cultural Context
 title: bronze-age-to-peloponnesian-war-chronology
-description: 'Cultural context: bronze-age-to-peloponnesian-war-chronology'
+description: 'A timeline of early Greek history, from the Bronze Age and the Trojan War to the end of the Peloponnesian War in 404 BC.'
 tags:
 - history
 - chronology

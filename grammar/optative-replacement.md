@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: optative-replacement
-description: 'Grammatical rule: optative-replacement'
+description: 'How the Ancient Greek optative faded, and which Modern Greek constructions now express wishes, with na as the general subjunctive particle.'
 tags:
 - morphology
 - verb

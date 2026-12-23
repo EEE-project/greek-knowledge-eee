@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: infinitive-loss
-description: 'Grammatical rule: infinitive-loss'
+description: 'How the Ancient Greek infinitive declined and was lost, and how Modern Greek uses the particle na with a subjunctive instead.'
 tags:
 - morphology
 - syntax

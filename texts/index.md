@@ -22,9 +22,9 @@ link but no text). From the repo root:
 
 ```bash
 uv run greek-knowledge query --type texts --work list                           # which works there are
-uv run greek-knowledge query --type texts --work ithaka --language ru --full    # Ithaka, every Russian version
-uv run greek-knowledge query --type texts --work ithaka --language ru,en --full # Russian and English together
-uv run greek-knowledge query --type texts --work odyssey --language grc --full  # the Odyssey's Greek original
+uv run greek-knowledge query --type texts --work ithaka --language ru --print    # Ithaka, every Russian version
+uv run greek-knowledge query --type texts --work ithaka --language ru,en --print # Russian and English together
+uv run greek-knowledge query --type texts --work odyssey --language grc --print  # the Odyssey's Greek original
 awk '/^## <translator>/{f=1;next} /^## /{f=0} f' texts/<work>/translations_<lang>.md   # one translator's section
 sed '1,/^---$/d' texts/<work>/text.md | grep -v -E '^(#|<!--|$)'                        # just the verse lines
 ```
@@ -33,4 +33,4 @@ sed '1,/^---$/d' texts/<work>/text.md | grep -v -E '^(#|<!--|$)'                
 file's `work` frontmatter (`--work list` shows the values in use) and `--language` its exact language code
 (`el`, `en`, `ru`, `grc`; `--language list` shows them). Every filter takes several values -- repeat the flag or
 separate them with a comma, `--language ru,en` -- and a file matching any one is kept. `--author` only matches a
-file's `sources:` authors, so it is a poor way to pick one work. `--full` prints the bodies without the frontmatter.
+file's `sources:` authors, so it is a poor way to pick one work. `--print` prints the bodies without the frontmatter.

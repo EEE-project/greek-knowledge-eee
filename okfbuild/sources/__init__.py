@@ -5,7 +5,7 @@ from types import ModuleType
 
 from okfbuild.sources.iecor_client import IECorEntry
 from okfbuild.sources.llm_gap_filler import GapFillerConfig
-from okfbuild.sources.lsj_index import CachedLSJIndex, LSJIndex
+from okfbuild.sources.lsj_index import CachedLSJGloss, CachedLSJIndex, LSJIndex
 from okfbuild.sources.lsj_periods import LSJPeriodMap
 from okfbuild.sources.morpheus_client import MorpheusClient
 from okfbuild.sources.wiktextract_index import CachedWiktextractIndex, WiktextractIndex
@@ -28,4 +28,5 @@ class SourceBundle:
     wikipedia: ModuleType
     llm_gap_filler: "GapFillerConfig | None" = None
     lsj_period_map: "LSJPeriodMap | None" = None
+    lsj_gloss: "CachedLSJGloss | None" = None
     iecor: "dict[str, list[IECorEntry]] | None" = None

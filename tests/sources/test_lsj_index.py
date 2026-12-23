@@ -5,17 +5,23 @@ import defusedxml.common
 import defusedxml.ElementTree as ET
 import pytest
 
+from okfbuild.sources.disk_cache import KeyedJsonCache
 from okfbuild.sources.lsj_index import (
+    CachedLSJGloss,
     CachedLSJIndex,
     LSJCitation,
     LSJIndex,
     LSJText,
     _CACHE_FORMAT_VERSION,
     _CACHE_MISS,
+    _beta_code_to_greek,
     _decode_cached_entry,
     _extract_segments,
     _extract_text,
+    _first_gloss,
     _load_entries,
+    _load_glosses,
+    load_gloss_overrides,
     _needs_boundary_space,
 )
 
@@ -94,6 +100,127 @@ def test_cached_index_rejects_billion_laughs_entity_expansion(tmp_path):
 
     with pytest.raises(defusedxml.common.EntitiesForbidden):
         index.lookup("ἀγαθός")
+
+
+# --- English gloss: _first_gloss, _load_glosses, CachedLSJGloss ---
+
+
+def _sense(body: str):
+    return ET.fromstring(f'<entryFree><sense level="1">{body}</sense></entryFree>')
+
+
+@pytest.mark.parametrize(
+    ("body", "gloss"),
+    [
+        ("<tr>Aër.</tr><tr>Pl..</tr><tr>give freely,</tr>", "give freely"),
+        ("<tr>good:</tr>", "good"),
+        ("<tr>come on!</tr>", "come on"),
+        ("<tr>go</tr>", "go"),
+        ("<tr>Troy</tr>", "Troy"),
+        ("<cit><tr>from a quotation</tr></cit><tr>fear</tr>", "fear"),
+        ("<tr>ṛṇóti</tr><tr>a</tr>", None),
+        ("<tr>nar-</tr>", None),
+        ("<tr>aB*</tr>", None),
+    ],
+)
+def test_first_gloss_is_the_first_english_translation_outside_citations(body, gloss):
+    assert _first_gloss(_sense(body)) == gloss
+
+
+def test_load_glosses_keys_by_greek_headword_and_keeps_the_first_entry_with_a_gloss(tmp_path):
+    (tmp_path / "dump.xml").write_text(
+        "<TEI><text><body>"
+        '<entryFree key="a)gaqo/s"><sense level="1"><tr>Aër.</tr></sense></entryFree>'
+        '<entryFree key="a)gaqo/s"><sense level="1"><tr>good:</tr></sense></entryFree>'
+        '<entryFree key="a)gaqo/s"><sense level="1"><tr>other</tr></sense></entryFree>'
+        '<entryFree key="fe/ro"><sense><cit><tr>quoted only</tr></cit></sense></entryFree>'
+        "</body></text></TEI>",
+        encoding="utf-8",
+    )
+
+    assert _load_glosses(tmp_path) == {_beta_code_to_greek("a)gaqo/s"): "good"}
+
+
+def test_index_and_gloss_cache_share_one_parse_of_the_dump(tmp_path, monkeypatch):
+    dump = tmp_path / "dump"
+    dump.mkdir()
+    (dump / "dump.xml").write_text(
+        "<TEI><text><body>"
+        '<entryFree key="fe/ro"><sense level="1"><tr>bear</tr></sense></entryFree>'
+        "</body></text></TEI>",
+        encoding="utf-8",
+    )
+    parses = []
+    real_parse = ET.parse
+
+    def counting_parse(*args, **kwargs):
+        parses.append(args)
+        return real_parse(*args, **kwargs)
+
+    monkeypatch.setattr(ET, "parse", counting_parse)
+    glosses: dict[str, str] = {}
+    index = CachedLSJIndex(cache_dir=tmp_path / "index-cache", tei_xml_dir=dump, glosses=glosses)
+    gloss = CachedLSJGloss(cache_dir=tmp_path / "gloss-cache", tei_xml_dir=dump, glosses=glosses)
+
+    assert index.lookup(_beta_code_to_greek("fe/ro")) is not None
+    assert gloss.lookup(_beta_code_to_greek("fe/ro")) == "bear"
+    assert len(parses) == 1
+
+
+def test_a_reviewed_override_wins_over_a_cached_gloss(tmp_path):
+    KeyedJsonCache(tmp_path / "cache").write("headword", "Old")
+    source = CachedLSJGloss(cache_dir=tmp_path / "cache", overrides={"headword": "Reviewed"})
+
+    assert source.lookup("headword") == "Reviewed"
+
+
+def test_a_blank_override_means_no_gloss_even_when_one_is_cached(tmp_path):
+    KeyedJsonCache(tmp_path / "cache").write("headword", "Old")
+    source = CachedLSJGloss(cache_dir=tmp_path / "cache", overrides={"headword": None})
+
+    assert source.lookup("headword") is None
+
+
+def test_load_gloss_overrides_reads_the_lemma_and_gloss_columns(tmp_path):
+    path = tmp_path / "overrides.tsv"
+    path.write_text("lemma\tgloss\tsource\nheadword\tReviewed\tnote\nother\t\tnote\n", encoding="utf-8")
+
+    assert load_gloss_overrides(path) == {"headword": "Reviewed", "other": None}
+
+
+def test_load_glosses_skips_an_entry_with_no_headword(tmp_path):
+    (tmp_path / "dump.xml").write_text(
+        '<TEI><text><body><entryFree><sense level="1"><tr>keyless</tr></sense></entryFree></body></text></TEI>',
+        encoding="utf-8",
+    )
+
+    assert _load_glosses(tmp_path) == {}
+
+
+def test_gloss_cache_resolves_from_dump_then_answers_without_it(tmp_path):
+    cache_dir = tmp_path / "cache"
+    agathos = _beta_code_to_greek("a)gaqo/s")
+
+    assert CachedLSJGloss(cache_dir, tei_xml_dir=LSJ_FIXTURE_DIR).lookup(agathos) == "good"
+    assert CachedLSJGloss(cache_dir).lookup(agathos) == "good"
+
+
+def test_gloss_cache_stores_a_confirmed_absence_as_null(tmp_path, caplog):
+    cache_dir = tmp_path / "cache"
+
+    assert CachedLSJGloss(cache_dir, tei_xml_dir=LSJ_FIXTURE_DIR).lookup("not-in-fixture") is None
+    assert (cache_dir / "not-in-fixture.json").read_text(encoding="utf-8") == "null"
+
+    # Answered from the cache: no dump, and no cache-miss warning either.
+    assert CachedLSJGloss(cache_dir).lookup("not-in-fixture") is None
+    assert "LSJ gloss cache miss" not in caplog.text
+
+
+def test_gloss_cache_miss_without_the_dump_is_not_cached(tmp_path):
+    cache_dir = tmp_path / "cache"
+
+    assert CachedLSJGloss(cache_dir).lookup(_beta_code_to_greek("a)gaqo/s")) is None
+    assert list(cache_dir.iterdir()) == []
 
 
 # --- core segmentation invariant ---

@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: present-middle-indicative
-description: 'Grammatical rule: present-middle-indicative'
+description: 'The middle endings of the present indicative, which the passive shares in this tense, and what the middle voice means, including deponent verbs.'
 tags:
 - morphology
 - verb

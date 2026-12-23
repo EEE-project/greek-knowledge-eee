@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: preverb-word-formation
-description: 'Grammatical rule: preverb-word-formation'
+description: 'How the prepositions into, out of, in and toward combine with verbs as preverbs, keeping their meaning in the compound verb.'
 tags:
 - word-formation
 - preposition

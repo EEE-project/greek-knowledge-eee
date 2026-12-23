@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: movable-nu-and-enclitics
-description: 'Grammatical rule: movable-nu-and-enclitics'
+description: 'The movable nu on the verb to be and on the third-plural -ousi, and why the verb to be is an unaccented enclitic.'
 tags:
 - morphology
 - verb

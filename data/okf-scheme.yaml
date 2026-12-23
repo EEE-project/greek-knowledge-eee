@@ -1,0 +1,17 @@
+# Which generated data goes into which OKF files. okf.render() reads this file.
+# Each key is the generated frontmatter field. Never give a hand-written field one of these names.
+#   from:   the metadata source; okfbuild/okf.py (_SOURCES) names the lookup function of each source
+#   key:    the note field whose value names one row of the source (a list names a list of rows)
+#   types:  the concept types that get the field
+#   fields: the columns of that row that the field holds, under their own names
+mappings:
+  author_data:
+    from: ancient-authors
+    key: author
+    types: [Cultural Context]
+    fields: [name, aliases, abbreviations, tlg]
+  work_data:
+    from: works
+    key: work
+    types: [Cultural Context]
+    fields: [title, tlg, greek_title, date, source, retrieved]

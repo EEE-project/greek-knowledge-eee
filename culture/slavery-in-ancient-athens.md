@@ -1,7 +1,7 @@
 ---
 type: Cultural Context
 title: slavery-in-ancient-athens
-description: 'Cultural context: slavery-in-ancient-athens'
+description: 'How many slaves Athens had in the 5th century BC, their legal status, the work they did, and how they were treated.'
 tags:
 - history
 - athens

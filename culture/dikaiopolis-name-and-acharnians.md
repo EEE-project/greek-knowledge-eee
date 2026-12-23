@@ -1,7 +1,7 @@
 ---
 type: Cultural Context
 title: dikaiopolis-name-and-acharnians
-description: 'Cultural context: dikaiopolis-name-and-acharnians'
+description: 'What the name Dikaiopolis means, and how the same character appears in Aristophanes''s comedy Acharnians, staged in 425 BC.'
 tags:
 - history
 - aristophanes
@@ -16,7 +16,9 @@ sources:
   author: M. Balme, G. Lawall, L. Miraglia, T. F. Bórri
 generated:
   by: process:greek-knowledge-eee-builder/0.2.0
-  at: '2026-09-23T10:22:48.501308+00:00'
+  at: '2026-12-23T17:42:23.353926+00:00'
+author: Aristophanes
+work: Acharnians
 related_words: []
 related_lessons:
 - ancient_greek/palaestra/athenaze-vol1/chapter-1
@@ -26,6 +28,18 @@ periods_spanned:
   from: attic
   to: attic
 verified: []
+author_data:
+  name: Aristophanes
+  abbreviations:
+  - Ar.
+  tlg: 0019
+work_data:
+  title: Acharnians
+  tlg: '0019.001'
+  greek_title: Ἀχαρνεῖς
+  date: 425 BC
+  source: https://en.wikipedia.org/wiki/The_Acharnians
+  retrieved: '2026-12-23'
 status: draft
 ---
 ## Dikaiopolis's name, and Aristophanes's Acharnians

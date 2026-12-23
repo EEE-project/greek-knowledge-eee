@@ -57,6 +57,7 @@ def _minimal_cultural_context() -> dict:
 def _minimal_literary_translation() -> dict:
     fm = _minimal_common_fields()
     fm["type"] = "Literary Translation"
+    fm["author"] = "Homer"
     fm["work"] = "Odyssey"
     fm["passage"] = "IX.19-38"
     fm["language"] = "en"
@@ -67,6 +68,7 @@ def _minimal_literary_translation() -> dict:
 def _minimal_literary_text() -> dict:
     fm = _minimal_common_fields()
     fm["type"] = "Literary Text"
+    fm["author"] = "Constantine P. Cavafy (Kavafis)"
     fm["work"] = "Kavafis, Ithaka"
     fm["passage"] = "1-36"
     fm["language"] = "el"
@@ -129,6 +131,13 @@ def test_validate_rejects_literary_translation_missing_work():
         validate_frontmatter(fm)
 
 
+def test_validate_rejects_literary_translation_missing_author():
+    fm = _minimal_literary_translation()
+    del fm["author"]
+    with pytest.raises(ValueError, match="Literary Translation requires"):
+        validate_frontmatter(fm)
+
+
 def test_validate_accepts_minimal_literary_text_without_translators():
     fm = _minimal_literary_text()
     assert "translators" not in fm
@@ -136,7 +145,7 @@ def test_validate_accepts_minimal_literary_text_without_translators():
     validate_frontmatter(fm)
 
 
-@pytest.mark.parametrize("field", ["work", "passage", "language"])
+@pytest.mark.parametrize("field", ["author", "work", "passage", "language"])
 def test_validate_rejects_literary_text_missing_a_required_field(field):
     fm = _minimal_literary_text()
     del fm[field]

@@ -1,5 +1,5 @@
-"""Minimal example: find committed grammar/culture/words/texts entries by
-level, period, dialect, author, work, or language (--verified: only those whose current text has a
+"""Minimal example: find grammar/culture/words/texts entries by
+level, period, dialect, author, source, work, or language (--verified: only those whose current text has a
 verification record). Same as `greek-knowledge query`, as a
 script — see okfbuild/query.py's find_concepts() for the underlying API.
 
@@ -8,17 +8,20 @@ Usage:
     uv run python examples/query_knowledge.py --period homeric..attic --language el,grc
     uv run python examples/query_knowledge.py --level list
     uv run python examples/query_knowledge.py --type grammar --period modern --verified
+    uv run python examples/query_knowledge.py --type grammar --level beginner --output title,status
+    uv run python examples/query_knowledge.py --type texts --work ithaka --language ru --print
 """
 
 import argparse
 from pathlib import Path
 
-from okfbuild.query import LIST_FIELDS, add_filter_arguments, concept_types, find_concepts, list_mode_report
+from okfbuild.query import LIST_FIELDS, add_display_arguments, add_filter_arguments, concept_types, find_concepts, list_mode_report, print_matches
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     add_filter_arguments(parser)
+    add_display_arguments(parser)
     args = parser.parse_args()
 
     repo_root = Path(__file__).parent.parent
@@ -39,15 +42,15 @@ def main() -> None:
         period=args.period,
         dialect=args.dialect,
         author=args.author,
+        source=args.source,
         work=args.work,
         language=args.language,
         verified=args.verified,
     )
-    if not matches:
-        print("No concepts match those filters.")
-        return
-    for path, concept in matches:
-        print(f"{path.relative_to(repo_root)}  —  {concept.title}")
+    try:
+        print_matches(matches, repo_root, output=args.output, text=args.print_text)
+    except ValueError as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":

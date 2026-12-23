@@ -23,8 +23,12 @@ generated:
   by: human
   at: '2026-09-21T08:29:55.349310+00:00'
 work: Kavafis, Ithaka
+author: Constantine P. Cavafy (Kavafis, Καβάφης)
 passage: 1-36
 language: el
+periods_spanned:
+  from: modern
+  to: modern
 verified: []
 status: draft
 ---

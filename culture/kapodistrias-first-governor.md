@@ -1,7 +1,7 @@
 ---
 type: Cultural Context
 title: kapodistrias-first-governor
-description: 'Cultural context: kapodistrias-first-governor'
+description: 'Ioannis Kapodistrias, his Russian diplomatic career, his government as the first head of state of Greece from 1828, and his assassination in 1831.'
 tags:
 - history
 - kapodistrias

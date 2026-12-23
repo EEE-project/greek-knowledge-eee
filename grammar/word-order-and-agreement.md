@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: word-order-and-agreement
-description: 'Grammatical rule: word-order-and-agreement'
+description: 'How case endings, not word order, give a Greek sentence its meaning, and how word order marks emphasis.'
 tags:
 - syntax
 - word-order

@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: aorist-3pl-osan
-description: 'Grammatical rule: aorist-3pl-osan'
+description: 'The -osan ending of the third-person plural past tense, which replaced the classical -on, and the later plural aorist forms of see and come.'
 tags:
 - morphology
 - verb

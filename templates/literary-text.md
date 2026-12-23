@@ -7,6 +7,7 @@ work and passage, in the language the work was written in).
    the text under `###` headings, one per stanza/section.
 3. Run `uv run greek-knowledge check` (add --fix to normalize the
    frontmatter -- it never touches your body text).
+4. Set `periods_spanned` to the period the original was written in. `from` and `to` take the same value, one of homeric, attic, koine, byzantine, modern.
 
 This is a Literary Text, not a Literary Translation: it holds the original
 itself, so there is no `translators` field. For renderings into other
@@ -35,8 +36,12 @@ generated:
   by: human
   at: '<ISO 8601 timestamp, e.g. 2026-09-16T00:00:00+00:00>'
 work: <Work name, e.g. Kavafis, Ithaka>
+author: <the work's writer, e.g. Homer or Constantine P. Cavafy (Kavafis)>
 passage: <passage locator, e.g. 1-36>
 language: <ISO 639 code of the original language, e.g. el, grc>
+periods_spanned:
+  from: <homeric | attic | koine | byzantine | modern>
+  to: <homeric | attic | koine | byzantine | modern>
 status: draft
 verified: []
 ---

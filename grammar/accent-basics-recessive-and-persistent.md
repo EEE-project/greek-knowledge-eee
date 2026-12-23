@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: accent-basics-recessive-and-persistent
-description: 'Grammatical rule: accent-basics-recessive-and-persistent'
+description: 'The three accent marks and the three syllables they can stand on, and the difference between nouns, whose accent stays put, and verbs, whose accent moves back.'
 tags:
 - phonology
 - accent

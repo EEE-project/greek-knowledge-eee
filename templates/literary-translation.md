@@ -39,6 +39,7 @@ generated:
   by: human
   at: '<ISO 8601 timestamp, e.g. 2026-09-16T00:00:00+00:00>'
 work: <Work name, e.g. Kavafis, Ithaka>
+author: <the work's writer, e.g. Homer or Constantine P. Cavafy (Kavafis); not the translator>
 passage: <passage locator, e.g. 1-23>
 language: <ISO 639-1 code, e.g. el, en, ru>
 translators:

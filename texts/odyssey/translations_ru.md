@@ -27,6 +27,7 @@ generated:
   by: process:greek-knowledge-eee-builder/0.2.0
   at: '2026-11-25T13:55:29.504223+00:00'
 work: Odyssey
+author: Homer
 passage: I.1-21, IX.19-180
 language: ru
 translators:

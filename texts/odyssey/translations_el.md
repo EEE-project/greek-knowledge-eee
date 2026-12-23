@@ -30,6 +30,7 @@ generated:
   by: process:greek-knowledge-eee-builder/0.2.0
   at: '2026-12-07T11:58:11.273841+00:00'
 work: Odyssey
+author: Homer
 passage: I.1-21, IX.19-180
 language: el
 translators:

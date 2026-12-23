@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: future-continuous-new-tense
-description: 'Grammatical rule: future-continuous-new-tense'
+description: 'Why Modern Greek grammars name the future continuous and the future simple as two tenses, while descriptive grammars treat them as one future.'
 tags:
 - morphology
 - verb

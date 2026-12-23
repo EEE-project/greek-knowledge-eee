@@ -155,13 +155,11 @@ def test_cli_regenerate_with_write_and_real_checkout_calls_pipeline_run(monkeypa
     assert "written=5 unchanged=2 failed=0" in capsys.readouterr().out
 
 
-def test_cli_query_dispatches_with_translated_type_and_prints_matches(monkeypatch, capsys):
-    concept = Mock(title="aorist-3pl-osan")
-    path = Mock()
-    path.relative_to.return_value = "grammar/aorist-3pl-osan.md"
-    find_mock = Mock(return_value=[(path, concept)])
+def test_cli_query_dispatches_with_translated_type_and_prints_matches(monkeypatch, capsys, tmp_path):
+    path = _write_rule(tmp_path, "aorist-3pl-osan", description="The third plural aorist ending.")
+    find_mock = Mock(return_value=[(path, okf.read(path))])
     monkeypatch.setattr(cli, "find_concepts", find_mock)
-    monkeypatch.setattr(cli, "_repo_root", Mock(return_value="REPO_ROOT"))
+    monkeypatch.setattr(cli, "_repo_root", Mock(return_value=tmp_path))
     monkeypatch.setattr(
         sys, "argv",
         ["greek-knowledge", "query", "--type", "grammar", "--level", "advanced", "--author", "Sophocles"],
@@ -170,12 +168,10 @@ def test_cli_query_dispatches_with_translated_type_and_prints_matches(monkeypatc
     cli.main()
 
     find_mock.assert_called_once_with(
-        "REPO_ROOT", type={"Grammatical Rule"}, level=["advanced"], period=None, dialect=None, author=["Sophocles"],
-        work=None, language=None, verified=False,
+        tmp_path, type={"Grammatical Rule"}, level=["advanced"], period=None, dialect=None, author=["Sophocles"],
+        source=None, work=None, language=None, verified=False,
     )
-    out = capsys.readouterr().out
-    assert "grammar/aorist-3pl-osan.md" in out
-    assert "aorist-3pl-osan" in out
+    assert capsys.readouterr().out == "grammar/aorist-3pl-osan.md  —  The third plural aorist ending.\n"
 
 
 def _run_cli(monkeypatch, repo_root, *argv):
@@ -194,6 +190,13 @@ def _query_kwargs(monkeypatch, *argv):
 
 def test_cli_query_type_texts_covers_originals_and_translations(monkeypatch):
     assert _query_kwargs(monkeypatch, "--type", "texts")["type"] == {"Literary Text", "Literary Translation"}
+
+
+def test_cli_query_passes_the_source_filter_apart_from_the_author_filter(monkeypatch):
+    kwargs = _query_kwargs(monkeypatch, "--source", "brekekeks")
+
+    assert kwargs["source"] == ["brekekeks"]
+    assert kwargs["author"] is None
 
 
 def test_cli_query_passes_the_work_and_language_filters(monkeypatch):
@@ -258,18 +261,60 @@ def test_cli_query_reports_when_nothing_found(monkeypatch, capsys):
     assert "No concepts match" in capsys.readouterr().out
 
 
-def test_cli_query_full_flag_prints_bodies(monkeypatch, capsys):
-    concept = Mock(title="aorist-3pl-osan", body="## The rule\n\nSome text.")
-    path = Mock()
-    path.relative_to.return_value = "grammar/aorist-3pl-osan.md"
-    monkeypatch.setattr(cli, "find_concepts", Mock(return_value=[(path, concept)]))
-    monkeypatch.setattr(cli, "_repo_root", Mock(return_value="REPO_ROOT"))
-    monkeypatch.setattr(sys, "argv", ["greek-knowledge", "query", "--full"])
+@pytest.mark.parametrize("flag", ["--print", "--full"])
+def test_cli_query_print_shows_each_note_text_without_its_metadata(monkeypatch, capsys, tmp_path, flag):
+    path = _write_rule(tmp_path, "aorist-3pl-osan", body="## The rule\n\nSome text.")
+    monkeypatch.setattr(cli, "find_concepts", Mock(return_value=[(path, okf.read(path))]))
+    monkeypatch.setattr(cli, "_repo_root", Mock(return_value=tmp_path))
+    monkeypatch.setattr(sys, "argv", ["greek-knowledge", "query", flag])
 
     cli.main()
 
     out = capsys.readouterr().out
-    assert "Some text." in out
+    assert out.startswith("\n== grammar/aorist-3pl-osan.md ==\n")
+    assert "## The rule\n\nSome text." in out
+    assert "description:" not in out and "generated:" not in out
+
+
+def test_cli_query_lists_the_description_by_default_and_any_metadata_with_output(monkeypatch, capsys, tmp_path):
+    path = _write_rule(tmp_path, "rule-a", description="A rule about the augment.")
+    monkeypatch.setattr(cli, "find_concepts", Mock(return_value=[(path, okf.read(path))]))
+    monkeypatch.setattr(cli, "_repo_root", Mock(return_value=tmp_path))
+
+    monkeypatch.setattr(sys, "argv", ["greek-knowledge", "query"])
+    cli.main()
+    assert capsys.readouterr().out == "grammar/rule-a.md  —  A rule about the augment.\n"
+
+    monkeypatch.setattr(sys, "argv", ["greek-knowledge", "query", "--output", "title,status", "--output", "level"])
+    cli.main()
+    assert capsys.readouterr().out == 'grammar/rule-a.md  —  rule-a  —  draft  —  ["A2"]\n'
+
+    monkeypatch.setattr(sys, "argv", ["greek-knowledge", "query", "--output", "periods_spanned"])
+    cli.main()
+    assert capsys.readouterr().out == 'grammar/rule-a.md  —  {"from": "modern", "to": "modern"}\n'
+
+
+def test_cli_query_output_refuses_a_field_that_no_matched_note_has(monkeypatch, capsys, tmp_path):
+    path = _write_rule(tmp_path, "rule-a")
+    monkeypatch.setattr(cli, "find_concepts", Mock(return_value=[(path, okf.read(path))]))
+    monkeypatch.setattr(cli, "_repo_root", Mock(return_value=tmp_path))
+    monkeypatch.setattr(sys, "argv", ["greek-knowledge", "query", "--output", "titel"])
+
+    with pytest.raises(SystemExit) as exc_info:
+        cli.main()
+
+    assert exc_info.value.code == 2
+    assert "'titel'" in capsys.readouterr().err
+
+
+def test_cli_query_print_and_output_cannot_be_combined(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["greek-knowledge", "query", "--print", "--output", "title"])
+
+    with pytest.raises(SystemExit) as exc_info:
+        cli.main()
+
+    assert exc_info.value.code == 2
+    assert "not allowed with" in capsys.readouterr().err
 
 
 def test_cli_query_list_mode_prints_report_and_skips_find_concepts(monkeypatch, capsys):
@@ -284,7 +329,7 @@ def test_cli_query_list_mode_prints_report_and_skips_find_concepts(monkeypatch, 
 
     cli.list_mode_report.assert_called_once_with(
         "REPO_ROOT",
-        {"type": None, "level": ["list"], "period": None, "dialect": None, "author": None, "work": None, "language": None},
+        {"type": None, "level": ["list"], "period": None, "dialect": None, "author": None, "source": None, "work": None, "language": None},
         verified=False,
     )
     find_mock.assert_not_called()
@@ -319,11 +364,11 @@ def test_cli_query_list_mode_passes_the_verified_scope(monkeypatch, capsys):
     assert "A2 (27)" in capsys.readouterr().out
 
 
-def _write_rule(repo_root, slug="rule", body="## A rule\n\nA claim.[^src]"):
+def _write_rule(repo_root, slug="rule", body="## A rule\n\nA claim.[^src]", description=None):
     concept = ConceptFile(
         type="Grammatical Rule",
         title=slug,
-        description=f"Grammatical rule: {slug}",
+        description=description or f"Grammatical rule: {slug}",
         tags=[],
         level=["A2"],
         sources=[Source(id="src", resource="somewhere", title="A Source", author="Someone")],

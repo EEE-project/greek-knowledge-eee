@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: verb-accentuation-final-trochee
-description: 'Grammatical rule: verb-accentuation-final-trochee'
+description: 'How the accent of a Greek verb moves back with the length of the last syllable, and when the law of the final trochee makes it a circumflex.'
 tags:
 - morphology
 - verb

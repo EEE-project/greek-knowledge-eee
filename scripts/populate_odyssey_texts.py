@@ -16,6 +16,7 @@ re-running with unchanged content is a harmless no-op.
 from pathlib import Path
 
 from okfbuild.concepts.literary_translation import build
+from okfbuild.course_context import COURSE_CONTEXT
 from okfbuild.okf import Source, write
 
 _REPO_ROOT = Path(__file__).parent.parent
@@ -736,7 +737,7 @@ def populate_translations_en() -> None:
                title="The Odysseys of Homer", author="George Chapman"),
     ]
     concept = build(
-        work="Odyssey", passage="I.1-21, IX.19-180", language="en",
+        work="Odyssey", author=COURSE_CONTEXT["odyssey"].author, passage="I.1-21, IX.19-180", language="en",
         translators=["Pope", "Murray", "Chapman", "interlinear_en",
                      "Fitzgerald (reference only)", "Fagles (reference only)",
                      "Wilson (reference only)"],
@@ -2113,7 +2114,7 @@ def populate_translations_ru() -> None:
         _GRC_MURRAY1919_SOURCE,
     ]
     concept = build(
-        work="Odyssey", passage="I.1-21, IX.19-180", language="ru",
+        work="Odyssey", author=COURSE_CONTEXT["odyssey"].author, passage="I.1-21, IX.19-180", language="ru",
         translators=["подстрочник", "Жуковский", "Вересаев", "Стариковский (reference only)"],
         body=body, sources=sources,
         description=(
@@ -2870,7 +2871,7 @@ def populate_translations_el() -> None:
         _GRC_MURRAY1919_SOURCE,
     ]
     concept = build(
-        work="Odyssey", passage="I.1-21, IX.19-180", language="el",
+        work="Odyssey", author=COURSE_CONTEXT["odyssey"].author, passage="I.1-21, IX.19-180", language="el",
         translators=["Πολυλάς", "Σπανούδης", "interlinear_el", "Καζαντζάκης/Κακριδής (reference only)"],
         body=body, sources=sources,
         description=(

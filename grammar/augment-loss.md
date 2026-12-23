@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: augment-loss
-description: 'Grammatical rule: augment-loss'
+description: 'When Modern Greek drops the unstressed past-tense prefix e- (the augment), and when it keeps it.'
 tags:
 - morphology
 - verb

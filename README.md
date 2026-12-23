@@ -43,9 +43,10 @@ uv run greek-knowledge lookup ὕδωρ            # every lemma-keyed source's 
 uv run greek-knowledge lookup ὕδωρ --lsj-dump  # a word the LSJ cache lacks: read it from the local dump (slow; saved in data/lsj-cache/)
 uv run greek-knowledge build ὕδωρ             # a full Lexical Entry body, unwritten
 uv run greek-knowledge query --type grammar --level beginner --dialect attic
-uv run greek-knowledge query --type texts --full   # every original text and translation, bodies only
+uv run greek-knowledge query --type texts --print   # every original text and translation, text only
 uv run greek-knowledge query --type grammar,culture --level A2,B1 --period homeric..attic   # several values, a period range
 uv run greek-knowledge query --type grammar --period modern --verified   # only rules checked against sources
+uv run greek-knowledge query --type grammar --output title,status   # the title and the status of each rule, instead of its description
 uv run greek-knowledge regenerate --write     # the ONLY command that regenerates words/
 uv run greek-knowledge check                  # validate words/grammar/culture/texts (--fix to auto-repair)
 uv run greek-knowledge check culture/cavafy.md  # or scope it to one file/directory
@@ -54,7 +55,7 @@ uv run greek-knowledge cllg tlg0012.tlg002 10.510   # opt-in: one line of the TL
 uv run greek-knowledge cllg tlg0012.tlg002 --find "ρηγμινα βαθειαν"   # every place of a phrase; case, accents and breathings ignored
 uv run python examples/lookup_word.py ὕδωρ    # same as `lookup` (no `--lsj-dump`), as a script
 uv run python examples/build_one_concept.py ὕδωρ
-uv run python examples/query_knowledge.py --period koine --author Sophocles
+uv run python examples/query_knowledge.py --type texts --author Homer
 uv run python examples/wire_sources.py        # wire the real sources and say how many lemmas two of them hold
 ```
 `--level` on `query` matches whatever free-text value a concept file's
@@ -62,8 +63,8 @@ uv run python examples/wire_sources.py        # wire the real sources and say ho
 vocabulary. Today's corpus mixes `beginner`, `advanced`, `B1`, and
 mostly-empty values; CEFR labels like `A2` used elsewhere in this
 project's docs are illustrative, not guaranteed to match anything.
-Pass `list` instead of a value to any of `query`'s seven filters
-(`--type`, `--level`, `--period`, `--dialect`, `--author`, `--work`,
+Pass `list` instead of a value to any of `query`'s eight filters
+(`--type`, `--level`, `--period`, `--dialect`, `--author`, `--source`, `--work`,
 `--language`) to print the values actually in use, with counts, instead
 of running a query --
 e.g. `uv run greek-knowledge query --level list`. Any other filter given
@@ -75,11 +76,17 @@ the dialects used on Grammatical Rule entries).
 it). A concept matching *any* of a filter's values is kept, and different filters still combine with
 AND -- `--type grammar --level A2,B1 --dialect attic` is the grammar rules that are (A2 or B1) and attic.
 A comma followed by a space stays part of the value, because real values contain one
-(`--work "Kavafis, Ithaka"`, `--author "Sophocles (1887), curated"` -- exactly as `list` prints them).
+(`--work "Kavafis, Ithaka"`, `--source "Sophocles (1887), curated"` -- exactly as `--source list` prints them).
 `--period` also takes a range of the ordered periods `homeric < attic < koine < byzantine < modern`,
 ends included: `--period attic..modern` means `attic,koine,byzantine,modern`. A range read backwards
 (`attic..homeric`) or with an unknown end matches nothing, and `--level` has no range -- its values are
 free text with no order.
+
+**What a match prints.** Each match prints its path and its description. A word note's description is its English LSJ gloss, when LSJ has one. `--output` prints other fields of each note instead: any field of its frontmatter, such as `title`, `level` or `status`. Give several fields with a comma (`--output title,status`) or repeat the flag. A list or a mapping prints as JSON. A field that no matched note has is a usage error. `--print` prints the text of each match: the body of the note, without its metadata, under a header with its path (`--full` is the same flag). `--print` and `--output` cannot be used together. `examples/query_knowledge.py` takes the same flags.
+
+**Writer and source.** `--author` matches the writer of the work a note is about, from the note's `author:` field (`Homer` for the Odyssey texts, `Aristophanes` for the Frogs note). It also matches an ancient writer that a note cites by passage, such as `Il. 23.620` or `Euc. 10.17`. The names and abbreviations come from `data/ancient-authors.tsv`, which `scripts/build_ancient_authors.py` builds from the LSJ dump. To find one passage, write the writer, a comma, a space and the passage as the note writes it (`Il. 23.620`, not `Iliad 23.620`): `--author 'Homer, Il. 23.620'` or `--author 'Euclid, Euc. 10.17'`. The passage must be whole: `--author 'Homer, Il. 23'` does not find `Il. 23.620`. A passage needs its number: `--author 'Homer, Il.'` finds nothing. `--source` matches the author of a cited source: an editor, a producer or a website (`Murray`, `Perseus Digital Library`, `brekekeks.ru`). A note can list one writer under two names, such as `Constantine P. Cavafy (Kavafis, Καβάφης)`, and either name finds it. Latin and English names of an ancient writer work too (`Homerus`, `Euclides`, `Euclid`); Homer and Euclides also match by their Greek names (`Ὅμηρος`, `Εὐκλείδης`). Case and accents are ignored. A writer's exact name finds that writer only (`aristophanes` does not find Aristophanes of Byzantium); a word of a name finds each writer with that word (`apollonius` finds Apollonius Rhodius). A term of three letters or more also finds each name that has a word starting with those letters (`ari` finds Aristophanes), but not the middle of a word; a term of two letters matches only an exact name or a whole word. A name from `--author list` works whole, comma included (`'Stobaeus, Joannes'`). When LSJ gives one abbreviation to two writers with different first names, and the legend does not say which one it means, a citation with that abbreviation is credited to neither (for example `Alex.`, `Ascl.`). Writers who share a first name share one row, such as `Heraclitus (Paradoxographus/Philosophus)`. Septuagint citations such as `LXX Ge. 49.19` are credited to the Septuagint. Abbreviations with no final period (`Antipho 2.1.5`) or with a space (`Crates Com. 2`) are matched too. A commentary credits its commentator: `Herm. in Phdr. p.146A.` is Hermias, not Phaedrus. A bare title after another writer's citation belongs to that writer: `Ar. Nu. 551, Lys. 20` cites Lysistrata, not Lysias. `Pers.` and `Heracl.` are credited to neither, because a bare citation may be Aeschylus' Persae or Euripides' Heraclidae.
+
+**Generated data.** `check --fix` sets some frontmatter fields from the tables under `data/`, as `data/okf-scheme.yaml` says. Today two mappings do this. A culture note whose `author:` names an ancient writer gets an `author_data:` block with the writer's name, other name forms, abbreviations and TLG id. A culture note whose `work:` names a work in `data/works.tsv` gets a `work_data:` block with the title, the TLG id (only for a work by an ancient writer), the Greek title, the date of the work, the source, and the date the source was retrieved; a list in `work:` gives one block per work. `check --mappings auto` (the default) applies every mapping, `check --mappings off` applies none and leaves the blocks as the file has them, and `check --mappings author_data` applies only that mapping. To add a concept type or a column, edit the scheme. A new metadata table needs a lookup function and one entry in `_SOURCES` in `okfbuild/okf.py`.
 
 **Verified rules.** Every concept file carries a `verified:` list, empty until someone checks the file
 against sources. `uv run greek-knowledge verify grammar/x.md --by NAME --against WHAT [--against WHAT ...]`
@@ -96,13 +103,13 @@ every concept file under it, and nothing is written unless every one passes `che
 **Reading a text and its translations.** `texts/` holds each work's original (`text.md`) and its
 `translations_<lang>.md` files. `query --type texts` selects among them; `--work` (a case-insensitive
 substring of the work's title) and `--language` (an exact code: `el`, `en`, `ru`, `grc`) narrow the
-selection, and `--full` prints the bodies (the frontmatter is left out; the `<!-- ... -->` provenance
+selection, and `--print` prints the bodies (the frontmatter is left out; the `<!-- ... -->` provenance
 and echo comments are kept):
 ```bash
 uv run greek-knowledge query --type texts --work list                           # which works there are
-uv run greek-knowledge query --type texts --work ithaka --language ru --full    # Ithaka, every Russian version
-uv run greek-knowledge query --type texts --work ithaka --language ru,en --full # Russian and English together
-uv run greek-knowledge query --type texts --work odyssey --language grc --full  # the Odyssey's Greek original
+uv run greek-knowledge query --type texts --work ithaka --language ru --print    # Ithaka, every Russian version
+uv run greek-knowledge query --type texts --work ithaka --language ru,en --print # Russian and English together
+uv run greek-knowledge query --type texts --work odyssey --language grc --print  # the Odyssey's Greek original
 ```
 For one translator's section, or just a text's verse lines, use the shell, from the repo root:
 ```bash
@@ -306,6 +313,7 @@ non-English script is expected to appear outside a headword itself.
 | Ancient-author abbreviation lists (LSJ, OCD) | Citation-abbreviation convention for ancient authors and works; the OCD list is reachable only via the Wayback Machine (reference lists, not integrated) | [[`references/sources/author-abbreviations.md`](references/sources/author-abbreviations.md)](references/sources/author-abbreviations.md) |
 | arXiv Complete Corpus (Hugging Face) | Snapshot of ~3.1M arXiv papers (metadata, LaTeX, PDFs; ~16 TB, per-paper licences; not Greek-specific, not integrated) | [[`references/sources/arxiv-complete-corpus.md`](references/sources/arxiv-complete-corpus.md)](references/sources/arxiv-complete-corpus.md) |
 | ΕΙΔΟΣ picture vocabulary (Crowell) | Illustrated Ancient Greek vocabulary with a LaTeX glossary, CC-BY-SA (not integrated) | [[`references/sources/eidos-picture-vocabulary.md`](references/sources/eidos-picture-vocabulary.md)](references/sources/eidos-picture-vocabulary.md) |
+| brekekeks.ru (*Frogs* reader) | Russian reader of Aristophanes' *Frogs*: Greek text, commentaries, scholia, dictionary and music; most works it names are not integrated | [[`references/sources/brekekeks-ru.md`](references/sources/brekekeks-ru.md)](references/sources/brekekeks-ru.md) |
 
 
 ## Development

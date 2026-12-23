@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: future-tha-periphrasis
-description: 'Grammatical rule: future-tha-periphrasis'
+description: 'How Modern Greek forms the future with the particle tha, and how the verb after tha shows an ongoing or a single-event meaning.'
 tags:
 - morphology
 - verb

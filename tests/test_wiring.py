@@ -22,6 +22,7 @@ def test_lsj_dump_missing_counts_the_absent_files(tmp_path, present, missing):
 def test_default_source_bundle_reads_the_lsj_dump_only_when_given(tmp_path, lsj_tei_xml_dir, found):
     (tmp_path / "data" / "iecor").mkdir(parents=True)
     (tmp_path / "data" / "iecor" / "ancient_greek_cognates.tsv").touch()
+    (tmp_path / "data" / "lsj-gloss-overrides.tsv").write_text("lemma\tgloss\tsource\n", encoding="utf-8")
 
     sources = default_source_bundle(tmp_path, lsj_tei_xml_dir=lsj_tei_xml_dir)
 
@@ -35,6 +36,7 @@ def test_default_source_bundle_wires_every_field(repo_root):
     assert sources.eee_engine is not None
     assert sources.morpheus is not None
     assert sources.lsj is not None
+    assert sources.lsj._glosses is sources.lsj_gloss._glosses  # one dump scan fills both LSJ caches
     assert sources.wiktextract is not None
     assert sources.wikipedia is not None
     assert isinstance(sources.byzantine_forms, dict)

@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: adjective-declension-and-suppletion
-description: 'Grammatical rule: adjective-declension-and-suppletion'
+description: 'How three-termination and two-termination adjectives decline, and why the adjectives for big and much are irregular by suppletion.'
 tags:
 - morphology
 - adjective

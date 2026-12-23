@@ -21,7 +21,7 @@ from modern_greek_backend_eee import ModernGreekBackend
 from okfbuild.sources import SourceBundle, eee_engine, wikipedia_client
 from okfbuild.sources.byzantine_lexicon import load_byzantine_forms
 from okfbuild.sources.iecor_client import load_iecor_cognates
-from okfbuild.sources.lsj_index import CachedLSJIndex
+from okfbuild.sources.lsj_index import CachedLSJGloss, CachedLSJIndex, load_gloss_overrides
 from okfbuild.sources.lsj_periods import LSJPeriodMap
 from okfbuild.sources.morpheus_client import MorpheusClient
 from okfbuild.sources.wiktextract_index import CachedWiktextractIndex
@@ -53,12 +53,19 @@ def default_source_bundle(repo_root: Path, lsj_tei_xml_dir: "Path | None" = None
     )
     byzantine_forms = load_byzantine_forms(byzantine_path) if byzantine_path.is_file() else {}
 
+    glosses: dict[str, str] = {}  # one scan of the dump fills it for both LSJ caches
     return SourceBundle(
         eee_engine=eee_engine,
         morpheus=MorpheusClient(cache_dir=repo_root / "data" / "morpheus-cache"),
         byzantine_forms=byzantine_forms,
         wiktextract=CachedWiktextractIndex(cache_dir=repo_root / "data" / "wiktextract-cache", jsonl_path=None, lang_code="el"),
-        lsj=CachedLSJIndex(cache_dir=repo_root / "data" / "lsj-cache", tei_xml_dir=lsj_tei_xml_dir),
+        lsj=CachedLSJIndex(cache_dir=repo_root / "data" / "lsj-cache", tei_xml_dir=lsj_tei_xml_dir, glosses=glosses),
+        lsj_gloss=CachedLSJGloss(
+            cache_dir=repo_root / "data" / "lsj-gloss-cache",
+            tei_xml_dir=lsj_tei_xml_dir,
+            glosses=glosses,
+            overrides=load_gloss_overrides(repo_root / "data" / "lsj-gloss-overrides.tsv"),
+        ),
         wikipedia=wikipedia_client,
         iecor=load_iecor_cognates(repo_root / "data" / "iecor" / "ancient_greek_cognates.tsv"),
     )

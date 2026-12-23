@@ -22,7 +22,8 @@ from pathlib import Path
 
 from okfbuild.concepts import lexical_entry
 from okfbuild.lookup import lookup_word
-from okfbuild.query import LIST_FIELDS, add_filter_arguments, concept_types, find_concepts, list_mode_report
+from okfbuild.okf import mapping_fields
+from okfbuild.query import LIST_FIELDS, add_display_arguments, add_filter_arguments, concept_types, find_concepts, list_mode_report, print_matches
 from okfbuild.wiring import LSJ_DUMP_FILES, default_source_bundle, full_source_bundle, lsj_dump_missing
 
 _DEFAULT_PERIODS = ["homeric", "attic", "modern"]
@@ -81,19 +82,16 @@ def _cmd_query(args: argparse.Namespace) -> None:
         period=args.period,
         dialect=args.dialect,
         author=args.author,
+        source=args.source,
         work=args.work,
         language=args.language,
         verified=args.verified,
     )
-    if not matches:
-        print("No concepts match those filters.")
-        return
-    for path, concept in matches:
-        if args.full:
-            print(f"\n== {path.relative_to(_repo_root())} — {concept.title} ==")
-            print(concept.body)
-        else:
-            print(f"{path.relative_to(_repo_root())}  —  {concept.title}")
+    try:
+        print_matches(matches, _repo_root(), output=args.output, text=args.print_text)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        raise SystemExit(2)
 
 
 def _cmd_cllg(args: argparse.Namespace) -> None:
@@ -122,6 +120,15 @@ def _cmd_cllg(args: argparse.Namespace) -> None:
     print(f"{len(hits)} place(s)")
 
 
+def _mappings_selection(text: str) -> str:
+    """argparse type for --mappings: a name no mapping has is a usage error, not one issue per file."""
+    try:
+        mapping_fields(text)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(str(exc)) from None
+    return text
+
+
 def _report_issues(issues: list, repo_root: Path) -> None:
     """ruff-style: one line per problem, then exit 1 if there was any."""
     for issue in issues:
@@ -146,9 +153,9 @@ def _cmd_check(args: argparse.Namespace) -> None:
     paths = check.resolve_targets(repo_root, args.paths)
     if args.fix:
         for path in paths:
-            check.fix_file(path)
+            check.fix_file(path, mappings=args.mappings)
 
-    _report_issues([issue for path in paths for issue in check.check_file(path)], repo_root)
+    _report_issues([issue for path in paths for issue in check.check_file(path, mappings=args.mappings)], repo_root)
 
 
 def _cmd_verify(args: argparse.Namespace) -> None:
@@ -245,6 +252,10 @@ def main() -> None:
     )
     check_parser.add_argument("paths", nargs="*", help="files or directories to check (default: everything)")
     check_parser.add_argument("--fix", action="store_true", help="mechanically re-render files that need it before reporting")
+    check_parser.add_argument(
+        "--mappings", type=_mappings_selection, default="auto",
+        help="which generated data the scheme (data/okf-scheme.yaml) gives: auto (default), off, or mapping names, comma-separated",
+    )
     check_parser.set_defaults(func=_cmd_check)
 
     verify_parser = subparsers.add_parser(
@@ -255,9 +266,9 @@ def main() -> None:
     verify_parser.add_argument("--against", action="append", required=True, help="what it was checked against; repeat for several")
     verify_parser.set_defaults(func=_cmd_verify)
 
-    query_parser = subparsers.add_parser("query", help="find committed grammar/culture/words/texts by level, period, dialect, author, work, language")
+    query_parser = subparsers.add_parser("query", help="find grammar/culture/words/texts by level, period, dialect, author, source, work, language")
     add_filter_arguments(query_parser)
-    query_parser.add_argument("--full", action="store_true", help="print full bodies instead of just paths+titles")
+    add_display_arguments(query_parser)
     query_parser.set_defaults(func=_cmd_query)
 
     cllg_parser = subparsers.add_parser(

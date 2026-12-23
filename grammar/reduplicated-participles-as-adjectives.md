@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: reduplicated-participles-as-adjectives
-description: 'Grammatical rule: reduplicated-participles-as-adjectives'
+description: 'Reduplicated perfect participles that survive in Modern Greek as adjectives with their own meanings, such as convinced and educated.'
 tags:
 - morphology
 - participle

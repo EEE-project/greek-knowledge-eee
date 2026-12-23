@@ -5,7 +5,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from okfbuild.concepts.lexical_entry import build
+from okfbuild.concepts.lexical_entry import build, lexical_description
 from okfbuild.okf import Source
 from okfbuild.sources import SourceBundle
 from okfbuild.sources.byzantine_lexicon import load_byzantine_forms
@@ -16,7 +16,7 @@ from okfbuild.sources.llm_gap_filler import (
     GapFillerConfig,
     LLMModelConfig,
 )
-from okfbuild.sources.lsj_index import LSJCitation, LSJText
+from okfbuild.sources.lsj_index import LSJCitation, LSJText, _beta_code_to_greek
 from okfbuild.sources.morpheus_client import MorpheusClient
 from okfbuild.sources.wiktextract_index import WiktextractIndex
 
@@ -99,6 +99,49 @@ def test_build_single_attested_period_produces_one_section(morpheus_client):
     footnote_ids = {s.id for s in concept.sources}
     assert "eee-homeric" in footnote_ids
     assert "morpheus-homeric" in footnote_ids
+
+
+def test_lexical_description_is_the_gloss_capitalised_with_a_full_stop():
+    lemma = _beta_code_to_greek("no/stos")
+
+    assert lexical_description(lemma, "good") == "Good."
+    assert lexical_description(lemma, None) == f"Lexical entry for {lemma}."
+
+
+def test_build_describes_the_word_by_its_lsj_gloss_when_the_note_cites_lsj(morpheus_client):
+    lemma = _beta_code_to_greek("no/stos")
+    sources = SourceBundle(
+        eee_engine=_eee_engine_stub(grc_forms_by_backend={"homeric": _rule_based({"Nom.Sing": {lemma}})}),
+        morpheus=morpheus_client,
+        byzantine_forms={},
+        wiktextract=Mock(lookup=Mock(return_value=None)),
+        lsj=Mock(lookup=Mock(return_value=[LSJText("return home")])),
+        lsj_gloss=Mock(lookup=Mock(return_value="return home")),
+        wikipedia=Mock(),
+    )
+
+    concept = build(lemma, "noun", ["homeric"], sources, level=["B1"], tags=["test"])
+
+    assert concept.description == "Return home."
+    sources.lsj_gloss.lookup.assert_called_once_with(lemma)
+
+
+def test_build_keeps_the_placeholder_description_when_the_note_has_no_lsj_section(morpheus_client):
+    lemma = _beta_code_to_greek("no/stos")
+    sources = SourceBundle(
+        eee_engine=_eee_engine_stub(grc_forms_by_backend={"homeric": _rule_based({"Nom.Sing": {lemma}})}),
+        morpheus=morpheus_client,
+        byzantine_forms={},
+        wiktextract=Mock(lookup=Mock(return_value=None)),
+        lsj=_no_lsj_entry(),
+        lsj_gloss=Mock(lookup=Mock(return_value="return home")),
+        wikipedia=Mock(),
+    )
+
+    concept = build(lemma, "noun", ["homeric"], sources, level=["B1"], tags=["test"])
+
+    assert concept.description == f"Lexical entry for {lemma}."
+    sources.lsj_gloss.lookup.assert_not_called()
 
 
 def test_build_two_attested_periods_each_get_own_footnote(morpheus_client, wiktextract_index):

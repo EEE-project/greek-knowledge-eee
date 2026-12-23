@@ -12,7 +12,7 @@ Not committed: a one-time, local-only, gitignored download to `data/lsj/`
 pattern, since only a small fraction of the ~116,000 headwords are ever
 actually looked up by a given course. Only the headwords actually
 resolved get cached, as small per-headword JSON files under
-`data/lsj-cache/` (git-tracked, plain).
+`data/lsj-cache/` (git-tracked, plain). The English gloss of each headword, which a word note uses as its description, has its own cache, `data/lsj-gloss-cache/` (git-tracked, one JSON file per headword; `null` means no English gloss was found). A reviewed table, `data/lsj-gloss-overrides.tsv`, takes precedence over both: it covers 39 headwords whose first English translation was not a usable gloss: 35 get a translation from the same entry, and 4 are blank, which keeps the placeholder.
 
 **Headwords and Greek-tagged body text are Beta Code, not Unicode
 Greek** (e.g. `key="no/stos"` for νόστος) -- confirmed only once the real

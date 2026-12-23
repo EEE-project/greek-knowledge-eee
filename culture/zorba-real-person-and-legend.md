@@ -1,7 +1,7 @@
 ---
 type: Cultural Context
 title: zorba-real-person-and-legend
-description: 'Cultural context: zorba-real-person-and-legend'
+description: 'Georgios Zorbas, the real miner behind Kazantzakis''s novel Zorba the Greek, and the 1964 film whose invented dance became the sirtaki.'
 tags:
 - literature
 - kazantzakis
@@ -25,11 +25,13 @@ sources:
   author: Wikipedia contributors
 - id: ebooks-edu-excerpt
   resource: https://ebooks.edu.gr/ebooks/v/html/8547/2218/Keimena-Neoellinikis-Logotechnias_G-Gymnasiou_html/index08_07.html
-  title: 'Κείμενα Νεοελληνικής Λογοτεχνίας, Γ'' Γυμνασίου (official schoolbook)'
+  title: Κείμενα Νεοελληνικής Λογοτεχνίας, Γ' Γυμνασίου (official schoolbook)
   author: Greek Ministry of Education / Institute of Educational Policy
 generated:
   by: human
-  at: '2026-09-23T14:35:00.000000+00:00'
+  at: '2026-12-23T17:42:17.071473+00:00'
+author: Nikos Kazantzakis
+work: Zorba the Greek
 related_words: []
 related_lessons:
 - modern_greek/b1greeklanguageandculture/zorba
@@ -39,6 +41,12 @@ periods_spanned:
   from: modern
   to: modern
 verified: []
+work_data:
+  title: Zorba the Greek
+  greek_title: Βίος και Πολιτεία του Αλέξη Ζορμπά
+  date: '1946'
+  source: https://en.wikipedia.org/wiki/Zorba_the_Greek
+  retrieved: '2026-12-23'
 status: draft
 ---
 ## Georgios Zorbas: the real man behind the legend

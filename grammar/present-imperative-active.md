@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: present-imperative-active
-description: 'Grammatical rule: present-imperative-active'
+description: 'How the present active imperative is formed for pure and contract verbs, the imperative of the verb to be, and negative commands.'
 tags:
 - morphology
 - verb

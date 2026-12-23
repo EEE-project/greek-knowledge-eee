@@ -15,6 +15,7 @@ from okfbuild.okf import ConceptFile, Source
 
 def build(
     work: str,
+    author: str,
     passage: str,
     language: str,
     translators: list[str],
@@ -25,6 +26,8 @@ def build(
     description: str | None = None,
 ) -> ConceptFile:
     """Assemble a Literary Translation entry.
+
+    author is the work's writer, not a translator or an editor: `query --author` matches it.
 
     body must already be in parse_stanza_translations()-compatible shape:
     `## <translator>` sections, each with an optional `<!-- **desc** -->`
@@ -46,6 +49,7 @@ def build(
         body=body,
         extra_frontmatter={
             "work": work,
+            "author": author,
             "passage": passage,
             "language": language,
             "translators": translators,

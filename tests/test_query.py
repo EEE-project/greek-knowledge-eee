@@ -4,7 +4,7 @@ from typing import Any
 
 import yaml
 
-from okfbuild import check, okf
+from okfbuild import ancient_authors, check, okf
 from okfbuild.okf import ConceptFile, Source
 from okfbuild.periods import PERIOD_ORDER
 from okfbuild.query import (
@@ -12,12 +12,13 @@ from okfbuild.query import (
     concept_types,
     find_concepts,
     list_mode_report,
+    _shown,
     list_values,
     split_values,
 )
 
 _CULTURE_DEFAULTS = {"related_words": [], "related_lessons": [], "dialect": []}
-_LITERARY_TEXT_FIELDS = {"work": "Work", "passage": "1", "language": "el"}
+_LITERARY_TEXT_FIELDS = {"author": "Writer", "work": "Work", "passage": "1", "language": "el"}
 _LITERARY_TRANSLATION_FIELDS = {**_LITERARY_TEXT_FIELDS, "translators": ["Someone"]}
 
 
@@ -38,6 +39,11 @@ def _write(repo_root: Path, subdir: str, slug: str, **overrides: Any) -> Path:
     path = repo_root / subdir / f"{slug}.md"
     okf.write(concept, path)
     return path
+
+
+def test_a_missing_value_prints_as_nothing_and_a_list_as_json():
+    assert _shown(None) == ""
+    assert _shown(["a", "b"]) == '["a", "b"]'
 
 
 def test_find_concepts_with_no_filters_returns_everything(tmp_path):
@@ -67,23 +73,23 @@ def test_find_concepts_filters_by_level(tmp_path):
     assert [c.title for _, c in results] == ["rule-advanced"]
 
 
-def test_find_concepts_filters_by_author_case_insensitive_substring(tmp_path):
+def test_find_concepts_filters_by_source_author_case_insensitive_substring(tmp_path):
     _write(tmp_path, "grammar", "sophocles-rule", sources=[Source(id="s", resource="r", title="t", author="E. A. Sophocles")])
     _write(tmp_path, "grammar", "other-rule", sources=[Source(id="s", resource="r", title="t", author="Jane Doe")])
 
-    results = find_concepts(tmp_path, author="sophocles")
+    results = find_concepts(tmp_path, source="sophocles")
 
     assert [c.title for _, c in results] == ["sophocles-rule"]
 
 
-def test_find_concepts_filters_by_author_matches_any_source(tmp_path):
+def test_find_concepts_filters_by_source_matches_any_source(tmp_path):
     _write(tmp_path, "grammar", "multi-source-rule", sources=[
         Source(id="s1", resource="r1", title="t1", author="Jane Doe"),
         Source(id="s2", resource="r2", title="t2", author="E. A. Sophocles"),
     ])
     _write(tmp_path, "grammar", "other-rule", sources=[Source(id="s", resource="r", title="t", author="Homer")])
 
-    results = find_concepts(tmp_path, author="sophocles")
+    results = find_concepts(tmp_path, source="sophocles")
 
     assert [c.title for _, c in results] == ["multi-source-rule"]
 
@@ -232,7 +238,7 @@ def test_find_concepts_combines_all_filters_with_and(tmp_path):
         level="beginner",
         period="koine",
         dialect="attic",
-        author="Sophocles",
+        source="Sophocles",
     )
 
     assert [c.title for _, c in results] == ["matches-everything"]
@@ -287,14 +293,14 @@ def test_list_values_for_period_counts_every_period_a_range_spans(tmp_path):
     assert dict(results) == {"attic": 2, "koine": 1, "byzantine": 1}
 
 
-def test_list_values_for_author_counts_each_source_on_multi_source_concepts(tmp_path):
+def test_list_values_for_source_counts_each_source_on_multi_source_concepts(tmp_path):
     _write(tmp_path, "grammar", "multi-source-rule", sources=[
         Source(id="s1", resource="r1", title="t1", author="Jane Doe"),
         Source(id="s2", resource="r2", title="t2", author="Homer"),
     ])
     _write(tmp_path, "grammar", "single-source-rule", sources=[Source(id="s", resource="r", title="t", author="Homer")])
 
-    results = list_values(tmp_path, "author")
+    results = list_values(tmp_path, "source")
 
     assert dict(results) == {"Jane Doe": 1, "Homer": 2}
 
@@ -400,6 +406,13 @@ def test_find_concepts_work_and_language_never_match_a_concept_without_them(tmp_
     assert find_concepts(tmp_path, language="el") == []
 
 
+def test_find_concepts_finds_a_note_by_each_work_a_list_names(tmp_path):
+    _write(tmp_path, "culture", "homer", type="Cultural Context", extra_frontmatter={**_CULTURE_DEFAULTS, "work": ["Iliad", "Odyssey"]})
+
+    assert [c.title for _, c in find_concepts(tmp_path, work="Odyssey")] == ["homer"]
+    assert [c.title for _, c in find_concepts(tmp_path, work="Iliad")] == ["homer"]
+
+
 def test_list_mode_report_lists_the_works_and_languages_in_use(tmp_path):
     _write_translation(tmp_path, "ithaka-ru", work="Kavafis, Ithaka", language="ru")
     _write_translation(tmp_path, "ithaka-en", work="Kavafis, Ithaka", language="en")
@@ -486,12 +499,12 @@ def test_find_concepts_matches_any_of_several_dialects(tmp_path):
     assert [c.title for _, c in results] == ["attic-rule", "ionic-rule"]
 
 
-def test_find_concepts_matches_any_of_several_authors_by_substring(tmp_path):
+def test_find_concepts_matches_any_of_several_sources_by_substring(tmp_path):
     _write(tmp_path, "grammar", "by-sophocles", sources=[Source(id="s", resource="r", title="t", author="E. A. Sophocles")])
     _write(tmp_path, "grammar", "by-murray", sources=[Source(id="s", resource="r", title="t", author="A. T. Murray")])
     _write(tmp_path, "grammar", "by-pope", sources=[Source(id="s", resource="r", title="t", author="Alexander Pope")])
 
-    results = find_concepts(tmp_path, author=["sophocles", "MURRAY"])
+    results = find_concepts(tmp_path, source=["sophocles", "MURRAY"])
 
     assert [c.title for _, c in results] == ["by-murray", "by-sophocles"]
 
@@ -655,3 +668,243 @@ def test_find_concepts_skips_a_file_that_is_not_a_concept(tmp_path):
     (tmp_path / "grammar" / "notes.md").write_text("just some notes, no frontmatter\n", encoding="utf-8")
 
     assert [c.title for _, c in find_concepts(tmp_path)] == ["rule-a"]
+
+
+def test_author_is_the_writer_named_in_the_note_not_a_source_producer(tmp_path):
+    _write(tmp_path, "culture", "frogs", type="Cultural Context",
+           extra_frontmatter={**_CULTURE_DEFAULTS, "author": "Aristophanes"},
+           sources=[Source(id="s", resource="r", title="t", author="brekekeks.ru")])
+    _write(tmp_path, "culture", "site-only", type="Cultural Context", extra_frontmatter=_CULTURE_DEFAULTS,
+           sources=[Source(id="s", resource="r", title="t", author="brekekeks.ru")])
+
+    assert [c.title for _, c in find_concepts(tmp_path, author="aristophanes")] == ["frogs"]
+    assert find_concepts(tmp_path, author="brekekeks") == []
+    assert [c.title for _, c in find_concepts(tmp_path, source="brekekeks")] == ["frogs", "site-only"]
+
+
+def test_author_matches_any_listed_name_form_ignoring_accents_and_case(tmp_path):
+    _write(tmp_path, "culture", "ithaka", type="Cultural Context",
+           extra_frontmatter={**_CULTURE_DEFAULTS, "author": "Constantine P. Cavafy (Kavafis)"})
+    _write(tmp_path, "culture", "euclid", type="Cultural Context",
+           extra_frontmatter={**_CULTURE_DEFAULTS, "author": ["Euclid", "Euclides"]})
+    _write(tmp_path, "culture", "accented", type="Cultural Context",
+           extra_frontmatter={**_CULTURE_DEFAULTS, "author": "Aristophan\u0113s"})
+    _write(tmp_path, "culture", "greek", type="Cultural Context",
+           extra_frontmatter={**_CULTURE_DEFAULTS, "author": "\u038cμηρος"})
+
+    assert _titles(tmp_path, author="cavafy") == _titles(tmp_path, author="KAVAFIS") == ["ithaka"]
+    assert _titles(tmp_path, author="euclides") == _titles(tmp_path, author="euclid") == ["euclid"]
+    assert _titles(tmp_path, author="aristophanes") == ["accented"]
+    assert _titles(tmp_path, author="ομηρος") == ["greek"]
+
+
+def test_list_values_for_author_counts_the_writers_and_not_the_sources(tmp_path):
+    _write(tmp_path, "culture", "frogs", type="Cultural Context",
+           extra_frontmatter={**_CULTURE_DEFAULTS, "author": "Aristophanes"},
+           sources=[Source(id="s", resource="r", title="t", author="brekekeks.ru")])
+    _write(tmp_path, "grammar", "rule-a", sources=[Source(id="s", resource="r", title="t", author="Perseus Digital Library")])
+
+    assert dict(list_values(tmp_path, "author")) == {"Aristophanes": 1}
+    assert dict(list_values(tmp_path, "source")) == {"brekekeks.ru": 1, "Perseus Digital Library": 1}
+
+
+def _culture_note(tmp_path, slug, body, **overrides):
+    return _write(tmp_path, "culture", slug, type="Cultural Context", extra_frontmatter=_CULTURE_DEFAULTS, body=body, **overrides)
+
+
+def _titles(tmp_path, **filters):
+    return [c.title for _, c in find_concepts(tmp_path, **filters)]
+
+
+def test_author_finds_a_note_that_cites_the_writer_by_passage(tmp_path):
+    _culture_note(tmp_path, "dunamis", "**[3rd c. BC]** Euc. 10.17; **[8th c. BC]** Il. 23.620, etc.")
+    _culture_note(tmp_path, "plain", "No citation here.")
+
+    assert _titles(tmp_path, author="euclid") == ["dunamis"]
+    assert _titles(tmp_path, author="euclides") == ["dunamis"]
+    assert _titles(tmp_path, author="homer") == ["dunamis"]
+    assert _titles(tmp_path, author="kazantzakis") == []
+
+
+def test_author_with_a_passage_needs_that_passage_and_the_writers_abbreviation(tmp_path):
+    _culture_note(tmp_path, "ilias", "Il. 23.620, etc.")
+    _culture_note(tmp_path, "longer-number", "Il. 23.6201, etc.")
+
+    assert _titles(tmp_path, author="Homer, Il. 23.620") == ["ilias"]
+    assert _titles(tmp_path, author="Homer, Il. 23.62") == []
+    assert _titles(tmp_path, author="Euclid, Il. 23.620") == []
+
+
+def test_footnote_lines_never_make_a_writer_match(tmp_path):
+    _write(tmp_path, "culture", "lexicon-note", type="Cultural Context", extra_frontmatter=_CULTURE_DEFAULTS,
+           body="A plain claim.[^s]", sources=[Source(id="s", resource="r", title="S. OT 213", author="Sophocles (1887), curated")])
+
+    assert _titles(tmp_path, author="sophocles") == []
+    assert _titles(tmp_path, source="sophocles") == ["lexicon-note"]
+
+
+def test_a_date_era_is_not_a_citation(tmp_path):
+    _culture_note(tmp_path, "dated", "written in the iii A. D. 12 century")
+
+    assert _titles(tmp_path, author="aeschylus") == []
+
+
+def test_a_writer_name_matches_that_writer_only(tmp_path):
+    _culture_note(tmp_path, "byzantine", "Ar.Byz. 12, and an epitome.")
+    _culture_note(tmp_path, "comedian", "Ar. Nu. 12")
+
+    assert _titles(tmp_path, author="aristophanes") == ["comedian"]
+    assert _titles(tmp_path, author="aristophanes byzantinus") == ["byzantine"]
+
+
+def test_dotless_work_abbreviations_are_part_of_a_citation(tmp_path):
+    _culture_note(tmp_path, "oedipus", "**[5th c. BC]** S. OT 213")
+
+    assert _titles(tmp_path, author="sophocles") == ["oedipus"]
+
+
+def test_a_writer_cited_and_named_in_one_note_is_listed_once(tmp_path):
+    _write(tmp_path, "culture", "both", type="Cultural Context", extra_frontmatter={**_CULTURE_DEFAULTS, "author": "Homer"},
+           body="Il. 23.620 and Hom. Od. 1.1.")
+
+    assert dict(list_values(tmp_path, "author")) == {"Homer": 1}
+
+
+def test_a_greek_name_finds_the_writer_a_note_cites(tmp_path):
+    greek = next(alias for alias in ancient_authors.owner_of("Il.").aliases if not alias.isascii())
+    _culture_note(tmp_path, "ilias", "Il. 23.620, etc.")
+
+    assert _titles(tmp_path, author=greek) == ["ilias"]
+
+
+def test_a_word_of_a_name_matches_whole_words_only(tmp_path):
+    _culture_note(tmp_path, "mechanic", "**[3rd c. BC]** Ph. 1.12")
+    _culture_note(tmp_path, "romance", "**[3rd c. AD]** Philostr. 1.2")
+
+    assert _titles(tmp_path, author="philo") == ["mechanic"]
+
+
+def test_the_septuagint_is_found_by_its_book_and_chapter(tmp_path):
+    _culture_note(tmp_path, "genesis", "**[8th c. BC]** LXX Ge. 49.19")
+
+    assert _titles(tmp_path, author="septuagint") == ["genesis"]
+
+
+def test_an_abbreviation_without_a_final_period_finds_its_writer(tmp_path):
+    _culture_note(tmp_path, "antiphon", "**[5th c. BC]** Antipho 2.1.5")
+
+    assert _titles(tmp_path, author="antiphon") == ["antiphon"]
+
+
+def test_a_term_matches_the_start_of_a_name_not_its_middle(tmp_path):
+    _culture_note(tmp_path, "frogs", "**[5th c. BC]** Ar. Nu. 551")
+    _culture_note(tmp_path, "demosthenes", "**[4th c. BC]** D. 20.60")
+
+    assert _titles(tmp_path, author="ari") == ["frogs"]
+    assert _titles(tmp_path, author="stophanes") == []
+    assert _titles(tmp_path, author="em") == []
+    assert _titles(tmp_path, author="ar") == []
+
+
+def test_a_name_with_a_comma_finds_its_note(tmp_path):
+    name = "Constantine P. Cavafy (Kavafis, Καβάφης)"
+    _write(tmp_path, "culture", "cavafy", type="Cultural Context", extra_frontmatter={**_CULTURE_DEFAULTS, "author": name})
+
+    assert [c.title for _, c in find_concepts(tmp_path, author=[name])] == ["cavafy"]
+
+
+def test_a_passage_is_credited_to_the_writer_its_full_abbreviation_names(tmp_path):
+    _culture_note(tmp_path, "antipho", "**[5th c. BC]** Antipho Soph. 44")
+
+    assert _titles(tmp_path, author="Antipho Sophista, Antipho Soph. 44") == ["antipho"]
+    assert _titles(tmp_path, author="Antiphon, Antipho Soph. 44") == []
+
+
+def test_a_passage_of_the_septuagint_is_not_a_passage_of_isaeus(tmp_path):
+    _culture_note(tmp_path, "isaiah", "**[8th c. BC]** LXX Is. 37.31")
+
+    assert _titles(tmp_path, author="Isaeus, Is. 37.31") == []
+
+
+def test_a_bare_philoctetes_citation_is_not_a_passage_of_philo(tmp_path):
+    _culture_note(tmp_path, "philoctetes", "**[5th c. BC]** Ph. 205")
+
+    assert _titles(tmp_path, author="Philo, Ph. 205") == []
+
+
+def test_a_passage_with_a_space_in_its_abbreviation_is_found(tmp_path):
+    _culture_note(tmp_path, "crates", "**[5th c. BC]** Crates Com. 15.4")
+
+    assert _titles(tmp_path, author="Crates Comicus, Crates Com. 15.4") == ["crates"]
+
+
+def test_a_passage_is_credited_only_where_it_is_written(tmp_path):
+    _culture_note(tmp_path, "isaiah-and-isaeus", "**[8th c. BC]** LXX Is. 37.31; Is. 3.1")
+
+    assert _titles(tmp_path, author="Isaeus, Is. 37.31") == []
+    assert _titles(tmp_path, author="Isaeus, Is. 3.1") == ["isaiah-and-isaeus"]
+
+
+def test_a_bare_lysistrata_citation_is_not_a_passage_of_lysias(tmp_path):
+    _culture_note(tmp_path, "frogs-lysistrata", "**[5th c. BC]** Ar. Nu. 551, Lys. 20")
+
+    assert _titles(tmp_path, author="Lysias, Lys. 20") == []
+
+
+def test_a_passage_must_be_given_whole(tmp_path):
+    _culture_note(tmp_path, "iliad", "**[8th c. BC]** Il. 23.620")
+
+    assert _titles(tmp_path, author="Homer, Il. 23.620") == ["iliad"]
+    assert _titles(tmp_path, author="Homer, Il. 23.62") == []
+    assert _titles(tmp_path, author="Homer, Il. 23") == []
+
+
+def test_a_bekker_line_is_part_of_the_passage(tmp_path):
+    _culture_note(tmp_path, "ethics", "**[4th c. BC]** Arist. EN 1094a1")
+
+    assert _titles(tmp_path, author="Aristotle, Arist. EN 1094a1") == ["ethics"]
+    assert _titles(tmp_path, author="Aristotle, Arist. EN 1094a") == []
+
+
+def test_a_page_ending_in_f_and_a_range_are_passages(tmp_path):
+    _culture_note(tmp_path, "plutarch", "**[2nd c. AD]** Plu. 2.118f; Il. 1.1-7")
+
+    assert _titles(tmp_path, author="Plutarch, Plu. 2.118f") == ["plutarch"]
+    assert _titles(tmp_path, author="Homer, Il. 1.1-7") == ["plutarch"]
+
+
+def test_a_septuagint_passage_in_parentheses_is_found(tmp_path):
+    _culture_note(tmp_path, "genesis", "**[5th c. BC]** (LXX Ge. 49.19)")
+
+    assert _titles(tmp_path, author="Septuagint, Ge. 49.19") == ["genesis"]
+
+
+def test_a_commentary_passage_is_found_under_its_commentator(tmp_path):
+    _culture_note(tmp_path, "hermias", "**[5th c. AD]** Herm. in Phdr. p.146A.")
+
+    assert _titles(tmp_path, author="Hermias, Herm. in Phdr. p.146A") == ["hermias"]
+
+
+def test_an_aristotle_passage_with_a_work_after_de_is_found(tmp_path):
+    _culture_note(tmp_path, "soul", "**[4th c. BC]** Arist. de An. 412a1")
+
+    assert _titles(tmp_path, author="Aristotle, Arist. de An. 412a1") == ["soul"]
+
+
+def test_a_book_without_a_passage_number_finds_nothing(tmp_path):
+    _culture_note(tmp_path, "iliad", "**[8th c. BC]** Il. 23.620")
+
+    assert _titles(tmp_path, author="Homer, Il. 23.620") == ["iliad"]
+    assert _titles(tmp_path, author="Homer, Il.") == []
+
+
+def test_a_bare_name_finds_each_writer_with_that_word(tmp_path):
+    _culture_note(tmp_path, "argonautica", "**[3rd c. BC]** A.R. 1.2")
+
+    assert _titles(tmp_path, author="apollonius") == ["argonautica"]
+
+
+def test_a_name_two_writers_share_finds_the_one_the_note_cites(tmp_path):
+    _culture_note(tmp_path, "bibliotheca", "**[2nd c. AD]** Apollod. 1.2")
+
+    assert _titles(tmp_path, author="apollodorus") == ["bibliotheca"]

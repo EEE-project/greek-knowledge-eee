@@ -25,7 +25,7 @@ of the latter -- a Beekes etymology citation).
 ---
 type: Lexical Entry
 title: <lemma>
-description: Lexical entry for <lemma>.
+description: <English LSJ gloss with a capital and a full stop, or Lexical entry for <lemma>. when there is none>
 tags: []
 level: []
 sources:

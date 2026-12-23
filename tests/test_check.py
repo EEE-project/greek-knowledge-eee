@@ -102,6 +102,7 @@ generated:
   by: process:greek-knowledge-eee-builder/0.2.0
   at: '2026-01-01T00:00:00+00:00'
 work: work
+author: Homer
 passage: '1'
 language: el
 translators:

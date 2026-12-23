@@ -1,7 +1,7 @@
 ---
 type: Grammatical Rule
 title: mediopassive-merger
-description: 'Grammatical rule: mediopassive-merger'
+description: 'How Modern Greek merged the middle and passive voices into one mediopassive paradigm, which Ancient Greek kept apart only in the future and aorist.'
 tags:
 - morphology
 - verb

@@ -173,6 +173,13 @@ def render_lsj_entry(segments: "list[LSJSegment]", period_map: "LSJPeriodMap | N
     return "".join(parts)
 
 
+def lexical_description(lemma: str, gloss: "str | None") -> str:
+    """A word note's description: the English LSJ gloss with a capital and a full stop, or a placeholder without one."""
+    if not gloss:
+        return f"Lexical entry for {lemma}."
+    return f"{gloss[0].upper()}{gloss[1:]}."
+
+
 def build(
     lemma: str,
     pos: str,
@@ -341,10 +348,12 @@ def build(
     if etymology:
         body_sections.append(f"## Etymology\n\n{etymology}")
 
+    # The gloss comes from LSJ, so it is used only when the note cites LSJ.
+    gloss = sources.lsj_gloss.lookup(lemma) if lsj_entry and sources.lsj_gloss is not None else None
     return ConceptFile(
         type="Lexical Entry",
         title=lemma,
-        description=f"Lexical entry for {lemma}.",
+        description=lexical_description(lemma, gloss),
         tags=tags,
         level=level,
         sources=concept_sources,

@@ -1,0 +1,902 @@
+tlg	name	aliases	abbreviations
+0001	Apollonius Rhodius		A.R.
+0003	Thucydides		Th.
+0004	Diogenes Laertius		D.L.
+0005	Theocritus		Theoc.
+0006	Euripides		E.
+0007	Plutarch	Plutarchus	Plu.
+0008	Athenaeus		Ath.
+0010	Isocrates		Isoc.
+0011	Sophocles		S.
+0012	Homer	Homerus; Ὅμηρος	Batr.; Hom.; Il.; Od.
+0014	Demosthenes		D.
+0016	Herodotus		Hdt.
+0017	Isaeus		Is.
+0019	Aristophanes		Ar.
+0020	Hesiod	Hesiodus	Hes.
+0023	Oppian	Oppianus Anazarbensis; Oppianus Apamensis	Opp.
+0026	Aeschines		Aeschin.
+0027	Andocides		And.
+0028	Antiphon		Antipho
+0029	Dinarchus		Din.
+0030	Hyperides		Hyp.
+0032	Xenophon		X.
+0033	Pindar	Pindarus	Pi.
+0034	Lycurgus		Lycurg.
+0035	Moschus		Mosch.
+0036	Bion of Phlossa		Bion
+0057	Galen	Galenus	Gal.
+0058	Aeneas Tacticus		Aen.Tact.
+0059	Plato		Pl.
+0060	Diodorus Siculus		D.S.
+0062	Lucian	Lucianus	Luc.
+0074	Arrian	Arrianus	Arr.
+0081	Dionysius of Halicarnassus	Dionysius Halicarnassensis	D.H.
+0085	Aeschylus		A.
+0086	Aristotle	Aristoteles	Arist.
+0093	Theophrastus		Thphr.
+0099	Strabo		Str.
+0284	Aristides, Aelius	Aristides	Aristid.
+0341	Lycophron		Lyc.
+0363	Claudius Ptolemy	Ptolemaeus	Ptol.
+0385	Cassius Dio	Dio Cassius	D.C.
+0525	Pausanias		Paus.
+0526	Flavius Josephus	Josephus	J.
+0527	Septuaginta		LXX; Psalm.Solom.
+0532	Achilles Tatius		Ach.Tat.
+0533	Callimachus		Call.
+0535	Demades		Demad.
+0537	Epicurus		Epicur.
+0540	Lysias		Lys.
+0543	Polybius		Plb.
+0545	Aelian		Ael.
+0548	Pseudo Apollodorus	Apollodorus; Apollodorus Damascenus	Apollod.
+0551	Appian	Appianus	App.
+0554	Chariton		Charito
+0555	Clement of Alexandria	Clemens Alexandrinus	Clem.Al.
+0557	Epictetus		Epict.
+0561	Longus		Longus
+0562	Marcus Aurelius	Marcus Antoninus	M.Ant.
+0612	Dio Chrysostom	Dio Chrysostomus	D.Chr.
+0613	Demetrius	Demetrius Phalereus	Demetr.
+0627	Hippocrates		Hp.
+0638	Philostratus the Athenian	Philostratus	Philostr.
+0641	Xenophon of Ephesus	Xenophon Ephesius	X.Eph.
+0647	Triphiodorus	Tryphiodorus	Tryph.
+0648	Onasander	Onosander	Onos.
+0652	Philostratus the Younger	Philostratus Junior	Philostr.Jun.
+0653	Aratus		Arat.
+0655	Parthenius of Nicaea	Parthenius	Parth.
+0719	Aretaeus		Aret.
+1799	Euclides	Εὐκλείδης; Euclid	Euc.
+2000	Plotinus		Plot.
+2003	Julian the Emperor	Julianus Imperator	Jul.
+2018	Eusebius of Caesarea	Eusebius Caesariensis	Eus.
+2045	Nonnus		Nonn.
+2046	Quintus Smyrnaeus		Q.S.
+4091	Callistratus		Callistr.
+LSJ	Enoch Judaeus		1Enoch
+LSJ	Apollonius Dyscolus Grammaticus		A.D.
+LSJ	Abydenus Historicus		Abyd.
+LSJ	Acesander Historicus		Acesand.
+LSJ	Achaeus Tragicus		Achae.
+LSJ	Acusilaus Historicus		Acus.
+LSJ	Adamantius Physiognomonicus		Adam.
+LSJ	Aelius Dionysius Grammaticus		Ael.Dion.
+LSJ	Aeneas Gazaeus Rhetor		Aen.Gaz.
+LSJ	Aesara Philosophus		Aesar.
+LSJ	Aeschylus Alexandrinus Tragicus		Aesch.Alex.
+LSJ	Aeschines Socraticus Philosophus		Aeschin.Socr.
+LSJ	Aesopus Fabularum Scriptor		Aesop.
+LSJ	Africanus, Julius Historicus		Afric.
+LSJ	Agaclytus Historicus		Agaclyt.
+LSJ	Agathias Historicus et Epigrammaticus		Agath.
+LSJ	Agatharchides Geographus		Agatharch.
+LSJ	Agathemerus Geographus		Agathem.
+LSJ	Agathinus Medicus		Agathin.
+LSJ	Agathocles Historicus		Agathocl.
+LSJ	Albinus Philosophus		Alb.
+LSJ	Alcaeus Lyricus		Alc.
+LSJ	Alcaeus Comicus		Alc.Com.
+LSJ	Alcidamas Rhetor		Alcid.
+LSJ	Alcinous Philosophus		Alcin.
+LSJ	Alciphro Epistolographus		Alciphr.
+LSJ	Alcman Lyricus		Alcm.
+LSJ	Alexander Rhetor		
+LSJ	Alexis Comicus		
+LSJ	Alexander Aetolus Elegiacus		Alex.Aet.
+LSJ	Alexander Aphrodisiensis Philosophus		Alex.Aphr.
+LSJ	Alexander Ephesius Epicus		Alex.Eph.
+LSJ	Alexander Polyhistor Historicus		Alex.Polyh.
+LSJ	Alexander Trallianus Medicus		Alex.Trall.
+LSJ	Alexander Comicus		Alexand.Com.
+LSJ	Alypius Musicus		Alyp.
+LSJ	Amipsias Comicus		Amips.
+LSJ	Ammianus Marcellinus Historicus		Amm.Marc.
+LSJ	Ammonius (Grammaticus/Philosophus)		Ammon.
+LSJ	Anacharsis Epistolographus		Anach.
+LSJ	Anacreon Lyricus		Anacr.
+LSJ	Anacreontea		Anacreont.
+LSJ	Ananius Lyricus		Anan.
+LSJ	Anaxagoras Philosophus		Anaxag.
+LSJ	Anaxandrides Comicus		Anaxandr.
+LSJ	Anaxandrides Historicus		Anaxandr.Hist.
+LSJ	Anaxarchus Philosophus		Anaxarch.
+LSJ	Anaxilas Comicus		Anaxil.
+LSJ	Anaximander Philosophus		Anaximand.
+LSJ	Anaximander Historicus		Anaximand.Hist.
+LSJ	Anaximenes Philosophus		Anaximen.
+LSJ	Anaxippus Comicus		Anaxipp.
+LSJ	Andromachus Poeta Medicus		Androm.
+LSJ	Andronicus Rhodius Philosophus		Andronic.Rhod.
+LSJ	Androtion Historicus		Androt.
+LSJ	Anecdota Graeca et Latina		Anecd.Stud.
+LSJ	Anonymus vel Anonymi		Anon.
+LSJ	Anonymus Londnensis		Anon.Lond.
+LSJ	Anonymus Rhythmicus		Anon.Rhythm.
+LSJ	Anonymus Vaticanus		Anon.Vat.
+LSJ	Antonius Diogenes Scriptor Eroticus		Ant.Diog.
+LSJ	Antoninus Liberalis Mythographus		Ant.Lib.
+LSJ	Antagoras Elegiacus		Antag.
+LSJ	Anthemius Paradoxographus		Anthem.
+LSJ	Anticlides Historicus		Anticl.
+LSJ	Antidotus Comicus		Antid.
+LSJ	Antigonus Carystius Paradoxographus		Antig.
+LSJ	Antigonus Nicaeanus Astrologus		Antig.Nic.
+LSJ	Antimachus Colophonius Elegiacuset Epicus		Antim.
+LSJ	Antiochus Atheniensis Astrologus		Antioch.Astr.
+LSJ	Antiochus Historicus		Antioch.Hist.
+LSJ	Antipater Tarsensis Stoicus		Antip.Stoic.
+LSJ	Antiphanes Comicus		Antiph.
+LSJ	Antipho Sophista		Antipho Soph.
+LSJ	Antipho Tragicus		Antipho Trag.
+LSJ	Antisthenes Rhetor		Antisth.
+LSJ	Antyllus Medicus		Antyll.
+LSJ	Anubion Poeta Astrologus		Anub.
+LSJ	Anyte Epigrammatica		Anyt.
+LSJ	Apollonius Tyanensis Epistolographus		Ap.Ty.
+LSJ	Aphthonius Rhetor		Aphth.
+LSJ	Apollodorus Carystius Comicus		Apollod.Car.
+LSJ	Apollodorus Comicus		Apollod.Com.
+LSJ	Apollodorus Gelous Comicus		Apollod.Gel.
+LSJ	Apollodorus Lyricus		Apollod.Lyr.
+LSJ	Apollodorus Seleuciensis Stoicus		Apollod.Stoic.
+LSJ	Apollonius (Biographus/Paradoxographus/Medicus/Sophista)		Apollon.
+LSJ	Apollonius Citiensis Medicus		Apollon.Cit.
+LSJ	Apollonius Pergaeus Geometra		Apollon.Perg.
+LSJ	Apollonides Tragicus		Apollonid.Trag.
+LSJ	Apollophanes Comicus		Apolloph.
+LSJ	Apollophanes Stoicus		Apolloph.Stoic.
+LSJ	Apostolius Paroemiographus		Apostol.
+LSJ	Apsines Rhetor		Aps.
+LSJ	Apuleius Scriptor Botanicus		Apul.
+LSJ	Aquila Interpres Veteris Testamenti		Aq.
+LSJ	Aristophanes Byzantinus Philosophus		Ar.Byz.
+LSJ	Arius Didymus Doxographus		Ar.Did.
+LSJ	Araros Comicus		Arar.
+LSJ	Arcadius Grammaticus		Arc.
+LSJ	Arcesilaus Comicus		Arcesil.
+LSJ	Archedicus Comicus		Arched.
+LSJ	Archedemus Tarsensis Stoicus		Arched.Stoic.
+LSJ	Archemachus Historicus		Archemach.
+LSJ	Archestratus Epicus		Archestr.
+LSJ	Archigenes Medicus		Archig.
+LSJ	Archilochus Lyricus		Archil.
+LSJ	Archimedes Geometra		Archim.
+LSJ	Archippus Comicus		Archipp.
+LSJ	Archytas Tarentinus Philosophus		Archyt.
+LSJ	Archytas Amphissensis Epicus		Archyt.Amph.
+LSJ	Aristaenetus Rhetor		Aristaenet.
+LSJ	Aristagoras Comicus		Aristag.
+LSJ	Aristagoras Historicus		Aristag.Hist.
+LSJ	Aristarchus Grammaticus		Aristarch.
+LSJ	Aristarchus Samius Astronomus		Aristarch.Sam.
+LSJ	Aristarchus Tragicus		Aristarch.Trag.
+LSJ	Aristeas Epicus		Aristeas Epic.
+LSJ	Aristides Milesius Historicus		Aristid.Mil.
+LSJ	Aristides Quintilianus Musicus		Aristid.Quint.
+LSJ	Aristippus Philosophus		Aristipp.
+LSJ	Aristo Chius Stoicus		AristoStoic.
+LSJ	Aristobulus Historicus		Aristobul.
+LSJ	Aristocles Philosophus		Aristocl.
+LSJ	Aristocles Historicus		Aristocl.Hist.
+LSJ	Aristodemus Historicus		Aristodem.
+LSJ	Aristomenes Comicus		Aristomen.
+LSJ	Aristonymus (Comicus/Gnomologus)		Aristonym.
+LSJ	Aristophanes Boeotus Historicus		Aristoph.Boeot.
+LSJ	Aristoxenus Musicus		Aristox.
+LSJ	Artemidorus Daldianus Onirocriticus		Artem.
+LSJ	Arusianus Messius Grammaticus		Arus.Mess.
+LSJ	Ascensio Isaiae		Ascens.Is.
+LSJ	Asclepiodotus Tacticus		
+LSJ	Asclepius Philosophus		
+LSJ	Asclepiades Prusensis Medicus		Asclep.
+LSJ	Asclepiades Junior Medicus		Asclep.Jun.
+LSJ	Asclepiades Myrleanus Historicus		Asclep.Myrl.
+LSJ	Asclepiades Tragilensis Historicus		Asclep.Tragil.
+LSJ	Aspasius Philosophus		Asp.
+LSJ	Astrampsychus Onirocriticus		Astramps.
+LSJ	Astydamas Tragicus		Astyd.
+LSJ	Athenaeus Mechanicus		Ath.Mech.
+LSJ	Athenaeus Medicus		Ath.Med.
+LSJ	Athenodorus Tarsensis Historicus		Athenodor.Tars.
+LSJ	Atilius Fortunatianus Grammaticus Latinus		Atil.Fort.
+LSJ	Attalus Grammaticus		Attal.
+LSJ	Atticus Philosophus		Attic.
+LSJ	Ausonius Poeta Latinus		Aus.
+LSJ	Autocrates Comicus		Autocr.
+LSJ	Autolycus Astronomus		Autol.
+LSJ	Axionicus Comicus		Axionic.
+LSJ	Axiopistus Poeta Ethicus		Axiop.
+LSJ	Aëtius Medicus		Aët.
+LSJ	Bacchylides Lyricus		B.
+LSJ	Babrius Fabularum Scriptor		Babr.
+LSJ	Bacchius Musicus		Bacch.
+LSJ	Balbilla Lyrica		Balbill.
+LSJ	Bato Sinopensis Historicus		Bato Sinop.
+LSJ	Berosus Historicus		Beros.
+LSJ	Blaesus Comicus		Blaes.
+LSJ	Boethus Sidonius Stoicus		Boeth.Stoic.
+LSJ	Brutus Epistolographus		Brut.
+LSJ	Butherus Philosophus		Buther.
+LSJ	Caelius Aurelianus Medicus		Cael.Aur.
+LSJ	Callias Comicus		Call.Com.
+LSJ	Callias Historicus		Call.Hist.
+LSJ	Callicratidas Philosophus		Callicrat.
+LSJ	Callinus Epicus		Callin.
+LSJ	Callinicus Rhetor		Callinic.Rh.
+LSJ	Callistratus Historicus		Callistr.Hist.
+LSJ	Callixinus Historicus		Callix.
+LSJ	Cantharus Comicus		Canthar.
+LSJ	Carcinus Tragicus		Carc.
+LSJ	Carmen Aureum		Carm.Aur.
+LSJ	Carmina Popularia		Carm.Pop.
+LSJ	Carneiscus Philosophus		Carneisc.
+LSJ	Carystius Historicus		Caryst.
+LSJ	Cassius Medicus		Cass.
+LSJ	Cassius Felix Medicus		Cass.Fel.
+LSJ	Catalogus Codicum Astrologorum		Cat.Cod.Astr.
+LSJ	Cebes Philosophus		Ceb.
+LSJ	Celsus (Medicus/Philosophus)		Cels.
+LSJ	Cephisodorus Comicus		Cephisod.
+LSJ	Cercidas Iambographus		Cerc.
+LSJ	Cercopes		Cercop.
+LSJ	Certamen Homeri et Hesiodi		Certamen
+LSJ	Chaeremon Tragicus		Chaerem.
+LSJ	Chaeremon Historicus		Chaerem.Hist.
+LSJ	Chamaeleon Grammaticus		Chamael.
+LSJ	Chares Iambographus		Chares Iamb.
+LSJ	Chares Tragicus		Chares Trag.
+LSJ	Chariclides Comicus		Chariclid.
+LSJ	Charisius Grammaticus Latinus		Charis.
+LSJ	Charixenes Medicus		Charixen.
+LSJ	Charondas Philosophus		Charond.
+LSJ	Chionides Comicus		Chionid.
+LSJ	Choerilus Epicus		Choeril.
+LSJ	Choerilus Tragicus		Choeril.Trag.
+LSJ	Choeroboscus Grammaticus		Choerob.
+LSJ	Choricius Rhetor		Chor.
+LSJ	Chrysippus Tyanensis Rei Coquinariae Scriptor		Chrysipp. Tyan.
+LSJ	Chrysippus Stoicus		Chrysipp.Stoic.
+LSJ	Cicero, M. Tullius Orator et Philosophus		Cic.
+LSJ	Claudius Iolaus Historicus		Claud.Iol.
+LSJ	Cleaenetus Tragicus		Cleaenet.
+LSJ	Cleanthes Stoicus		Cleanth.Stoic.
+LSJ	Clearchus Historicus		Clearch.
+LSJ	Clearchus Comicus		Clearch.Com.
+LSJ	Cleobulus Lyricus		Cleobul.
+LSJ	Cleomedes Astronomus		Cleom.
+LSJ	Cleon Siculus Lyricus		Cleon Sic.
+LSJ	Cleonides Musicus		Cleonid.
+LSJ	Cleostratus Poeta Philosophus		Cleostrat.
+LSJ	Clinias Philosophus		Clin.
+LSJ	Clitarchus (Gnomologus/Historicus)		Clitarch.
+LSJ	Clitomachus Philosophus		Clitom.
+LSJ	Codex Justinianus		Cod.Just.
+LSJ	Codex Theodosianus		Cod.Theod.
+LSJ	Colotes Philosophus		Colot.
+LSJ	Coluthus Epicus		Coluth.
+LSJ	Comica Adespota		Com.Adesp.
+LSJ	Corinna Lyrica		Corinn.
+LSJ	Cornutus Philosophus		Corn.
+LSJ	Corpus Hermeticum		Corp.Herm.
+LSJ	Craterus Historicus		Crater.
+LSJ	Crates Comicus		Crates Com.
+LSJ	Crates Historicus		Crates Hist.
+LSJ	Crates Thebanus Poeta Philosophus		Crates Theb.
+LSJ	Cratinus Comicus		Cratin.
+LSJ	Cratinus Junior Comicus		Cratin.Jun.
+LSJ	Cratippus Historicus		Cratipp.
+LSJ	Crito Comicus		Crito Com.
+LSJ	Crobylus Comicus		Crobyl.
+LSJ	Ctesias Historicus		Ctes.
+LSJ	Cypria		Cypr.
+LSJ	Cyrilli Glossarium		Cyr.
+LSJ	Cyranus		Cyran.
+LSJ	Dionysius Periegeta		D.P.
+LSJ	Dionysius Thrax Grammaticus		D.T.
+LSJ	Damascius Philosophus		Dam.
+LSJ	Damianus Opticus		Damian.
+LSJ	Damocrates Poeta Medicus		Damocr.
+LSJ	Damocritus Historicus		Damocrit.
+LSJ	Damoxenus Comicus		Damox.
+LSJ	Deiochus Historicus		Deioch.
+LSJ	Demosthenes Bithynus Epicus		Dem.Bith.
+LSJ	Demosthenes Ophthalmicus Medicus		Dem.Ophth.
+LSJ	Demetrius Phalereus Historicus		Dem.Phal.
+LSJ	Demetrius Apamensis Medicus		Demetr.Apam.
+LSJ	Demetrius Comicus Novae Comoediae		Demetr.Com.Nov.
+LSJ	Demetrius Comicus Veteris Comoediae		Demetr.Com.Vet.
+LSJ	Demetrius Lacon Philosophus		Demetr.Lac.
+LSJ	Demetrius Troezenius Poeta Philosophus		Demetr.Troez.
+LSJ	Demochares Historicus		Democh.
+LSJ	Democritus Philosophus		Democr.
+LSJ	Democritus Ephesius Historicus		Democr.Eph.
+LSJ	Demodocus Lyricus		Demod.
+LSJ	Demonicus Comicus		Demonic.
+LSJ	Demophilus Gnomologus		Demoph.
+LSJ	Dercylus Historicus		Dercyl.
+LSJ	Dexippus (Historicus/Philosophus)		Dexipp.
+LSJ	Diagoras Lyricus		Diagor.
+LSJ	Dialexeis		Dialex.
+LSJ	Dicaearchus Geographus		Dicaearch.
+LSJ	Dicaearchus Historicus		Dicaearch.Hist.
+LSJ	Dicaeogenes Tragicus		Dicaeog.
+LSJ	Didymus Grammaticus		Did.
+LSJ	Dieuches Medicus		Dieuch.
+LSJ	Dieuchidas Historicus		Dieuchid.
+LSJ	Digesta		Dig.
+LSJ	Dinolochus Comicus		Dinol.
+LSJ	Diocles Comicus		Diocl.Com.
+LSJ	Diocles Medicus		Diocl.Fr.
+LSJ	Diodorus Atheniensis Periegeta		Diod.Ath.
+LSJ	Diodorus Comicus		Diod.Com.
+LSJ	Diodorus Rhetor		Diod.Rh.
+LSJ	Diogenes Cynicus Philosophus		Diog.
+LSJ	Diogenes Apolloniates Philosophus		Diog.Apoll.
+LSJ	Diogenes Atheniensis Tragicus		Diog.Ath.
+LSJ	Diogenes Babylonius Stoicus		Diog.Bab.Stoic.
+LSJ	Diogenes Oenoandensis Epicureus		Diog.Oen.
+LSJ	Diogenes Sinopensis Tragicus		Diog.Sinop.
+LSJ	Diogenianus Paroemiographus		Diogenian.
+LSJ	Diogenianus Epicureus		Diogenian.Epicur.
+LSJ	Diomedes Grammaticus		Diom.
+LSJ	Dionysius Byzantius Geographus		Dion.Byz.
+LSJ	Dionysius Calliphontis filius Geographus		Dion.Calliph.
+LSJ	Dionysius Rerum Naturalium Scriptor		Dionys.
+LSJ	Dionysius Comicus		Dionys.Com.
+LSJ	Dionysius Chalcus Elegiacus		Dionys.Eleg.
+LSJ	Dionysius Minor Elegiacus		Dionys.Minor
+LSJ	Dionysius Samius Historicus		Dionys.Sam.
+LSJ	Dionysius Heracleota Stoicus		Dionys.Stoic.
+LSJ	Dionysius Tragicus		Dionys.Trag.
+LSJ	Diophantus Mathematicus		Dioph.
+LSJ	Dioscorides Glossator		Diosc.Gloss.
+LSJ	Dioscorides Historicus		Diosc.Hist.
+LSJ	Diotogenes Philosophus		Diotog.
+LSJ	Dioxippus Comicus		Diox.
+LSJ	Diphilus Comicus		Diph.
+LSJ	Diphilus Siphnius Rerum Naturalium Scriptor		Diph.Siph.
+LSJ	Diyllus Historicus		Diyll.
+LSJ	Donatus, Aelius Grammaticus Latinus		Donat.
+LSJ	Dorotheus Astrologus		Doroth.
+LSJ	Dosiades Historicus		Dosiad.Hist.
+LSJ	Dositheus Grammaticus Latinus		Dosith.
+LSJ	Dioscorides Medicus		Dsc.
+LSJ	Etymologicum Magnum		EM
+LSJ	Ecphantus Pythagoreus		Ecphant.
+LSJ	Ecphantides Comicus		Ecphantid.
+LSJ	Elegiaca Alexandrina Adespota		Eleg.Alex.Adesp.
+LSJ	Empedocles Poeta Philosophus		Emp.
+LSJ	Ephippus Comicus		Ephipp.
+LSJ	Ephorus Historicus		Ephor.
+LSJ	Epica Alexandrina Adespota		Epic.Alex.Adesp.
+LSJ	Epicharmus Comicus		Epich.
+LSJ	Epicrates Comicus		Epicr.
+LSJ	Epigenes Comicus		Epig.
+LSJ	Epilycus Comicus		Epil.
+LSJ	Epimenides Philosophus		Epimenid.
+LSJ	Epinicus Comicus		Epin.
+LSJ	Characteres Epistolici		Epist.Charact.
+LSJ	Erasistratus Medicus		Erasistr.
+LSJ	Eratosthenes Epicus		Eratosth.
+LSJ	Erinna Lyrica		Erinn.
+LSJ	Eriphus Comicus		Eriph.
+LSJ	Erotianus Grammaticus		Erot.
+LSJ	Etymologicum Genuinum		Et.Gen.
+LSJ	Etymologicum Gudianum		Et.Gud.
+LSJ	Euangelus Comicus		Euang.
+LSJ	Eubulus Comicus		Eub.
+LSJ	Eubulides Comicus		Eubulid.
+LSJ	Eucrates Historicus		Eucrat.
+LSJ	Eudemus Philosophus		Eudem.
+LSJ	Eudoxus Astronomus		Eudox.
+LSJ	Eudoxus Comicus		Eudox.Com.
+LSJ	Eumelus Epicus		Eumel.
+LSJ	Eunapius Historicus		Eun.
+LSJ	Eunicus Comicus		Eunic.
+LSJ	Eupolis Comicus		Eup.
+LSJ	Euphorio Epicus		Euph.
+LSJ	Euphronius Lyricus		Euphron.
+LSJ	Euryphamus Pythagoreus		Euryph.
+LSJ	Eusebius Historicus		Eus.Hist.
+LSJ	Eusebius Myndius Philosophus		Eus.Mynd.
+LSJ	Eustathius Episcopus Thessalonicensis		Eust.
+LSJ	Eustathius Epiphaniensis Historicus		Eust.Epiph.
+LSJ	Eustratius Philosophus		Eustr.
+LSJ	Euthycles Comicus		Euthycl.
+LSJ	Eutocius Mathematicus		Eutoc.
+LSJ	Eutychianus Historicus		Eutych.
+LSJ	Evenus Elegiacus		Even.
+LSJ	Ezekiel Poeta Judaeus		Ezek.
+LSJ	Favorinus (Historicus/Philosophus)		Favorin.
+LSJ	Festus Grammaticus Latinus		Fest.
+LSJ	Firmicus Maternus Astrologus		Firm.
+LSJ	Fortunatianus Rhetor		Fortunat.Rh.
+LSJ	Gaudentius Musicus		Gaud.Harm.
+LSJ	Gellius, Aulus Grammaticus Latinus		Gell.
+LSJ	Geminus Astronomicus		Gem.
+LSJ	Glossaria		Gloss.
+LSJ	Gorgias Rhetor et Sophista		Gorg.
+LSJ	Geoponica		Gp.
+LSJ	Gregorius Corinthius Grammaticus		Greg.Cor.
+LSJ	Gregorius Cyprius Paroemiographus		Greg.Cypr.
+LSJ	Hadrianus Rhetor		Hadr.Rh.
+LSJ	Harmodius Historicus		Harmod.
+LSJ	Harpocratio Grammaticus		Harp.
+LSJ	Harpocratio Medicus et Astrologus		Harp.Astr.
+LSJ	Herodianus (Grammaticus/Historicus/Rhetor)		Hdn.
+LSJ	Hecataeus Milesius Historicus		Hecat.
+LSJ	Hecataeus Abderita Historicus		Hecat.Abd.
+LSJ	Hegemon Comicus et Parodus		Hegem.
+LSJ	Hegesander Historicus		Hegesand.
+LSJ	Hegesianax Epicus		Hegesian.
+LSJ	Hegesippus Comicus		Hegesipp.Com.
+LSJ	Heliodorus (Medicus/Philosophus)		Heliod.
+LSJ	Heliodorus Periegeta		Heliod.Hist.
+LSJ	Hellenica Oxyrhynchia		Hell.Oxy.
+LSJ	Helladius		Hellad.
+LSJ	Hellanicus Historicus		Hellanic.
+LSJ	Hemerologium Florentinum		Hemerolog.Flor.
+LSJ	Heniochus Comicus		Henioch.
+LSJ	Hephaestio Grammaticus		Heph.
+LSJ	Hephaestio Astrologus		Heph.Astr.
+LSJ	Heraclas Medicus		
+LSJ	Heraclides (Historicus/Tarentinus Medicus)		Heraclid.
+LSJ	Heraclides Comicus		Heraclid.Com.
+LSJ	Heraclides Cumaeus Historicus		Heraclid.Cum.
+LSJ	Heraclides Lembus Historicus		Heraclid.Lemb.
+LSJ	Heraclides Ponticus Historicus		Heraclid.Pont.
+LSJ	Heraclitus (Paradoxographus/Philosophus)		Heraclit.
+LSJ	Herillus Carthaginiensis Stoicus		Herill.Stoic.
+LSJ	Hermias Alexandrinus Philosophus		Herm.
+LSJ	Hermias Historicus		Herm.Hist.
+LSJ	Hermias Iambographus		Herm.Iamb.
+LSJ	Hermesianax Elegiacus		Hermesian.
+LSJ	Hermippus Comicus		Hermipp.
+LSJ	Hermippus Historicus		Hermipp.Hist.
+LSJ	Hermocles Lyricus		Hermocl.
+LSJ	Hermogenes Rhetor		Hermog.
+LSJ	Herodas Mimographus		Herod.
+LSJ	Herodotus Medicus		Herod.Med.
+LSJ	Herodorus Historicus		Herodor.
+LSJ	Herophilus Medicus		Herophil.
+LSJ	Hicesius Medicus		Hices.
+LSJ	Hierocles (Facetiarum Scriptor/Platonicus Philosophus/Stoicus Philosophus)		Hierocl.
+LSJ	Hierocles Historicus		Hierocl.Hist.
+LSJ	Hieronymus Cardianus Historicus		Hieronym.Hist.
+LSJ	Himerius Sophista		Him.
+LSJ	Hipparchus (Astronomicus/Philosophus Pythagoreus)		Hipparch.
+LSJ	Hipparchus Comicus		Hipparch.Com.
+LSJ	Hippias Erythraeus Historicus		Hippias Erythr.
+LSJ	Hippiatrica		Hippiatr.
+LSJ	Hippodamus Pythagoreus		Hippod.
+LSJ	Hippolytus Scriptor Ecclesiasticus		Hippol.
+LSJ	Hipponax Iambographus		Hippon.
+LSJ	Historiae Augustae Scriptores		Hist.Aug.
+LSJ	Heliodorus Scriptor Eroticus		Hld.
+LSJ	Horapollo		Horap.
+LSJ	Hesychius Lexicographus		Hsch.
+LSJ	Hesychius Milesius Historicus		Hsch.Mil.
+LSJ	Hymnus Curetum		Hymn.Curet.
+LSJ	Hymnus ad Idaeos Dactylos		Hymn.Id.Dact.
+LSJ	Hymnus ad Isim		Hymn.Is.
+LSJ	Hymni Magici		Hymn.Mag.
+LSJ	Hypsicles Astronomus		Hypsicl.
+LSJ	Iamblichus Philosophus		Iamb.
+LSJ	Iamblichus Scriptor Eroticus		Iamb.Bab.
+LSJ	Ibycus Lyricus		Ibyc.
+LSJ	Ilias Parva		Il.Parv.
+LSJ	Iliu Persis		Il.Pers.
+LSJ	Isidorus Hispalensis Grammaticus		Isid.
+LSJ	Isidorus Characenus Geographus		Isid.Char.
+LSJ	Isidorus Tragicus		Isid.Trag.
+LSJ	Isigonus Paradoxographus		Isig.
+LSJ	Isyllus Lyricus		Isyll.
+LSJ	Joannes Alexandrinus Grammaticus		Jo.Alex. vel Jo.Gramm.
+LSJ	Joannes Diaconus Grammaticus		Jo.Diac.
+LSJ	Joannes Gazaeus		Jo.Gaz.
+LSJ	Julianus Laodicensis Astrologus		Jul.Laod.
+LSJ	Juncus Philosophus		Junc.
+LSJ	Justinianus Imperator		Just.
+LSJ	Juvenalis, D. Junius Poeta Latinus		Juv.
+LSJ	Lamprocles Lyricus		Lamprocl.
+LSJ	Leonidas Medicus		Leonid.
+LSJ	Leontius Mathematicus		Leont. in Arat.
+LSJ	Lesbonax Grammaticus		Lesb.Gramm.
+LSJ	Lesbonax Rhetor		Lesb.Rh.
+LSJ	Leucippus Philosophus		Leucipp.
+LSJ	Lexicon de Spiritu		Lex. de Spir.
+LSJ	Lexicon Messanense		Lex.Mess.
+LSJ	Lexicon Rhetoricum		Lex.Rhet.
+LSJ	Lexicon Rhetoricum Cantabrigiense		Lex.Rhet.Cant.
+LSJ	Lexicon Sabbaiticum		Lex.Sabb.
+LSJ	Lexicon Vindobonense		Lex.Vind.
+LSJ	Libanius Sophista		Lib.
+LSJ	Licymnius Lyricus		Licymn.
+LSJ	Limenius Lyricus		Limen.
+LSJ	Longinus Rhetor		Longin.
+LSJ	Lycophronides Lyricus		Lycophronid.
+LSJ	Lydus, Joannes Laurentius Historicus		Lyd.
+LSJ	Lynceus Comicus		Lync.
+LSJ	Lyrica Adespota		Lyr.Adesp.
+LSJ	Lyrica Alexandrina Adespota		Lyr.Alex.Adesp.
+LSJ	Lysimachus Historicus		Lysim.
+LSJ	Lysimachides Historicus		Lysimachid.
+LSJ	Lysippus Comicus		Lysipp.
+LSJ	Macarius Paroemiographus		Macar.
+LSJ	Macedonius Lyricus		Maced.
+LSJ	Macrobius Grammaticus		Macr.
+LSJ	Magnes Comicus		Magn.
+LSJ	Magnus Historicus		Magnus Hist.
+LSJ	Maiistas Epicus		Maiist.
+LSJ	Malchus Historicus		Malch.
+LSJ	Mamercus Elegiacus		Mamerc.
+LSJ	Manetho Astrologus		Man.
+LSJ	Manetho Historicus		Man.Hist.
+LSJ	Mantissa Proverbiorum		Mantiss.Prov.
+LSJ	Marius Victorinus Grammaticus Latinus		Mar.Vict.
+LSJ	Marcellus Sidetes Poeta Medicus		Marc.Sid.
+LSJ	Marcellinus (Biographus/Medicus)		Marcellin.
+LSJ	Marcianus Geographus		Marcian.
+LSJ	Maria Alchemista		Maria Alch.
+LSJ	Marinus Biographus		Marin.
+LSJ	Martianus Capella Grammaticus Latinus		Mart.Cap.
+LSJ	Maximus Astrologus		Max.
+LSJ	Maximus Tyrius Sophista		Max.Tyr.
+LSJ	Megasthenes Historicus		Megasth.
+LSJ	Melampus Scriptor de divinatione		Melamp.
+LSJ	Melanippides Lyricus		Melanipp.
+LSJ	Melanthius Historicus		Melanth.Hist.
+LSJ	Melanthius Tragicus		Melanth.Trag.
+LSJ	Melissus Philosophus		Meliss.
+LSJ	Memnon Historicus		Memn.
+LSJ	Menander Comicus		Men.
+LSJ	Menander Ephesius Historicus		Men.Eph.
+LSJ	Menander Protector Historicus		Men.Prot.
+LSJ	Menander Rhetor		Men.Rh.
+LSJ	Menaechmus Historicus		Menaechm.
+LSJ	Menecles Barcaeus Historicus		Menecl.
+LSJ	Menecrates Comicus		Menecr.
+LSJ	Menecrates Ephesius Poeta Philosophus		Menecr.Eph.
+LSJ	Menecrates Xanthius Historicus		Menecr.Xanth.
+LSJ	Menemachus Medicus		Menemach.
+LSJ	Menesthenes Historicus		Menesth.
+LSJ	Menippus Epistolographus		Menipp.
+LSJ	Menodotus Samius Historicus		Menodot.
+LSJ	Mesomedes Lyricus		Mesom.
+LSJ	Metagenes Comicus		Metag.
+LSJ	Metrodorus Philosophus		Metrod.
+LSJ	Metrodorus Chius Philosophus		Metrod.Chius
+LSJ	Metrodorus Scepsius Historicus		Metrod.Sceps.
+LSJ	Michael Ephesius Philosophus		Mich.
+LSJ	Mimnermus Lyricus		Mimn.
+LSJ	Mimnermus Tragicus		Mimn.Trag.
+LSJ	Minucianus Rhetor		Minuc.
+LSJ	Mithradates Epistolographus		Mithr.
+LSJ	Mnesimachus Comicus		Mnesim.
+LSJ	Mnesitheus Atheniensis Medicus		Mnesith.Ath.
+LSJ	Mnesitheus Cyzicenus Medicus		Mnesith.Cyz.
+LSJ	Moeris Grammaticus		Moer.
+LSJ	Moschio Tragicus		MoschioTrag.
+LSJ	Musaeus (Epicus/Philosophus)		Musae.
+LSJ	Musonius Philosophus		Muson.
+LSJ	Myrsilus Historicus		Myrsil.
+LSJ	Myrtilus Comicus		Myrtil.
+LSJ	Naumachius Epicus		Naumach.
+LSJ	Nausicrates Comicus		Nausicr.
+LSJ	Nausiphanes Philosophus		Nausiph.
+LSJ	Neanthes Historicus		Neanth.
+LSJ	Nearchus Historicus		Nearch.
+LSJ	Nechepso Astrologus		Nech.
+LSJ	Neophron Tragicus		Neophr.
+LSJ	Neoptolemus Epicus		Neoptol.
+LSJ	Nicander Epicus		Nic.
+LSJ	Nicolaus Damascenus Historicus		Nic.Dam.
+LSJ	Nicaenetus Epicus		Nicaenet.
+LSJ	Nicochares Comicus		Nicoch.
+LSJ	Nicocles Historicus		Nicocl.
+LSJ	Nicolaus Rhetor		Nicol.
+LSJ	Nicolaus Comicus		Nicol.Com.
+LSJ	Nicomachus Gerasenus Mathematicus		Nicom.
+LSJ	Nicomachus Comicus		Nicom.Com.
+LSJ	Nicomachus Tragicus		Nicom.Trag.
+LSJ	Nicostratus Philosophus		Nicostr.
+LSJ	Nicostratus Comicus		Nicostr.Com.
+LSJ	Nossis Epigrammatica		Noss.
+LSJ	Numenius (Apamensis Platonicus/Heracleota Poeta Didacticus)		Numen.
+LSJ	Nymphodorus Historicus		Nymphod.
+LSJ	Ocellus Lucanus Philosophus		Ocell.
+LSJ	Oenomaus Philosophus		Oenom.
+LSJ	Olympiodorus Philosophus		Olymp.
+LSJ	Olympiodorus Alchemista		Olymp.Alch.
+LSJ	Olympiodorus Historicus		Olymp.Hist.
+LSJ	Onatas		Onat.
+LSJ	Ophelio Comicus		Ophel.
+LSJ	Oracula Chaldaica		Orac.Chald.
+LSJ	Oribasius Medicus		Orib.
+LSJ	Orphica		Orph.
+LSJ	Paean Delphicus		Pae.Delph.
+LSJ	Paean Erythraeus		Pae.Erythr.
+LSJ	Palaephatus Paradoxographus		Palaeph.
+LSJ	Palchus Astrologus		Palch.
+LSJ	Palladius Medicus		Pall.
+LSJ	Pamphilus Medicus		Pamphil.
+LSJ	Pancrates Epicus		Pancrat.
+LSJ	Panyasis Epicus		Panyas.
+LSJ	Pappus Mathematicus		Papp.
+LSJ	Parmenides Poeta Philosophus		Parm.
+LSJ	Parrhasius Elegiacus		Parrhas.
+LSJ	Patrocles Thurius Tragicus		Patrocl.
+LSJ	Paulus Aegineta Medicus		Paul.Aeg.
+LSJ	Paulus Alexandrinus Astrologus		Paul.Al.
+LSJ	Pausanias Damascenus Historicus		Paus.Dam.
+LSJ	Pausanias Grammaticus		Paus.Gr.
+LSJ	Pediasimus		Pediasim.
+LSJ	Pelagius Alchemista		Pelag.Alch.
+LSJ	Pempelus Philosophus		Pempel.
+LSJ	Perictione Philosophus		Perict.
+LSJ	Periplus Maris Rubri		Peripl.M.Rubr.
+LSJ	Persius Poeta Latinus		
+LSJ	Persaeus Citieus Stoicus		Pers.Stoic.
+LSJ	Petosiris Astrologus		Petos.
+LSJ	Petrus Patricius Historicus		Petr.Patr.
+LSJ	Petronius		Petron.
+LSJ	Philo (Mechanicus/Judaeus)		Ph.
+LSJ	Philo Byblius Historicus		Ph.Bybl.
+LSJ	Philo Byzantius Paradoxographus		Ph.Byz.
+LSJ	Philo Epicus		Ph.Epic.
+LSJ	Philo Tarsensis Medicus		Ph.Tars.
+LSJ	Phaestus Epicus		Phaest.
+LSJ	Phalaris Epistolographus		Phalar.
+LSJ	Phanias Historicus		Phan.Hist.
+LSJ	Phanocles Elegiacus		Phanocl.
+LSJ	Phanodemus Historicus		Phanod.
+LSJ	Pherecrates Comicus		Pherecr.
+LSJ	Pherecydes Lerius Historicus		Pherecyd.
+LSJ	Pherecydes Syrius Philosophus		Pherecyd.Syr.
+LSJ	Philagrius Medicus		Philagr.
+LSJ	Philemo Comicus		Philem.
+LSJ	Philemo Junior Comicus		Philem.Jun.
+LSJ	Philetaerus Comicus		Philetaer.
+LSJ	Philippus Comicus		Philipp.Com.
+LSJ	Philippides Comicus		Philippid.
+LSJ	Philiscus Comicus		Philisc.Com.
+LSJ	Philiscus Tragicus		Philisc.Trag.
+LSJ	Philistus Historicus		Philist.
+LSJ	Philochorus Historicus		Philoch.
+LSJ	Philocles Tragicus		Philocl.
+LSJ	Philodamus Scarpheus Lyricus		Philod.Scarph.
+LSJ	Philolaus Philosophus		Philol.
+LSJ	Philomnestus Historicus		Philomnest.
+LSJ	Philonides Comicus		Philonid.
+LSJ	Philostephanus Comicus		Philosteph.Com.
+LSJ	Philostephanus Historicus		Philosteph.Hist.
+LSJ	Philoxenus Lyricus		Philox.
+LSJ	Philoxenus Grammaticus		Philox.Gramm.
+LSJ	Philumenus Medicus		Philum.
+LSJ	Philyllius Comicus		Philyll.
+LSJ	Phintys Pythagoreus		Phint.
+LSJ	Philodemus Philosophus		Phld.
+LSJ	Phlegon Trallianus Paradoxographus		Phleg.
+LSJ	Philoponus, Joannes Philosophus		Phlp.
+LSJ	Phocylides Lyricus		Phoc.
+LSJ	Phoebammon Rhetor		Phoeb.
+LSJ	Phoenix Iambographus		Phoen.
+LSJ	Phoenicides Comicus		Phoenicid.
+LSJ	Phrynichus Atticista		Phryn.
+LSJ	Phrynichus Comicus		Phryn.Com.
+LSJ	Phrynichus Tragicus		Phryn.Trag.
+LSJ	Phylarchus Historicus		Phylarch.
+LSJ	Phylotimus Medicus		Phylotim.
+LSJ	Pisander Epicus		Pisand.
+LSJ	Pittacus Lyricus		Pittac.
+LSJ	Plato Comicus		Pl.Com.
+LSJ	Placita Philosophorum		Placit.
+LSJ	Platonius Grammaticus		Platon.
+LSJ	Plautus Comicus Latinus		Plaut.
+LSJ	Polybius Sardianus Rhetor		Plb.Rh.
+LSJ	Plinius Rerum Naturalium Scriptor		Plin.
+LSJ	Poeta de herbis		Poet. de herb.
+LSJ	Polemo Sophista		Polem.
+LSJ	Polemo Historicus		Polem.Hist.
+LSJ	Polemo Physiognomonicus		Polem.Phgn.
+LSJ	Poliochus Comicus		Polioch.
+LSJ	Pollux Grammaticus		Poll.
+LSJ	Polyaenus Historicus		Polyaen.
+LSJ	Polycharmus Historicus		Polycharm.
+LSJ	Polyclitus Philosophus		Polyclit.
+LSJ	Polycrates Historicus		Polycr.
+LSJ	Polystratus Epicureus		Polystr.
+LSJ	Polyzelus Comicus		Polyzel.
+LSJ	Pompeius Macer Tragicus		Pomp.Mac.
+LSJ	Porphyrius Tyrius Philosophus		Porph.
+LSJ	Posidippus Comicus		Posidipp.
+LSJ	Posidonius (Historicus/Medicus)		Posidon.
+LSJ	Pratinas Lyricus et Tragicus		Pratin.
+LSJ	Praxagoras Historicus		Praxag.
+LSJ	Praxilla Lyrica		Praxill.
+LSJ	Priscus Historicus		Prisc.
+LSJ	Priscianus Lydus Philosophus		Prisc.Lyd.
+LSJ	Priscianus Grammaticus		Priscian.
+LSJ	Proclus Philosophus		Procl.
+LSJ	Procopius Caesariensis Historicus		Procop.
+LSJ	Procopius Gazaeus Rhetor		Procop.Gaz.
+LSJ	Prodicus Philosophus		Prodic.
+LSJ	Promathidas Historicus		Promathid.
+LSJ	Protagoras Philosophus		Protag.
+LSJ	Protagoridas Historicus		Protagorid.
+LSJ	Proxenus Historicus		Proxen.
+LSJ	Pseudo-Callisthenes Historicus		Ps.-Callisth.
+LSJ	Democritus Alchemista		Ps.-Democr.
+LSJ	Pseudo-Phocylidea		Ps.-Phoc.
+LSJ	Ptolemaeus Ascalonita		Ptol.Ascal.
+LSJ	Ptolemaeus Chennos		Ptol.Chenn.
+LSJ	Ptolemaeus Euergetes II Historicus		Ptol.Euerg.
+LSJ	Ptolemaeus Megalopolitanus Historicus		Ptol.Megalop.
+LSJ	Pythaenetus Historicus		Pythaen.
+LSJ	Pythagoras Philosophus		Pythag.
+LSJ	Pythagorae et Pythagoreorum Epistulae		Pythag. Ep.
+LSJ	Pythocles Historicus		Pythocl.
+LSJ	Quintilianus Rhetor Latinus		Quint.
+LSJ	Rhetorius Astrologus		Rhetor.
+LSJ	Rhianus Epicus		Rhian.
+LSJ	Rhinthon Comicus		Rhinth.
+LSJ	Rufus Medicus		Ruf.
+LSJ	Rufus Rhetor		Ruf.Rh.
+LSJ	Rutilius Lupus Rhetor		Rutil.
+LSJ	Sextus Empiricus Philosophus		S.E.
+LSJ	Sacerdos, Marius Plotius Grammaticus Latinus		Sacerd.
+LSJ	Sallustius Philosophus		Sallust.
+LSJ	Sannyrio Comicus		Sannyr.
+LSJ	Sappho Lyrica		Sapph.
+LSJ	Satyrus Historicus		Satyr.
+LSJ	Scolia		Scol.
+LSJ	Scylax Geographus		Scyl.
+LSJ	Scymnus Geographus		Scymn.
+LSJ	Scythinus Teius Poeta Philosophus		Scythin.
+LSJ	Secundus Gnomologus		Secund.
+LSJ	Seleucus Grammaticus et Historicus		Seleuc.
+LSJ	Seleucus Lyricus		Seleuc.Lyr.
+LSJ	Semonides Iambographus		Semon.
+LSJ	Serenus (Geometra/Gnomologus)		Seren.
+LSJ	Servius Grammaticus Latinus		Serv.
+LSJ	Severus (Medicus/Philosophus)		Sever.
+LSJ	Sextus Pythagoreus		Sext.
+LSJ	Silenus Historicus		Silen.
+LSJ	Simonides Lyricus		Simon.
+LSJ	Simplicius Philosophus		Simp.
+LSJ	Simylus Comicus		Simyl.
+LSJ	Symmachus Interpres Veteris Testamenti		Sm.
+LSJ	Socratis et Socraticorum Epistulae		Socr.
+LSJ	Socrates Argivus Historicus		Socr.Arg.
+LSJ	Socrates Cous Historicus		Socr.Cous
+LSJ	Socrates Rhodius Historicus		Socr.Rhod.
+LSJ	Solon Lyricus		Sol.
+LSJ	Sopater (Comicus/Gnomologus)		Sopat.
+LSJ	Sopater Rhetor		Sopat.Rh.
+LSJ	Sophilus Comicus		Sophil.
+LSJ	Sophonias Philosophus		Sophon
+LSJ	Sophron Comicus		Sophr.
+LSJ	Soranus Medicus		Sor.
+LSJ	Sosibius Historicus		Sosib.
+LSJ	Sosicrates Comicus		Sosicr.
+LSJ	Sosicrates Historicus		Sosicr.Hist.
+LSJ	Sosicrates Rhodius Historicus		Sosicr.Rhod.
+LSJ	Sosipater Comicus		Sosip.
+LSJ	Sosiphanes Tragicus		Sosiph.
+LSJ	Sositheus Tragicus		Sosith.
+LSJ	Sostratus Historicus		Sostrat.
+LSJ	Sosylus Historicus		Sosyl.
+LSJ	Sotades Lyricus		Sotad.
+LSJ	Sotades Comicus		Sotad.Com.
+LSJ	Speusippus Philosophus		Speus.
+LSJ	Sphaerus Historicus		Sphaer.Hist.
+LSJ	Sphaerus Stoicus		Sphaer.Stoic.
+LSJ	Stephanus Byzantius		St.Byz.
+LSJ	Staphylus Historicus		Staphyl.
+LSJ	Stephanus (Medicus/Philosophus)		Steph.
+LSJ	Stephanus Comicus		Steph.Com.
+LSJ	Stesichorus Lyricus		Stesich.
+LSJ	Stesimbrotus Historicus		Stesimbr.
+LSJ	Sthenidas Philosophus		Sthenid.
+LSJ	Stobaeus, Joannes		Stob.
+LSJ	Stoicorum Veterum Fragmenta		Stoic.
+LSJ	Strato Comicus		Strato Com.
+LSJ	Strattis Comicus		Stratt.
+LSJ	Suidas Lexicographus		Suid.
+LSJ	Sulpicius Maximus Epicus		Sulp.Max.
+LSJ	Susario Comicus		Sus.
+LSJ	Synesius Alchemista		Syn.Alch.
+LSJ	Syrianus Philosophus et Rhetor		Syrian.
+LSJ	Teleclides Comicus		Telecl.
+LSJ	Telesilla Lyrica		Telesill.
+LSJ	Telestes Lyricus		Telest.
+LSJ	Terentianus Maurus Grammaticus Latinus		Ter.Maur.
+LSJ	Terentius Scaurus Grammaticus Latinus		Ter.Scaur.
+LSJ	Terpander Lyricus		Terp.
+LSJ	Thales Philosophus		Thal.
+LSJ	Theodotion Interpres Veteris Testamenti		Thd.
+LSJ	Theages Philosophus		Theag.
+LSJ	Theagenes Historicus		Theagen.
+LSJ	Themistius Sophista		Them.
+LSJ	Themiso Historicus		Themiso Hist.
+LSJ	Themistocles Epistolographus		Themist.
+LSJ	Theon Smyrnaeus Philosophus		Theo Sm.
+LSJ	Theocles Lyricus		Theocl.
+LSJ	Theodectes Tragicus		Theodect.
+LSJ	Theodosius Alexandrinus Grammaticus		Theodos.
+LSJ	Theognetus Comicus		Theognet.
+LSJ	Theognostus Grammaticus		Theognost.
+LSJ	Theologumena Arithmeticae		Theol.Ar.
+LSJ	Theolytus Epicus		Theolyt.
+LSJ	Theon Gymnasiarcha Medicus		Theon Gymn.
+LSJ	Theophilus Comicus		Theophil.
+LSJ	Theopompus Colophonius Epicus		Theopomp.Coloph.
+LSJ	Theopompus Comicus		Theopomp.Com.
+LSJ	Theopompus Historicus		Theopomp.Hist.
+LSJ	Theognis Elegiacus		Thgn.
+LSJ	Theognis Rhodius Historicus		Thgn.Hist.
+LSJ	Theognis Tragicus		Thgn.Trag.
+LSJ	Thomas Magister Grammaticus		Thom.Mag.
+LSJ	Thrasymachus		Thrasym.
+LSJ	Thugenides Comicus		Thugen.
+LSJ	Timaeus Locrus Philosophus		Ti.Locr.
+LSJ	Tiberius Rhetor		Tib.
+LSJ	Timotheus Lyricus		Tim.
+LSJ	Timotheus Comicus		Tim.Com.
+LSJ	Timotheus Gazaeus Philosophus		Tim.Gaz.
+LSJ	Timaeus Historicus		Timae.
+LSJ	Timagenes Historicus		Timag.
+LSJ	Timocles Comicus		Timocl.
+LSJ	Timocreon Lyricus		Timocr.
+LSJ	Timostratus Comicus		Timostr.
+LSJ	Titanomachia		Titanomach.
+LSJ	Tragica Adespota		Trag.Adesp.
+LSJ	Trophilus		Trophil.
+LSJ	Tyrtaeus Elegiacus		Tyrt.
+LSJ	Tzetzes, Joannes Grammaticus		Tz.
+LSJ	Ulpianus Grammaticus		Ulp.
+LSJ	Uranius Historicus		Uran.
+LSJ	Velius Longus Grammaticus Latinus		Vel.Long.
+LSJ	Vettius Valens Astrologus		Vett.Val.
+LSJ	Vitae Homeri		Vit.Hom.
+LSJ	Vita Philonidis Epicurei		Vit.Philonid.
+LSJ	Xanthus Historicus		Xanth.
+LSJ	Xenagoras Historicus		Xenag.
+LSJ	Xenarchus Comicus		Xenarch.
+LSJ	Xenocles Tragicus		Xenocl.
+LSJ	Xenophanes Poeta Philosophus		Xenoph.
+LSJ	Zaleucus		Zaleuc.
+LSJ	Zenobius Paroemiographus		Zen.
+LSJ	Zeno Eleaticus Philosophus		Zeno Eleat.
+LSJ	Zeno Tarsensis Stoicus		Zeno Tars.Stoic.
+LSJ	Zeno Citieus Stoicus		ZenoStoic.
+LSJ	Zenodotus Grammaticus		Zenod.
+LSJ	Zonaeus Rhetor		Zonae.
+LSJ	Zonaras Lexicographus		Zonar.
+LSJ	Zopyrus Medicus		Zopyr.
+LSJ	Zopyrus Historicus		Zopyr.Hist.
+LSJ	Zosimus Historicus		Zos.
+LSJ	Zosimus Alchemista		Zos.Alch.
+LSJ	Hymni Homerici		h.Hom.

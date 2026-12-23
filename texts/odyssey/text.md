@@ -17,8 +17,12 @@ generated:
   by: human
   at: '2026-09-21T09:13:36.506870+00:00'
 work: Odyssey
+author: Homer
 passage: I.1-21, IX.19-180
 language: grc
+periods_spanned:
+  from: homeric
+  to: homeric
 verified: []
 status: draft
 ---

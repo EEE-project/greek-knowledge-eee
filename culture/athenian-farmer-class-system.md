@@ -1,7 +1,7 @@
 ---
 type: Cultural Context
 title: athenian-farmer-class-system
-description: 'Cultural context: athenian-farmer-class-system'
+description: 'Life on an Athenian farm and the four property classes that divided the citizens, from the wealthiest landholders to the landless workers.'
 tags:
 - history
 - athens

@@ -54,14 +54,14 @@ def _unparseable(path: Path) -> Issue:
     return Issue(path, "cannot parse as OKF markdown, or missing a required common field")
 
 
-def check_file(path: Path) -> list[Issue]:
+def check_file(path: Path, *, mappings: str = "auto") -> list[Issue]:
     """Check one concept file for internal consistency and for a sound,
-    current verification record. Returns a list of Issues (empty if the
-    file is well-formed)."""
+    current verification record. `mappings` picks the generated data, see
+    okf.render. Returns a list of Issues (empty if the file is well-formed)."""
     concept = okf.read(path)
     if concept is None:
         return [_unparseable(path)]
-    return _structure_issues(path, concept) + _verification_issues(path, concept)
+    return _structure_issues(path, concept, mappings) + _verification_issues(path, concept)
 
 
 def check_structure(path: Path) -> list[Issue]:
@@ -110,7 +110,7 @@ def _verification_issues(path: Path, concept: okf.ConceptFile) -> list[Issue]:
     return issues
 
 
-def _structure_issues(path: Path, concept: okf.ConceptFile) -> list[Issue]:
+def _structure_issues(path: Path, concept: okf.ConceptFile, mappings: str = "auto") -> list[Issue]:
     issues: list[Issue] = []
     referenced_ids = okf.referenced_footnote_ids(concept.body)
     source_ids = {s.id for s in concept.sources}
@@ -122,7 +122,7 @@ def _structure_issues(path: Path, concept: okf.ConceptFile) -> list[Issue]:
             issues.append(Issue(path, f"sources: entry {unused!r} is never cited as [^{unused}] in the body"))
 
     try:
-        rendered = okf.render(concept, path=path)
+        rendered = okf.render(concept, path=path, mappings=mappings)
     except ValueError as exc:
         issues.append(Issue(path, f"invalid frontmatter: {exc}"))
         return issues
@@ -181,18 +181,19 @@ def check_corpus(repo_root: Path) -> list[Issue]:
     return issues
 
 
-def fix_file(path: Path) -> bool:
+def fix_file(path: Path, *, mappings: str = "auto") -> bool:
     """Mechanically re-render `path` to its canonical OKF form (matching
     the footnote-definitions block to sources: and what's cited,
     normalizing frontmatter shape). Never touches body prose or the
     sources/citations themselves -- an unresolvable [^id], an uncited
     sources: entry, or a frontmatter schema violation all need a human
     decision, not a mechanical rewrite; check_file() still reports those
-    after fixing. Returns True if the file changed."""
+    after fixing. `mappings` chooses the generated data, see okf.render.
+    Returns True if the file changed."""
     concept = okf.read(path)
     if concept is None:
         return False
-    return okf.write(concept, path)
+    return okf.write(concept, path, mappings=mappings)
 
 
 def record_verification(path: Path, *, by: str, against: list[str], on: date | None = None) -> list[Issue]:

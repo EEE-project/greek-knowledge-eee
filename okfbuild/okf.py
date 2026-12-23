@@ -5,6 +5,7 @@ orchestrator use to assemble a concept's frontmatter/body into OKF-format
 markdown and write it to disk correctly.
 """
 
+import functools
 import hashlib
 import os
 import re
@@ -14,7 +15,13 @@ from pathlib import Path
 
 import yaml
 
+from okfbuild import ancient_authors, works
+
 CONCEPT_TYPES = {"Lexical Entry", "Grammatical Rule", "Cultural Context", "Literary Translation", "Literary Text"}
+
+SCHEME = Path(__file__).resolve().parent.parent / "data" / "okf-scheme.yaml"
+# The metadata sources the scheme names: each one's lookup finds a row by a name a note gives.
+_SOURCES = {"ancient-authors": ancient_authors.row, "works": works.row}
 
 _COMMON_FIELDS = ("title", "description", "tags", "level", "sources", "generated", "status")
 
@@ -123,11 +130,11 @@ def validate_frontmatter(frontmatter: dict) -> None:
         if "related_words" not in frontmatter or "related_lessons" not in frontmatter:
             raise ValueError("Cultural Context requires 'related_words' and 'related_lessons'")
     elif concept_type == "Literary Translation":
-        missing = [k for k in ("work", "passage", "language", "translators") if k not in frontmatter]
+        missing = [k for k in ("author", "work", "passage", "language", "translators") if k not in frontmatter]
         if missing:
             raise ValueError(f"Literary Translation requires {missing}")
     elif concept_type == "Literary Text":
-        missing = [k for k in ("work", "passage", "language") if k not in frontmatter]
+        missing = [k for k in ("author", "work", "passage", "language") if k not in frontmatter]
         if missing:
             raise ValueError(f"Literary Text requires {missing}")
 
@@ -173,13 +180,70 @@ def _footnote_resource_text(source: Source, path: Path | None) -> str:
     return source.resource
 
 
-def render(concept: ConceptFile, *, path: Path | None = None) -> str:
+@functools.cache
+def scheme() -> dict[str, dict]:
+    """The mappings of data/okf-scheme.yaml, by the field each one fills, checked for known sources and concept types."""
+    mappings = yaml.safe_load(SCHEME.read_text(encoding="utf-8"))["mappings"]
+    for field_name, mapping in mappings.items():
+        if mapping["from"] not in _SOURCES:
+            raise ValueError(f"mapping {field_name!r} names an unknown source {mapping['from']!r}")
+        unknown = set(mapping["types"]) - CONCEPT_TYPES
+        if unknown:
+            raise ValueError(f"mapping {field_name!r} names unknown concept types {sorted(unknown)}")
+    return mappings
+
+
+def mapping_fields(selection: str) -> list[str]:
+    """The generated fields a selection names: `auto` is all of them, `off` none, a comma-separated list its own names."""
+    if selection == "auto":
+        return list(scheme())
+    if selection == "off":
+        return []
+    names = [name.strip() for name in selection.split(",") if name.strip()]
+    unknown = [name for name in names if name not in scheme()]
+    if not names or unknown:
+        raise ValueError(
+            f"unknown mapping {', '.join(unknown) or repr(selection)}: choose auto, off, or names from {', '.join(scheme())}"
+        )
+    return names
+
+
+def _columns(row: dict, fields: list[str]) -> dict:
+    return {column: row[column] for column in fields if row.get(column)}
+
+
+def _apply_mappings(frontmatter: dict, concept_type: str, fields: list[str]) -> None:
+    """Replace each selected field with its source row where the scheme lists the type; otherwise drop it. A list names several rows."""
+    for field_name in fields:
+        mapping = scheme()[field_name]
+        frontmatter.pop(field_name, None)
+        if concept_type not in mapping["types"]:
+            continue
+        lookup = _SOURCES[mapping["from"]]
+        name = frontmatter.get(mapping["key"])
+        if isinstance(name, list):
+            rows = [lookup(item) for item in name if isinstance(item, str)]
+            blocks = [_columns(row, mapping["fields"]) for row in rows if row is not None]
+            if blocks:
+                frontmatter[field_name] = blocks
+            continue
+        row = lookup(name) if isinstance(name, str) else None
+        if row is not None:
+            frontmatter[field_name] = _columns(row, mapping["fields"])
+
+
+def render(concept: ConceptFile, *, path: Path | None = None, mappings: str = "auto") -> str:
     """Serialize a ConceptFile into OKF-format markdown (YAML frontmatter + body).
 
     `path` is the file this rendering will be written to (or is being
     checked against) -- when given, a footnote citing another file in the
     same repo renders its resource as a clickable relative link instead of
-    plain text; omit it (the default) to render exactly as before."""
+    plain text; omit it (the default) to render exactly as before.
+
+    `mappings` picks the generated frontmatter data that data/okf-scheme.yaml
+    names: `auto` (the default) applies all of it, `off` applies none (fields
+    already in the file stay as they are), and a comma-separated list of
+    mapping names applies only those (the others stay as they are)."""
     frontmatter = {
         "type": concept.type,
         "title": concept.title,
@@ -195,6 +259,7 @@ def render(concept: ConceptFile, *, path: Path | None = None) -> str:
         },
     }
     frontmatter.update(concept.extra_frontmatter)
+    _apply_mappings(frontmatter, concept.type, mapping_fields(mappings))
     frontmatter.setdefault("status", "draft")
     frontmatter.setdefault("verified", concept.verified)
 
@@ -244,7 +309,7 @@ def _read_existing(path: Path) -> tuple[dict, str] | None:
         return None
 
 
-def _read_existing_frontmatter(path: Path) -> dict | None:
+def read_frontmatter(path: Path) -> dict | None:
     """Read `path` and parse the YAML between its first two `---` lines into a dict."""
     existing = _read_existing(path)
     return existing[0] if existing is not None else None
@@ -254,7 +319,7 @@ def resolve_slug(out_dir: Path, slug: str, lemma: str, disambiguator: str | None
     """Resolve the on-disk slug to actually use for `lemma`'s concept file in `out_dir`."""
 
     def _held_by_other_lemma(candidate_slug: str) -> bool:
-        existing = _read_existing_frontmatter(out_dir / f"{candidate_slug}.md")
+        existing = read_frontmatter(out_dir / f"{candidate_slug}.md")
         return existing is not None and existing.get("lemma") != lemma
 
     if not _held_by_other_lemma(slug):
@@ -281,8 +346,8 @@ def _strip_generated_at(frontmatter: dict) -> dict:
     return stripped
 
 
-def write(concept: ConceptFile, path: Path) -> bool:
-    """Write `concept` to `path`.
+def write(concept: ConceptFile, path: Path, *, mappings: str = "auto") -> bool:
+    """Write `concept` to `path`, with the generated data `mappings` picks (see render).
 
     Verification-preserving: if `path` already exists, its current
     `verified:` frontmatter list is merged into `concept` before rendering,
@@ -302,7 +367,7 @@ def write(concept: ConceptFile, path: Path) -> bool:
         extra_frontmatter["verified"] = existing_frontmatter.get("verified", [])
         concept = replace(concept, extra_frontmatter=extra_frontmatter)
 
-    rendered = render(concept, path=path)
+    rendered = render(concept, path=path, mappings=mappings)
 
     if existing is not None:
         _, rendered_yaml, rendered_body = rendered.split("---\n", 2)
