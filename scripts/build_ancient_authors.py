@@ -7,15 +7,14 @@ from pathlib import Path
 
 import defusedxml.ElementTree as ET
 
-from okfbuild.sources.lsj_periods import _LSJXMLParser  # the LSJ dump's own parser: parameter entities allowed, general ones refused
+from okfbuild.ancient_authors import TABLE
+from okfbuild.sources.lsj_periods import _BRACKETED_ABBREVIATION_RE, _LSJXMLParser  # the LSJ dump's own parser: parameter entities allowed, general ones refused
+from okfbuild.works import CATALOG
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 TLG_MAP = DATA / "lsj-tlg-map-cache.json"
 FRONT_MATTER = DATA / "lsj" / "grc.lsj.perseus-eng1.xml"
-CATALOG = DATA / "diorisis" / "catalog.tsv"
-OUTPUT = DATA / "ancient-authors.tsv"
 
-_BRACKET = re.compile(r"\[([^\[\]]+)\]")
 _WORK = re.compile(r"^\s*([A-Z][A-Za-z.]*\.)\s*=\s", re.MULTILINE)
 _LEGEND = re.compile(r'<item TEIform="item">\s*([^<=]{1,20}?)\s*=\s*([^<]{1,60}?)\s*</item>')
 _DESIGNATION = re.compile(r"(?:[^\W\d_]+(?: [^\W\d_]+){0,2})?")  # "Medicus", "Poeta Ethicus", or none; "(Names of ...)" is no designation
@@ -42,7 +41,7 @@ def front_matter_items() -> tuple[list[tuple[str, str, list[str]]], list[tuple[s
         for item in div.iter("item"):
             text = "".join(item.itertext())
             bold = item.find(".//hi[@rend='bold']")
-            bracket = _BRACKET.search(text)
+            bracket = _BRACKETED_ABBREVIATION_RE.search(text)
             if bold is None or bracket is None:
                 continue
             raw = "".join(bold.itertext()).strip()
@@ -126,9 +125,7 @@ def unsupported_brackets(owner: dict[str, str], items: list[tuple[str, str, list
         names.setdefault(bracket, []).append(name)
     unsupported = set()
     for bracket, tlg in owner.items():
-        if tlg not in catalog:
-            unsupported.add(bracket)
-        elif bracket in names and not any(_same_writer(name, catalog[tlg]) for name in names[bracket]):
+        if tlg not in catalog or (bracket in names and not any(_same_writer(name, catalog[tlg]) for name in names[bracket])):
             unsupported.add(bracket)
     return unsupported
 
@@ -221,11 +218,11 @@ def main() -> None:
             rows.append((tlg, forms[0], forms[1:], abbreviations))
     rows += lsj_rows(full_names, legend, set(owner), undecided)
 
-    with OUTPUT.open("w", encoding="utf-8", newline="\n") as handle:
+    with TABLE.open("w", encoding="utf-8", newline="\n") as handle:
         handle.write("tlg\tname\taliases\tabbreviations\n")
         for tlg, name, aliases, abbreviations in rows:
             handle.write(f"{tlg}\t{name}\t{'; '.join(aliases)}\t{'; '.join(abbreviations)}\n")
-    print(f"{len(rows)} rows written to {OUTPUT}; {len(undecided)} shared brackets unowned; {len(dropped)} TLG brackets dropped")
+    print(f"{len(rows)} rows written to {TABLE}; {len(undecided)} shared brackets unowned; {len(dropped)} TLG brackets dropped")
 
 
 if __name__ == "__main__":

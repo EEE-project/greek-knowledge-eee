@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 (0.13.1)
+
+- `greek-knowledge query --author` finds a note that cites a passage in an irregular form, such as `Antipho 2.1.5`, under its writer: `--author 'Antiphon, 2.1.5'`. Before, that query missed the note.
+
 ## 2026-12-23 (0.13.0)
 
 - New culture notes on Homer's *Iliad* and *Odyssey*, and on Euclid's *Elements*. Each names its writer in an `author:` field.

@@ -22,7 +22,6 @@ _PLAIN_FORM = re.compile(r"[A-Z][A-Za-z]*(?:\.[A-Za-z]+)*\.")
 # Bare title abbreviations LSJ cites after another writer's citation, with the writers that have each title.
 _TITLES = {
     "Th.": {"Ar.", "Hes."},  # Thesmophoriazusae, Theogony
-    "Ph.": {"S.", "E.", "Arist."},  # Philoctetes, Phoenissae, Physica
     "Lys.": {"Ar."},  # Lysistrata
     "Pl.": {"Ar."},  # Plutus
     "Men.": {"Pl."},  # Meno
@@ -33,7 +32,7 @@ _TITLES = {
     "Cic.": {"Plu."},
     "Phoc.": {"Plu."},
 }
-_BOOK_CITED = {"Ph."}  # Philo is cited by volume and page (`Ph. 1.270`): a bare `Ph. 205` is Philoctetes or Physica
+_BOOK_CITED = {"Ph."}  # Philo is cited by volume and page (`Ph. 1.270`): a bare `Ph. 205` is Philoctetes, Phoenissae or Physica
 
 
 @dataclass(frozen=True)
@@ -81,7 +80,7 @@ def _irregular_citation() -> re.Pattern[str] | None:
     if not forms:
         return None
     alternatives = "|".join(re.escape(form) for form in forms)
-    return re.compile(rf"(?<![\w.])(?:{alternatives})(?=\s+(?:[A-Z][A-Za-z]*(?:\.[A-Za-z]+)*\.?\s+)?\d)")
+    return re.compile(rf"(?<![\w.])(?:{alternatives})(?=(?P<passage>\s+(?:[A-Z][A-Za-z]*(?:\.[A-Za-z]+)*\.?\s+)?\d))")
 
 
 def _body_text(body: str) -> str:
@@ -111,7 +110,7 @@ def cited_passages(body: str) -> frozenset[tuple[str, int, int]]:
         for match in irregular.finditer(text):
             writer = owner_of(match[0])
             if writer is not None:
-                spans.add((writer.name, match.start(), match.end()))
+                spans.add((writer.name, match.start(), match.end("passage")))  # the span reaches the passage's first digit, as `_CITATION`'s does
         text = irregular.sub(_blank, text)
     current = None  # the abbreviation of the last writer the note cites
     for match in _CITATION.finditer(text):
@@ -131,7 +130,6 @@ def cited_passages(body: str) -> frozenset[tuple[str, int, int]]:
     return frozenset(spans)
 
 
-@functools.cache
 def cited_writers(body: str) -> frozenset[str]:
     """The names of the writers the note body cites by passage, such as `Euc. 1.5` or `Hom. Il. 2`."""
     return frozenset(name for name, _start, _end in cited_passages(body))

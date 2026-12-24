@@ -1,6 +1,9 @@
 """The LSJ citation table: which writer an abbreviation stands for, and which writers a note body cites by passage."""
 
+import pytest
+
 from okfbuild import ancient_authors
+from scripts import build_ancient_authors as generator
 from scripts.build_ancient_authors import (
     ambiguous_brackets,
     front_matter_by_tlg,
@@ -191,6 +194,14 @@ def test_an_abbreviation_without_a_final_period_or_with_a_space_is_credited():
     assert ancient_authors.cited_writers("Aët. 16.89") == frozenset({ancient_authors.owner_of("Aët.").name})
 
 
+def test_an_irregular_citation_credits_its_passage_to_the_writer():
+    antiphon = ancient_authors.owner_of("Antipho").name
+
+    assert ancient_authors.credited_for("Antipho 2.1.5", "2.1.5") == frozenset({antiphon})
+    assert ancient_authors.credited_for("Antipho Or. 2.1.5", "2.1.5") == frozenset({antiphon})
+    assert ancient_authors.credited_for("EM 172.34", "172.34") == frozenset({ancient_authors.owner_of("EM").name})
+
+
 def test_a_commentary_credits_its_commentator_not_the_work():
     assert ancient_authors.cited_writers("Herm. in Phdr. p.93") == frozenset({ancient_authors.owner_of("Herm.").name})
     assert ancient_authors.cited_writers("Simp. in Ph. 25.16") == frozenset({ancient_authors.owner_of("Simp.").name})
@@ -224,3 +235,16 @@ def test_a_front_entry_is_skipped_when_the_legend_names_another_writer_for_its_b
     names, _works = front_matter_by_tlg(items, {"Call.": "0533"}, {"Call.": "Callimachus"}, {"0533": "Callimachus"})
 
     assert names == {"0533": ["Callimachus"]}
+
+
+@pytest.mark.skipif(
+    not (generator.FRONT_MATTER.exists() and generator.TLG_MAP.exists()),
+    reason="needs the local LSJ front matter and TLG map cache, which git does not hold",
+)
+def test_the_committed_writer_table_is_what_the_generator_writes(tmp_path, monkeypatch):
+    regenerated = tmp_path / "ancient-authors.tsv"
+    monkeypatch.setattr(generator, "TABLE", regenerated)  # main() writes the TABLE name it imported, so patch the script's name
+
+    generator.main()
+
+    assert regenerated.read_bytes() == ancient_authors.TABLE.read_bytes()

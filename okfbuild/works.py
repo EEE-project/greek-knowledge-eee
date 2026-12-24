@@ -45,11 +45,4 @@ def row(title: str) -> dict | None:
         if len(ids) != 1:
             raise ValueError(f"{curated['author']}, {title}: the catalog has {len(ids)} rows for it, not one")
         tlg = ids[0]
-    return {
-        "title": title,
-        "tlg": tlg,
-        "greek_title": curated["greek_title"],
-        "date": curated["date"],
-        "source": curated["source"],
-        "retrieved": curated["retrieved"],
-    }
+    return {**curated, "tlg": tlg}

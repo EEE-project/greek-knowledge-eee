@@ -146,7 +146,7 @@ def _names_match(values: list[str], term: str) -> bool:
     wanted = ancient_authors.fold(term)
     forms = ancient_authors.name_forms()
     if wanted in forms:
-        return any(forms.get(ancient_authors.fold(value), frozenset({value})) & forms[wanted] for value in values)
+        return any(forms.get(ancient_authors.fold(value), frozenset()) & forms[wanted] for value in values)
     if wanted in _name_words():
         return any(wanted in re.findall(r"\w+", ancient_authors.fold(value)) for value in values)
     if len(wanted) <= 2:  # two letters are an abbreviation: no prefix, so `em` does not find Empiricus
@@ -417,8 +417,6 @@ def find_concepts(
                 continue
             if levels and not _level_matches(concept, levels):
                 continue
-            if authors and not _author_matches(concept, authors):
-                continue
             if source_names and not _source_matches(concept, source_names):
                 continue
             if periods is not None and not _period_matches(concept, periods):
@@ -430,6 +428,9 @@ def find_concepts(
             if languages and not _language_matches(concept, languages):
                 continue
             if verified and okf.current_verification(concept) is None:
+                continue
+            # last: it parses the note body, so the cheap filters reject first
+            if authors and not _author_matches(concept, authors):
                 continue
             matches.append((path, concept))
     return sorted(matches, key=lambda pair: pair[0])

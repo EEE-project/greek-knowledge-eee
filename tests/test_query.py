@@ -898,6 +898,13 @@ def test_a_book_without_a_passage_number_finds_nothing(tmp_path):
     assert _titles(tmp_path, author="Homer, Il.") == []
 
 
+def test_a_passage_cited_in_an_irregular_form_is_found_under_its_writer(tmp_path):
+    _culture_note(tmp_path, "antiphon", "**[5th c. BC]** Antipho 2.1.5")
+
+    assert _titles(tmp_path, author="Antiphon, 2.1.5") == ["antiphon"]
+    assert _titles(tmp_path, author="Antiphon, 2.1.6") == []
+
+
 def test_a_bare_name_finds_each_writer_with_that_word(tmp_path):
     _culture_note(tmp_path, "argonautica", "**[3rd c. BC]** A.R. 1.2")
 
