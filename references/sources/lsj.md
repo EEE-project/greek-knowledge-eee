@@ -92,7 +92,7 @@ period. `data/diorisis/catalog.tsv` is Diorisis's own small (821-line)
 catalog file, downloaded once from `jtauber/diorisis` on GitHub and
 committed directly (unlike the 270MB LSJ dump itself) — not the full
 820-file/2.5GB per-word-annotated corpus (see
-[[`references/sources/diorisis.md`](diorisis.md)](diorisis.md)), so only Diorisis's
+[`references/sources/diorisis.md`](diorisis.md)), so only Diorisis's
 author/work/date metadata is used here, not its morphological analysis.
 
 **Dialect resolution** ([`okfbuild/sources/lsj_index.py`](../../okfbuild/sources/lsj_index.py),

@@ -22,10 +22,10 @@ Valassopoulo (1924), the one named translation in the public domain in the US, i
 reproduced in full in `translations_en.md`.
 
 Seven recorded readings of the poem (two Greek, two English, three Russian) and a piece of music
-are linked from [[`culture/cavafy.md`](../../culture/cavafy.md)](../../culture/cavafy.md), not from here.
+are linked from [`culture/cavafy.md`](../../culture/cavafy.md), not from here.
 
-Hand-authored directly (see [[`templates/literary-text.md`](../../templates/literary-text.md)](../../templates/literary-text.md),
-[[`templates/literary-translation.md`](../../templates/literary-translation.md)](../../templates/literary-translation.md) and
+Hand-authored directly (see [`templates/literary-text.md`](../../templates/literary-text.md),
+[`templates/literary-translation.md`](../../templates/literary-translation.md) and
 [`templates/README.md`](../../templates/README.md)), not generated -- `uv run greek-knowledge
 check` validates frontmatter shape here the same way it does for
 grammar/ and culture/.
