@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The note on ὕδωρ gives the right Modern Greek forms: ύδωρ is neuter, so the accusative and vocative singular are ύδωρ, and the nominative, accusative and vocative plural are ύδατα. Before, the engine declined it as a masculine noun (ύδατα, ύδορ, ύδατες). The fix in the engine is in `modern-greek-inflexion-eee` 2.2.3. With an older engine, `regenerate` brings the wrong forms back.
+- The README has a section on licences. It says that the data of LSJ (Perseus Digital Library, CC BY-SA 4.0), Wiktextract, Diorisis and IE-CoR keep their own licences, and that Apache 2.0 does not apply to them.
+
 ## 2026-12-27 (0.14.0)
 
 - Thirteen new source notes in `references/sources/`, for the sources that the engines, the lessons and the checks of 2026 used but this knowledge base did not name: Smyth's grammar with its open copies, the grammars of Monro and Goodell at Dickinson College, Logeion, the live inflection tables of Wiktionary, UniMorph, the Triantafyllidis dictionary, the dictionary of the Academy of Athens, sites with Modern Greek verb forms, the grammars of Ancient Greek by period, from Mycenaean to early modern Greek (with a table that shows where Monro, Buck, Smyth, Blass and Jannaris treat the same topic), the grammars of Modern Greek (with a table that shows which chapter of the two school grammars treats which topic), the textbooks behind the Ancient Greek engine, four studies on the term πτῶσις, and a list of smaller resources. Each note gives the address, the licence, how to read the source, and its known faults.
