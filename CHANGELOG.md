@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- The note on ὕδωρ gives the right Modern Greek forms: ύδωρ is neuter, so the accusative and vocative singular are ύδωρ, and the nominative, accusative and vocative plural are ύδατα. Before, the engine declined it as a masculine noun (ύδατα, ύδορ, ύδατες). The fix in the engine is in `modern-greek-inflexion-eee` 2.2.3. With an older engine, `regenerate` brings the wrong forms back.
+- The README has a section on licences. It says that the data of LSJ (Perseus Digital Library, CC BY-SA 4.0), Wiktextract, Diorisis and IE-CoR keep their own licences, and that Apache 2.0 does not apply to them.
+- A dialect mark on an LSJ citation now ends with the variant form it describes. Before, it ran on to the next mark or numbered sense, so in ὕδωρ the mark "Boeot." of one inscription also stood on Homer, Thucydides and Pindar. Of 3509 marks, 642 stay. A line of Homer now has only the marks "Ep.", "Ion." or "Aeol.". The rule prefers a missing mark to a wrong one, so some right marks are gone too (κάμνω: κεκμηότας in Il. 11.802 is Epic).
+- The text of LSJ keeps the name of a dialect that marks no citation. Before, the name was lost: οὐκέτι read "freq. in Hom., Hes., Hdt., and ;" and now reads "Hdt., and Att.;".
+- 31 notes on ancient words lose their "Modern" section, among them ἦμαρ, εἶδαρ and πῖαρ. The engine had only guessed the forms: one form stood in every case, or none of the forms occurs in its corpus of Modern Greek. A word that the Modern Greek Wiktionary has keeps its forms. ἀνήρ, θυγάτηρ, λιμήν, νοῦς and πούς are among the 31, because the engine does not decline them.
+
 ## 2026-12-27 (0.14.0)
 
 - Thirteen new source notes in `references/sources/`, for the sources that the engines, the lessons and the checks of 2026 used but this knowledge base did not name: Smyth's grammar with its open copies, the grammars of Monro and Goodell at Dickinson College, Logeion, the live inflection tables of Wiktionary, UniMorph, the Triantafyllidis dictionary, the dictionary of the Academy of Athens, sites with Modern Greek verb forms, the grammars of Ancient Greek by period, from Mycenaean to early modern Greek (with a table that shows where Monro, Buck, Smyth, Blass and Jannaris treat the same topic), the grammars of Modern Greek (with a table that shows which chapter of the two school grammars treats which topic), the textbooks behind the Ancient Greek engine, four studies on the term πτῶσις, and a list of smaller resources. Each note gives the address, the licence, how to read the source, and its known faults.

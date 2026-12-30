@@ -336,6 +336,24 @@ non-English script is expected to appear outside a headword itself.
 | Further resources | Smaller finds: Ancient Greek WordNet, LSJ wiki, a language model for the gaps in papyri, oral-formulaic studies, translations of the *Odyssey*, Cavafy archive, religion and magic, inscriptions and curse tablets of the Black Sea, Plato and the counting of words in Greek prose, Greek studies in Russia, dictionaries of Modern Greek, Vasmer (links only) | [`references/sources/further-resources.md`](references/sources/further-resources.md) |
 
 
+## Licence
+
+The code and the notes written for this project are under Apache 2.0 ([`LICENSE`](LICENSE)).
+Text and data taken from other sources keep the licence of their source, and Apache 2.0 does not apply to them.
+
+| Source | Licence | Where it is in this repository |
+|---|---|---|
+| LSJ, from the [Perseus Digital Library](https://github.com/PerseusDL/lexica) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | LSJ quotations and glosses in `words/`, `data/lsj-cache/`, `data/lsj-gloss-cache/` |
+| Wiktextract (kaikki.org), from Wiktionary | CC BY-SA and GFDL | glosses in `words/`, `data/wiktextract-cache/` |
+| Diorisis Ancient Greek Corpus | CC BY-SA 3.0 (US) | `data/diorisis/catalog.tsv` |
+| IE-CoR | CC BY 4.0 | cognates in `words/`, `data/iecor/` |
+
+Changes from the LSJ original: Beta Code is converted to Unicode Greek, the TEI markup is removed,
+and marks for period and dialect are added to citations.
+
+For the other sources, see the note on each one in [`references/sources/`](references/sources/).
+
+
 ## Development
 
 `make all` runs the whole pre-commit routine -- `ruff check`, `greek-knowledge check` (including the

@@ -836,3 +836,45 @@ def test_build_omitting_on_llm_inferred_is_a_no_op():
     concept = build("νόστος", "noun", ["homeric"], sources, level=["B1"], tags=["test"])  # on_llm_inferred omitted
 
     assert "νόστου†" in concept.body
+
+
+_NO_DECLENSION = {f"{case}. {number}.": {"ήμαρ"} for case in ("Nom", "Gen", "Acc") for number in ("Sg", "Pl")}
+
+
+def _build_modern(morpheus_client, lemma, el_forms, wiktextract):
+    sources = SourceBundle(
+        eee_engine=_eee_engine_stub(el_forms=_rule_based(el_forms)),
+        morpheus=morpheus_client,
+        wiktextract=wiktextract,
+        wikipedia=Mock(),
+        byzantine_forms={},
+        lsj=_no_lsj_entry(),
+    )
+    return build(lemma, "noun", ["modern"], sources, level=[], tags=[])
+
+
+@pytest.mark.parametrize(
+    ("lemma", "forms"),
+    [
+        ("ἦμαρ", _NO_DECLENSION),  # one form in every case
+        ("ἐρετμός", {"Nom. Sg.": {"ερετμός"}, "Gen. Sg.": {"ερετμού"}}),  # declined, but in no modern text
+    ],
+)
+def test_build_leaves_out_modern_forms_the_engine_only_guessed(morpheus_client, lemma, forms):
+    concept = _build_modern(morpheus_client, lemma, forms, WiktextractIndex({}))
+    assert concept.body == ""
+    assert concept.sources == []
+    assert concept.extra_frontmatter["periods"] == []
+
+
+def test_build_keeps_an_indeclinable_modern_word_that_a_dictionary_has(morpheus_client):
+    wiktextract = WiktextractIndex({"ταξί": {"senses": [{"glosses": ["taxi"]}]}})
+    concept = _build_modern(morpheus_client, "ταξί", {"Nom. Sg.": {"ταξί"}, "Gen. Sg.": {"ταξί"}}, wiktextract)
+    assert "Nom. Sg.: ταξί" in concept.body
+
+
+def test_build_keeps_modern_forms_that_occur_in_modern_texts(morpheus_client):
+    concept = _build_modern(
+        morpheus_client, "οἶνος", {"Nom. Sg.": {"οίνος"}, "Gen. Sg.": {"οίνου"}}, WiktextractIndex({})
+    )
+    assert "Gen. Sg.: οίνου" in concept.body

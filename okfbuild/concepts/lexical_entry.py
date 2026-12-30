@@ -34,6 +34,8 @@ output is byte-identical to before when sources.llm_gap_filler is None.
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from modern_greek_inflexion_eee.resources import greek_corpus
+
 from okfbuild.concepts import GENERATED_BY
 from okfbuild.okf import ConceptFile, Source
 from okfbuild.sources import SourceBundle
@@ -431,8 +433,25 @@ def _join_form(form: str | list[str]) -> str:
     return form if isinstance(form, str) else ", ".join(form)
 
 
+def _has_modern_evidence(rule_based: dict[str, set[str]]) -> bool:
+    """Whether the engine's Modern Greek forms show a word of Modern Greek.
+
+    The engine declines any noun it is given, also a Homeric one such as
+    ἦμαρ. Two signs show that it only guessed. One form stands in every
+    case (nominative "ήμαρ", genitive "ήμαρ"): the engine found no
+    declension. Or no form at all occurs in the engine's own corpus of
+    Modern Greek."""
+    forms = set().union(*rule_based.values())
+    cases = {case for case in ("Nom", "Gen") for label in rule_based if case in label}
+    if len(cases) == 2 and len(forms) == 1:
+        return False
+    return not forms.isdisjoint(greek_corpus)
+
+
 def _modern_period_section(modern_forms, wiktextract_entry, cite) -> str | None:
     rule_based, llm_inferred = _partition_slot_forms(modern_forms)
+    if rule_based and not wiktextract_entry and not _has_modern_evidence(rule_based):
+        rule_based = {}
     lines = []
     if rule_based:
         source_id = "eee-modern"

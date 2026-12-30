@@ -99,7 +99,13 @@ author/work/date metadata is used here, not its morphological analysis.
 `_resolve_dialect_scope()`) implements a scope-precedence table derived
 from directly sampling the real dump, not assumed from the DTD: a
 `<gramGrp>` immediately preceding an `<orth>`/`<foreign>` word-form variant
-scopes broadly (everything until the next marker or entry/sense boundary);
+scopes over the citations listed for that variant, and ends at the next
+marker, at an entry/sense boundary, or where the text goes on to another
+form or to the definition (a colon, a semicolon, "etc.", and after the
+first citation also a Greek word or English prose);
+a marker that ends a list in prose ("in Trag. and Att.", "Dor. and Boeot. X")
+marks no citation; a line of Homer takes only Ep., Ion. or Aeol.; a marker
+that no citation shows stays in the text;
 a `<gramGrp>` between two `<cit>` elements scopes to only the immediately
 following citation; a `<gramGrp>` in parentheses right after a
 `<foreign>`-quoted form scopes to that one form and its own citation only;
@@ -118,7 +124,8 @@ adjacency rather than breaking the scope, since its own text still renders
 in place. Extending this set is real, measured work, not a guess: the
 current set was reached by scanning citation counts on the real dump after
 each addition (16,884 → 17,932 dialect-tagged citations across the two
-rounds that produced today's set).
+rounds that produced today's set; both counts are from before the variant
+scope was narrowed).
 
 **Known, corrected planning error**: this capability's own motivating
 example (that λέγω's two homograph `<entryFree>` entries collide to one
