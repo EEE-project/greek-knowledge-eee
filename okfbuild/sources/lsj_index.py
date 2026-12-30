@@ -246,6 +246,16 @@ class _DialectMarker:
     raw_text: str
 
 
+@dataclass
+class _PlacedMarker:
+    """Phase 2: a marker with its place in the text, so that the text can
+    drop it when a citation's own mark says the same."""
+
+    marker: _DialectMarker
+    text_index: int
+    in_list: bool
+
+
 @dataclass(frozen=True)
 class _TransparentText:
     """Phase-1 token for text belonging to one of _TRANSPARENT_GRAMMAR_TAGS
@@ -378,6 +388,12 @@ _LATIN_WORD_RE = re.compile(r"[^\W\d_]+")
 _CITATION_LIST_WORDS = {"al", "and", "cf", "codd", "ib", "infr", "l", "q", "v"}
 
 
+# "in Trag. and Att.", "Dor. and Boeot. ὠρανός": a mark that ends such a list is part of a sentence.
+_LIST_BEFORE_MARK_RE = re.compile(r"\b(?:and|or|in)\s*$")
+_HOMER_TLG = "0012"
+_DIALECTS_IN_HOMER = {"Ep.", "Ion.", "Aeol."}
+
+
 def _dialect_scope_continues(text: str, variant_cited: bool) -> bool:
     """Whether a citation after `text` still belongs to the dialectal
     variant form (case 1 of _resolve_dialect_scope()).
@@ -387,9 +403,10 @@ def _dialect_scope_continues(text: str, variant_cited: bool) -> bool:
     next form or the definition after it. Once the variant has a
     citation, a further one must follow in the same list: a Greek word
     or English prose between them starts something new. A closed
-    parenthesis (a place, a date, "lyr.") does not count."""
+    parenthesis (a place, a date, "lyr.") does not count, but one that
+    only closes here does: the variant stood inside it."""
     text = _PARENTHESIS_RE.sub(" ", text)
-    if _SCOPE_END_RE.search(text):
+    if _SCOPE_END_RE.search(text) or ")" in text:
         return False
     if not variant_cited:
         return True
@@ -450,6 +467,20 @@ def _resolve_dialect_scope(tokens: list) -> "list[LSJSegment]":
     commentary), not a genuine multi-dialect citation, but the
     possibility isn't ruled out for markers this scan hasn't seen.
 
+    Two more cases are commentary, like case 4: a marker that ends a list
+    in prose ("in Trag. and Att.", "Dor. and Boeot. ὠρανός", where one
+    citation is Doric and another Boeotian), and a marker with a
+    semicolon after it ("freq. in Hdt., and Att.; οὐκέτι πάμπαν Il.").
+
+    The text keeps every marker that no citation shows as its mark, at its
+    own place. An earlier version dropped a variant's marker always, so
+    "and Att.;" became "and ;".
+
+    A last guard: a line of Homer never gets a mark other than Ep., Ion.
+    or Aeol. Where the rules above would give it one ("Att. εἰς Ἅιδου
+    [δόμους], Il. 21.48"), the citation belongs to the main form, so the
+    scope ends there.
+
     Known limitation: the scope test in case 1 reads punctuation and
     words, not meaning. It prefers a missing mark to a wrong one, so the
     second form of a list ("Dor. X Pi., Y Theoc.") gets no mark, though
@@ -461,7 +492,9 @@ def _resolve_dialect_scope(tokens: list) -> "list[LSJSegment]":
     # Text since the variant form or the last citation, for case 1's scope test.
     scope_text: list[str] = []
     variant_cited = False
-    pending: "list[_DialectMarker]" = []
+    pending: "list[_PlacedMarker]" = []
+    # The markers of the current variant form, until a citation shows them.
+    variant_markers: "list[_PlacedMarker]" = []
 
     def append_text(new_text: str) -> None:
         # Real markup boundaries -- between two separate text nodes, or
@@ -498,41 +531,50 @@ def _resolve_dialect_scope(tokens: list) -> "list[LSJSegment]":
                 segments.append(LSJText(combined))
             text_parts.clear()
 
-    def flush_pending_as_prose() -> None:
-        nonlocal pending
-        for marker in pending:
-            append_text(marker.raw_text)
-            text_parts.append(" ")
-        pending = []
+    def dialects_of(markers: "list[_PlacedMarker]") -> "tuple[str, ...]":
+        return tuple(dialect for placed in markers for dialect in placed.marker.dialects)
 
-    def pending_dialects() -> "tuple[str, ...]":
-        result: list[str] = []
-        for marker in pending:
-            result.extend(marker.dialects)
-        return tuple(result)
+    def drop_from_text(markers: "list[_PlacedMarker]") -> None:
+        for placed in markers:
+            text_parts[placed.text_index] = ""
 
     for token in tokens:
         if isinstance(token, _DialectMarker):
-            pending.append(token)
+            before = "".join(text_parts[pending[-1].text_index + 1 :] if pending else text_parts)
+            in_list = bool(_LIST_BEFORE_MARK_RE.search(before))
+            if pending and before.strip():
+                # "Dor., Aeol. X" is a list; in "and Att., Ep. X" the list ended with Att.
+                in_list = in_list or not pending[-1].in_list
+                pending = []
+            append_text(token.raw_text)
+            pending.append(_PlacedMarker(token, len(text_parts) - 1, in_list))
+            active_dialect = ()
         elif token is _WORD_FORM_MARKER:
             if pending:
-                active_dialect = pending_dialects()
+                variant_markers = [] if any(placed.in_list for placed in pending) else pending
+                active_dialect = dialects_of(variant_markers)
                 pending = []
                 scope_text.clear()
                 variant_cited = False
         elif token is _SENSE_BOUNDARY:
-            flush_pending_as_prose()
+            pending = []
             active_dialect = ()
         elif isinstance(token, LSJCitation):
             if pending:
-                # Case 2/3: this citation only. The variant's own scope ends here too.
-                dialects = pending_dialects()
-                active_dialect = ()
+                # Case 2/3: this citation only. The variant's own scope ended at the marker.
+                markers = [] if any(placed.in_list for placed in pending) else pending
+                dialects = dialects_of(markers)
             else:
+                markers = [] if variant_cited else variant_markers
                 if active_dialect and not _dialect_scope_continues("".join(scope_text), variant_cited):
                     active_dialect = ()
                 dialects = active_dialect
+            if token.tlg_author == _HOMER_TLG and not _DIALECTS_IN_HOMER.issuperset(dialects):
+                dialects = active_dialect = ()
+            if dialects:
+                drop_from_text(markers)
             pending = []
+            variant_markers = []
             scope_text.clear()
             variant_cited = True
             flush_text()
@@ -544,14 +586,11 @@ def _resolve_dialect_scope(tokens: list) -> "list[LSJSegment]":
             append_text(token.text)
             scope_text.append(f" {token.text} ")
         else:  # plain text (str)
-            if pending and _WORD_CHAR_RE.search(token):
-                # The marker names another dialect, whatever it belongs to.
-                flush_pending_as_prose()
-                active_dialect = ()
+            if ";" in token or _WORD_CHAR_RE.search(token):
+                pending = []
             append_text(token)
             scope_text.append(token)
 
-    flush_pending_as_prose()
     flush_text()
     return segments
 

@@ -860,3 +860,57 @@ def test_dialect_of_a_variant_ends_at_a_mark_for_one_citation():
         f'<orth lang="greek">variant</orth> {_IG}, <gramGrp><gram type="dialect">Dor.</gram></gramGrp> {_IG}, {_HOM}'
     )
     assert [dialects for _, dialects in found] == [("Boeot.",), ("Dor.",), ()]
+
+
+def _mark(dialect: str) -> str:
+    return f'<gramGrp><gram type="dialect">{dialect}</gram></gramGrp>'
+
+
+_ILIAD = '<bibl n="urn:cts:greekLit:tlg0012.tlg001:1:1"><author>Il.</author> 1.1</bibl>'
+
+
+def _flat(xml_body: str) -> str:
+    """The entry as one line, each citation's dialects in [ ] before it."""
+    segments = _extract_segments(ET.fromstring(f'<entryFree key="test">{xml_body}</entryFree>'))
+    return "".join(
+        s.text if isinstance(s, LSJText) else (f"[{'/'.join(s.dialects)}] " if s.dialects else "") + s.text
+        for s in segments
+    )
+
+
+@pytest.mark.parametrize(
+    ("body", "expected"),
+    [
+        # οὐκέτι: the mark ends a list in prose, the form after the semicolon is new
+        (f'freq. in Hdt., and {_mark("Att.")}; <foreign lang="greek">x</foreign> {_ILIAD}', "freq. in Hdt., and Att.; "),
+        # οὐρανός: one citation is Doric, another Boeotian
+        (f'{_mark("Dor.")} and {_mark("Boeot.")} <orth lang="greek">x</orth> {_IG}', "Dor. and Boeot. "),
+        (f'{_mark("Dor.")}, {_mark("Boeot.")} <orth lang="greek">x</orth> {_IG}', "Dor., Boeot. "),
+        # νύμφη: the variant stands inside a parenthesis
+        (f'(but {_mark("Dor.")} <orth lang="greek">x</orth>), young wife, {_HOM}', "(but Dor. "),
+        # εἰς: nothing but the author shows that the line has the main form
+        (f'{_mark("Att.")} <foreign lang="greek">x</foreign>, {_ILIAD}', "Att. "),
+    ],
+)
+def test_a_dialect_that_marks_no_citation_stays_in_the_text(body, expected):
+    flat = _flat(body)
+    assert flat.startswith(expected)
+    assert "[" not in flat
+
+
+def test_a_dialect_that_marks_a_citation_is_not_repeated_in_the_text():
+    flat = _flat(f'{_mark("Boeot.")} <orth lang="greek">x</orth> prob. in {_IG}')
+    assert flat.count("Boeot.") == 1
+    assert "[Boeot.] IG" in flat
+
+
+def test_a_mark_after_a_finished_list_belongs_to_the_next_form():
+    """ὁράω: "Il. 24.704, and Att., Ep. 2 sg. ὄψεαι Il. 8.471"."""
+    flat = _flat(f'{_HOM}, and {_mark("Att.")}, {_mark("Ep.")} <foreign lang="greek">x</foreign> {_ILIAD}')
+    assert "and Att., " in flat
+    assert "[Ep.] Il. 1.1" in flat
+
+
+def test_homer_keeps_an_aeolic_form():
+    """ἐγώ: LSJ gives ἄμμες in Od. 9.303 as Aeolic."""
+    assert "[Aeol.] Il. 1.1" in _flat(f'{_mark("Aeol.")} <foreign lang="greek">x</foreign> {_ILIAD}')
