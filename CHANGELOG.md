@@ -4,6 +4,8 @@
 
 - The note on ὕδωρ gives the right Modern Greek forms: ύδωρ is neuter, so the accusative and vocative singular are ύδωρ, and the nominative, accusative and vocative plural are ύδατα. Before, the engine declined it as a masculine noun (ύδατα, ύδορ, ύδατες). The fix in the engine is in `modern-greek-inflexion-eee` 2.2.3. With an older engine, `regenerate` brings the wrong forms back.
 - The README has a section on licences. It says that the data of LSJ (Perseus Digital Library, CC BY-SA 4.0), Wiktextract, Diorisis and IE-CoR keep their own licences, and that Apache 2.0 does not apply to them.
+- A dialect mark on an LSJ citation now ends with the variant form it describes. Before, it ran on to the next mark or numbered sense, so in ὕδωρ the mark "Boeot." of one inscription also stood on Homer, Thucydides and Pindar. 102 notes changed, and 785 of 3509 marked citations keep their mark. The rule prefers a missing mark to a wrong one. About a dozen citations of Homer still have a wrong or doubtful "Att." or "Dor." (in εἰς, τις, νύμφη, πειράω, οὐκέτι and ἄλλος, for example).
+- 31 notes on ancient words lose their "Modern" section, among them ἦμαρ, εἶδαρ and πῖαρ. The engine had only guessed the forms: one form stood in every case, or none of the forms occurs in its corpus of Modern Greek. A word that the Modern Greek Wiktionary has keeps its forms. ἀνήρ, θυγάτηρ, λιμήν, νοῦς and πούς are among the 31, because the engine does not decline them.
 
 ## 2026-12-27 (0.14.0)
 
