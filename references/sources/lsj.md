@@ -103,6 +103,9 @@ scopes over the citations listed for that variant, and ends at the next
 marker, at an entry/sense boundary, or where the text goes on to another
 form or to the definition (a colon, a semicolon, "etc.", and after the
 first citation also a Greek word or English prose);
+a marker that ends a list in prose ("in Trag. and Att.", "Dor. and Boeot. X")
+marks no citation; a line of Homer takes only Ep., Ion. or Aeol.; a marker
+that no citation shows stays in the text;
 a `<gramGrp>` between two `<cit>` elements scopes to only the immediately
 following citation; a `<gramGrp>` in parentheses right after a
 `<foreign>`-quoted form scopes to that one form and its own citation only;
