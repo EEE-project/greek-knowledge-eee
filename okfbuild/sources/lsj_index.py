@@ -266,7 +266,7 @@ class _TransparentText:
 
 _WORD_FORM_MARKER = object()  # Phase-1 token marking an <orth>/<foreign> position (a headword
 # spelling or word-form variant) -- only ever compared by identity in Phase 2, same as _CACHE_MISS below.
-_SENSE_BOUNDARY = object()  # Phase-1 token marking a <sense> position -- Pattern A's broad
+_SENSE_BOUNDARY = object()  # Phase-1 token marking a <sense> position -- Pattern A's
 # dialect inheritance resets here, per section-01's table.
 
 # Tags directly verified, by real example, to appear between a dialect
@@ -370,6 +370,32 @@ def _flatten_for_dialect_scope(el, in_greek: bool = False) -> list:
     return tokens
 
 
+_PARENTHESIS_RE = re.compile(r"\([^()]*\)")
+_SCOPE_END_RE = re.compile(r"[;:]|\betc\b")
+_GREEK_LETTER_RE = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]")
+_LATIN_WORD_RE = re.compile(r"[^\W\d_]+")
+# The only words that may stand between two citations of one list.
+_CITATION_LIST_WORDS = {"al", "and", "cf", "codd", "ib", "infr", "l", "q", "v"}
+
+
+def _dialect_scope_continues(text: str, variant_cited: bool) -> bool:
+    """Whether a citation after `text` still belongs to the dialectal
+    variant form (case 1 of _resolve_dialect_scope()).
+
+    `text` runs from the variant form, or from the last citation, to this
+    one. A colon, a semicolon or "etc." closes the variant: LSJ puts the
+    next form or the definition after it. Once the variant has a
+    citation, a further one must follow in the same list: a Greek word
+    or English prose between them starts something new. A closed
+    parenthesis (a place, a date, "lyr.") does not count."""
+    text = _PARENTHESIS_RE.sub(" ", text)
+    if _SCOPE_END_RE.search(text):
+        return False
+    if not variant_cited:
+        return True
+    return not _GREEK_LETTER_RE.search(text) and set(_LATIN_WORD_RE.findall(text)) <= _CITATION_LIST_WORDS
+
+
 def _resolve_dialect_scope(tokens: list) -> "list[LSJSegment]":
     r"""Phase 2: a single left-to-right scan over Phase 1's flat token
     list, implementing section-01's verified scope-precedence table for
@@ -379,8 +405,14 @@ def _resolve_dialect_scope(tokens: list) -> "list[LSJSegment]":
 
       1. A <gramGrp> immediately (no intervening real prose) followed by
          an <orth>/<foreign> word-form marker: the dialect(s) describe
-         that variant, and everything that follows inherits them (broad
-         scope) until the next dialect marker or a <sense> boundary.
+         that variant, and the citations listed for the variant inherit
+         them. The scope ends at the next dialect marker, at a <sense>
+         boundary, or where the text leaves the variant -- see
+         _dialect_scope_continues(). An earlier version ran on to the
+         next marker or <sense>. LSJ often gives the common form or the
+         definition next, without either of them, so ὕδωρ's "Boeot.
+         οὕδωρ prob. in IG 7.3169 (Orchom.):-- water, of any kind, but in
+         Hom. ..." marked Homer, Thucydides and Pindar as Boeotian.
       2/3. A <gramGrp> immediately followed by a <cit>/bare <bibl>
          (directly, or through intervening bare grammatical markup --
          nothing "real" in between, e.g. <per>/<number>/<tns>, or a
@@ -418,26 +450,17 @@ def _resolve_dialect_scope(tokens: list) -> "list[LSJSegment]":
     commentary), not a genuine multi-dialect citation, but the
     possibility isn't ruled out for markers this scan hasn't seen.
 
-    Known limitation, not fixed (same spirit as _extract_text()'s own
-    documented Beta-Code parenthesis-ambiguity limitation): case 1's
-    broad inheritance is a mechanical "until the next marker/sense"
-    rule, and real entries occasionally list several alternate dialectal
-    forms/mentions in a row without a fresh <sense> between them (e.g.
-    θεός's real entry: Boeot./Lacon. orth variants, then a bare,
-    untagged <bibl>Cypr.</bibl> mention with nothing resetting scope in
-    between) -- in that shape, the LAST active dialect can end up
-    attached to a citation whose own text already names a *different*
-    dialect. Measured directly against the full real dump: 15 of 14,939
-    real dialect-tagged citations (0.1%) show this exact signature (the
-    citation's own author_abbreviation or bare text is itself one of the
-    10 known dialect abbreviations) -- rare enough, and not backed by
-    section-01's own verified evidence for a more specific rule, that
-    this is left as a documented imprecision rather than adding an
-    unverified heuristic (e.g. "an untagged bare dialect-name mention
-    resets scope") to guess around it."""
+    Known limitation: the scope test in case 1 reads punctuation and
+    words, not meaning. It prefers a missing mark to a wrong one, so the
+    second form of a list ("Dor. X Pi., Y Theoc.") gets no mark, though
+    LSJ means the same dialect. And a bare <bibl>Cypr.</bibl> right after
+    another dialect's variant (θεός) still takes that dialect's mark."""
     segments: "list[LSJSegment]" = []
     text_parts: list[str] = []
     active_dialect: "tuple[str, ...]" = ()
+    # Text since the variant form or the last citation, for case 1's scope test.
+    scope_text: list[str] = []
+    variant_cited = False
     pending: "list[_DialectMarker]" = []
 
     def append_text(new_text: str) -> None:
@@ -495,12 +518,23 @@ def _resolve_dialect_scope(tokens: list) -> "list[LSJSegment]":
             if pending:
                 active_dialect = pending_dialects()
                 pending = []
+                scope_text.clear()
+                variant_cited = False
         elif token is _SENSE_BOUNDARY:
             flush_pending_as_prose()
             active_dialect = ()
         elif isinstance(token, LSJCitation):
-            dialects = pending_dialects() if pending else active_dialect
+            if pending:
+                # Case 2/3: this citation only. The variant's own scope ends here too.
+                dialects = pending_dialects()
+                active_dialect = ()
+            else:
+                if active_dialect and not _dialect_scope_continues("".join(scope_text), variant_cited):
+                    active_dialect = ()
+                dialects = active_dialect
             pending = []
+            scope_text.clear()
+            variant_cited = True
             flush_text()
             segments.append(replace(token, dialects=dialects) if dialects else token)
         elif isinstance(token, _TransparentText):
@@ -508,10 +542,14 @@ def _resolve_dialect_scope(tokens: list) -> "list[LSJSegment]":
             # still renders normally, but it never counts as "real
             # prose" for adjacency, unlike a plain str token.
             append_text(token.text)
+            scope_text.append(f" {token.text} ")
         else:  # plain text (str)
             if pending and _WORD_CHAR_RE.search(token):
+                # The marker names another dialect, whatever it belongs to.
                 flush_pending_as_prose()
+                active_dialect = ()
             append_text(token)
+            scope_text.append(token)
 
     flush_pending_as_prose()
     flush_text()

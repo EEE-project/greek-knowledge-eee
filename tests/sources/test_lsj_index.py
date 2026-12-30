@@ -816,3 +816,47 @@ def test_decode_cached_entry_treats_malformed_same_version_dict_as_miss_not_a_cr
         )
         is _CACHE_MISS
     )
+
+
+def _variant_dialects(after_marker: str) -> "list[tuple[str, tuple[str, ...]]]":
+    """(citation text, dialects) for an entry with `after_marker` after a Boeot. mark."""
+    xml = f"""<entryFree key="test"><orth lang="greek">form</orth>;
+        <gramGrp><gram type="dialect">Boeot.</gram></gramGrp> {after_marker}</entryFree>"""
+    return [(s.text, s.dialects) for s in _extract_segments(ET.fromstring(xml)) if isinstance(s, LSJCitation)]
+
+
+_IG = "<bibl><title>IG</title> 7.3169</bibl>"
+_HOM = "<bibl><author>Hom.</author></bibl>"
+
+
+@pytest.mark.parametrize(
+    "between",
+    [
+        " (Orchom.):-- <tr>water</tr>, of any kind, but in ",  # the definition (the real ὕδωρ)
+        "; nom. ",
+        ", etc., ",
+        ', <foreign lang="greek">allos</foreign> ',  # another form
+        ", also in ",
+        ", <gramGrp><gram type=\"dialect\">Dor.</gram></gramGrp> forms in ",  # another dialect, as prose
+    ],
+)
+def test_dialect_of_a_variant_ends_where_the_text_leaves_the_variant(between):
+    found = _variant_dialects(f'<orth lang="greek">variant</orth> prob. in {_IG}{between}{_HOM}')
+    assert found == [("IG 7.3169", ("Boeot.",)), ("Hom.", ())]
+
+
+@pytest.mark.parametrize("between", [", ", ", al., ", " (Orchom., iii B.C.), cf. ", " (Thebes; dub.), "])
+def test_dialect_of_a_variant_covers_a_list_of_citations(between):
+    found = _variant_dialects(f'<orth lang="greek">variant</orth> {_IG}{between}{_HOM}')
+    assert found == [("IG 7.3169", ("Boeot.",)), ("Hom.", ("Boeot.",))]
+
+
+def test_dialect_of_a_variant_without_a_citation_does_not_reach_the_definition():
+    assert _variant_dialects(f'<orth lang="greek">variant</orth>:-- <tr>goat</tr>, {_HOM}') == [("Hom.", ())]
+
+
+def test_dialect_of_a_variant_ends_at_a_mark_for_one_citation():
+    found = _variant_dialects(
+        f'<orth lang="greek">variant</orth> {_IG}, <gramGrp><gram type="dialect">Dor.</gram></gramGrp> {_IG}, {_HOM}'
+    )
+    assert [dialects for _, dialects in found] == [("Boeot.",), ("Dor.",), ()]
